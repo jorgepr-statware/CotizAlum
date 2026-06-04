@@ -163,7 +163,7 @@ export default function AddProduct() {
         return (
           <View key={input.id} style={[globalStyles.input, { padding: 0, marginBottom: 16 }]}>
             <Picker
-              selectedValue={customFields[input.id] || ''}
+              selectedValue={(customFields[input.id] || '').toString()}
               onValueChange={(value: any) => handleFieldChange(input.id, value)}
               style={{ height: 50 }}
             >
