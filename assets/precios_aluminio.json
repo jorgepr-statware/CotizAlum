@@ -1,0 +1,52 @@
+[
+  {
+    "id": 2238,
+    "nombre": "MARCO PERIMETRAL TRIPLE",
+    "medida": 610,
+    "negro": 1594.50,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 1
+  },
+  {
+    "id": 2238,
+    "nombre": "HOJA PERIMETRAL BOLEADA",
+    "medida": 610,
+    "negro": 1276.36,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 1
+  },
+  {
+    "id": 2238,
+    "nombre": "ADAPTADOR TRASLAPE",
+    "medida": 610,
+    "negro": 382.72,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 1
+  },
+  {
+    "id": 2238,
+    "nombre": "ADAPTADOR OXXO",
+    "medida": 610,
+    "negro": 500,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 1
+  },
+  {
+    "id": 2238,
+    "nombre": "MOSQUITERO PERIMETRAL",
+    "medida": 610,
+    "negro": 1141.96,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 1
+  }
+]

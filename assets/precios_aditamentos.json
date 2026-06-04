@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1",
+    "nombre": "Felpa",
+    "precio": 1.065
+  },
+  {
+    "id": "2",
+    "nombre": "Vinil",
+    "precio": 10
+  },
+  {
+    "id": "3",
+    "nombre": "Pija",
+    "precio": 0.6
+  },
+  {
+    "id": "4",
+    "nombre": "Taquete",
+    "precio": 0.4
+  },
+  {
+    "id": "5",
+    "nombre": "Escuadra de Alineacion",
+    "precio": 2
+  },
+  {
+    "id": "6",
+    "nombre": "Escuadra Universal",
+    "precio": 15
+  },
+  {
+    "id": "7",
+    "nombre": "Carretilla",
+    "precio": 110
+  },
+  {
+    "id": "8",
+    "nombre": "Kit de Topes",
+    "precio": 92.85
+  },
+  {
+    "id": "9",
+    "nombre": "Unero",
+    "precio": 44.01
+  },
+  {
+    "id": "10",
+    "nombre": "Jaladera de Embutir",
+    "precio": 100
+  }
+]
