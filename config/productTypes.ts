@@ -48,6 +48,7 @@ const ALUMINUM_COLOR_OPTIONS: { label: string; value: string }[] = [
 const DESCUENTO_VIDRIO = 5;
 const DESCUENTO_TRASLAPE = 6.5; // por pieza
 const DESCUENTO_PERFIL_HOJA_VENTANA_VERTICAL = 6.2; // por pieza
+const DESCUENTO_JUNQUILLO_ABATIBLE = 15;
 
 /**
  * Obtiene las opciones de colores de aluminio
@@ -124,7 +125,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
     name: 'Fijo',
     image: 'fijo.png',
     description: 'Ventana fija sin apertura',
-    requiredProfiles: ['FIJO'],
+    requiredProfiles: ['FIJO RIEL'],
     inputs: createGlassInputs(),
     calculatePrice: (data) => {
       // Calcular perímetro en cm (todos los lados usan el perfil FIJO)
@@ -132,24 +133,39 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
       const area = data.width * data.height;
       
       // Obtener precio del perfil FIJO según el color
-      const profilePrice = getProfilePrice('FIJO', data.color, perimeter);
+      const fijoPrice = getProfilePrice('FIJO RIEL', data.color, perimeter);
+      const junquilloPrice = getProfilePrice('JUNQUILLO REDONDO', data.color, perimeter); // Asumimos que el junquillo es perimetral para fijo
       const glassPrice = getGlassPrice(data.vidrio, parseInt(data['grosor-vidrio']), area); // Ejemplo de vidrio templado de 6mm
       
-      if (profilePrice === 0) {
+      if (fijoPrice === 0) {
         console.warn(`No se pudo obtener precio para FIJO color ${data.color}`);
         return 0;
       }
+
+       const aditamentosPrice = calculateTotalAdimentosCost(
+        data['cantidad-hojas-moviles'] || 0,
+        data['cantidad-hojas-fijas'] || 0,
+        data.width,
+        data.height,
+        {
+          vinilPerimeter: perimeter,
+          felpaPerimeter: 0,
+          hasScreenDoor: false,
+          extraRails: 0,
+          closureType: 'nada',
+        }
+      ).total;
       
       // Precio total = perímetro (cm) * precio_por_cm
-      return profilePrice + glassPrice; // Sumamos el precio del vidrio al precio del perfil
+      return fijoPrice + glassPrice + aditamentosPrice + junquilloPrice; // Sumamos el precio del vidrio al precio del perfil
     },
   },
   {
-    id: 'corrediza-xo',
+    id: 'corrediza',
     category: 'ventana',
-    name: 'Corrediza XO',
-    image: 'corrediza-xo.png',
-    description: 'Ventana corrediza con 2 hojas (1 fija, 1 móvil)',
+    name: 'Corrediza',
+    image: 'corrediza.png',
+    description: 'Ventana corrediza con 2 hojas o mas',
     inputs: [
       {
         id: 'color',
@@ -164,7 +180,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
         type: 'number',
         required: true,
         defaultValue: 1,
-        min: 1,
+        min: 0,
         max: 2
       },
       {
@@ -225,6 +241,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
       const traslapePrice = getProfilePrice('ADAPTADOR TRASLAPE', data.color, medidaTraslape);
       const perfilHojaPrice = getProfilePrice('HOJA PERIMETRAL BOLEADA', data.color, perimetroTotalHojas);
 
+      const closureType = data['cantidad-hojas-fijas'] == 0 ? 'XX' : 'XO'; // Si no hay hojas fijas, asumimos que es un cierre de tipo XX (todas móviles), de lo contrario es XO (al menos una fija)
 
       const glassPrice = getGlassPrice(data.vidrio, parseInt(data['grosor-vidrio']), areaVidrio);
       const aditamentosPrice = calculateTotalAdimentosCost(
@@ -237,7 +254,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
           felpaPerimeter: perimetroFelpa,
           hasScreenDoor: false, // Aquí podríamos agregar una opción para mosquitero si es necesario
           extraRails: Math.max(0, hojasTotales - 2), // Si hay más de 2 hojas, se necesitan rieles extra
-          closureType: 'embutido', // Asumimos cierre embutido para este tipo de ventana
+          closureType: closureType,
         }
       ).total;
 
@@ -293,74 +310,11 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
           felpaPerimeter: perimetroFelpa,
           hasScreenDoor: false, // Aquí podríamos agregar una opción para mosquitero si es necesario
           extraRails: Math.max(0, hojasTotales - 2), // Si hay más de 2 hojas, se necesitan rieles extra
-          closureType: 'embutido', // Asumimos cierre embutido para este tipo de ventana
+          closureType: 'OXXO',
         }
       ).total;
 
       const price = marcoPrice + traslapePrice + perfilHojaPrice + glassPrice + aditamentosPrice + adaptadorOXXOPrice;
-
-      return price;
-    },
-  },
-  {
-    id: 'corrediza-doble',
-    category: 'ventana',
-    name: 'Corrediza Doble',
-    image: 'corrediza-doble.png',
-    description: 'Ventana corrediza con 3 hojas (1 fija, 2 móviles)',
-    inputs: [
-      {
-        id: 'color',
-        label: 'Color del Material',
-        type: 'select',
-        required: true,
-        options: getAluminumColorOptions(),
-      },
-      {
-        id: 'cantidad-hojas',
-        label: 'Cantidad de hojas',
-        type: 'number',
-        required: true,
-        defaultValue: 3,
-        min: 1,
-      },
-    ],
-    calculatePrice: (data) => {
-      const perimetroMarco = (data.width + data.height) * 2;
-
-      const areaVidrio = (data.width - DESCUENTO_VIDRIO) * (data.height - DESCUENTO_VIDRIO);
-      const hojasTotales = (data['cantidad-hojas-fijas'] || 0) + (data['cantidad-hojas-moviles'] || 0);
-      const anchoHoja = data.width / hojasTotales; // Asumimos que las hojas dividen el ancho total
-
-      const perimetroHoja = (anchoHoja + data.height - DESCUENTO_PERFIL_HOJA_VENTANA_VERTICAL) * 2; // Perímetro de cada hoja para aditamentos
-      const perimetroTotalHojas = perimetroHoja * hojasTotales; // Perímetro total de todas las hojas para vinil y felpa
-
-      // Traslape se usa solo para la parte donde se juntan 2 hojas fijas o moviles
-      const medidaTraslape = data.height - DESCUENTO_TRASLAPE * 2 * (hojasTotales - 1); // 2 hojas, 2 alturas, 3 hojas 4 alturas, 4 hojas 6 alturas, etc.
-
-      const perimetroFelpa = perimetroTotalHojas * 2 + perimetroMarco;
-
-      const marcoPrice = getProfilePrice('MARCO PERIMETRAL TRIPLE', data.color, perimetroMarco);
-      const traslapePrice = getProfilePrice('ADAPTADOR TRASLAPE', data.color, medidaTraslape);
-      const perfilHojaPrice = getProfilePrice('HOJA PERIMETRAL BOLEADA', data.color, perimetroTotalHojas);
-
-
-      const glassPrice = getGlassPrice(data.vidrio, parseInt(data['grosor-vidrio']), areaVidrio);
-      const aditamentosPrice = calculateTotalAdimentosCost(
-        data['cantidad-hojas-moviles'] || 0,
-        data['cantidad-hojas-fijas'] || 0,
-        data.width,
-        data.height,
-        {
-          vinilPerimeter: perimetroTotalHojas,
-          felpaPerimeter: perimetroFelpa,
-          hasScreenDoor: false, // Aquí podríamos agregar una opción para mosquitero si es necesario
-          extraRails: Math.max(0, hojasTotales - 2), // Si hay más de 2 hojas, se necesitan rieles extra
-          closureType: 'embutido', // Asumimos cierre embutido para este tipo de ventana
-        }
-      ).total;
-
-      const price = marcoPrice + traslapePrice + perfilHojaPrice + glassPrice + aditamentosPrice;
 
       return price;
     },
@@ -391,15 +345,39 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
       },
     ],
     calculatePrice: (data) => {
-      const basePrice: Record<string, number> = {
-        blanco: 700,
-        natural: 720,
-        satinado: 740,
-        madera: 780,
-        negro: 760,
-      };
-      const price = basePrice[data.color] || 0;
-      return (data.width * data.height * price) / 10000;
+      const perimetroMarco = (data.width + data.height) * 2;
+
+      const areaVidrio = (data.width - DESCUENTO_VIDRIO) * (data.height - DESCUENTO_VIDRIO);
+      const hojasTotales = (data['cantidad-hojas-fijas'] || 0) + (data['cantidad-hojas-moviles'] || 0);
+      const anchoHoja = data.width / hojasTotales; // Asumimos que las hojas dividen el ancho total
+
+      const perimetroHoja = (anchoHoja + data.height - DESCUENTO_PERFIL_HOJA_VENTANA_VERTICAL) * 2; // Perímetro de cada hoja para aditamentos
+      
+      const medidaJunquillo = (data.width - DESCUENTO_JUNQUILLO_ABATIBLE) + (data.height - DESCUENTO_JUNQUILLO_ABATIBLE) * 2; // Asumimos que el junquillo es un perfil que va por el perímetro del vidrio, descontando 15mm para ajuste
+
+      const marcoPrice = getProfilePrice('MARCO BATIENTE BOLEADO', data.color, perimetroMarco);
+      const traslapePrice = getProfilePrice('JUNQUILLO PARA BATIENTE', data.color, medidaJunquillo);
+      const perfilHojaPrice = getProfilePrice('HOJA APERTURA EXTERIOR', data.color, perimetroHoja);
+
+
+      const glassPrice = getGlassPrice(data.vidrio, parseInt(data['grosor-vidrio']), areaVidrio);
+      const aditamentosPrice = calculateTotalAdimentosCost(
+        data['cantidad-hojas-moviles'] || 0,
+        data['cantidad-hojas-fijas'] || 0,
+        data.width,
+        data.height,
+        {
+          vinilPerimeter: perimetroHoja,
+          felpaPerimeter: 0,
+          hasScreenDoor: false, // Aquí podríamos agregar una opción para mosquitero si es necesario
+          extraRails: Math.max(0, hojasTotales - 2), // Si hay más de 2 hojas, se necesitan rieles extra
+          closureType: 'abatible',
+        }
+      ).total;
+
+      const price = marcoPrice + traslapePrice + perfilHojaPrice + glassPrice + aditamentosPrice;
+
+      return price;
     },
   },
 ];

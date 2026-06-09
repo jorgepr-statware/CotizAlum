@@ -7,7 +7,7 @@
     "satinado": 1,
     "natural": 1,
     "madera": 1,
-    "gris": 1
+    "gris": 1819.89
   },
   {
     "id": 2238,
@@ -17,7 +17,7 @@
     "satinado": 1,
     "natural": 1,
     "madera": 1,
-    "gris": 1
+    "gris": 1363.45
   },
   {
     "id": 2238,
@@ -27,7 +27,7 @@
     "satinado": 1,
     "natural": 1,
     "madera": 1,
-    "gris": 1
+    "gris": 448.03
   },
   {
     "id": 2238,
@@ -37,7 +37,7 @@
     "satinado": 1,
     "natural": 1,
     "madera": 1,
-    "gris": 1
+    "gris": 338.12
   },
   {
     "id": 2238,
@@ -47,6 +47,56 @@
     "satinado": 1,
     "natural": 1,
     "madera": 1,
+    "gris": 1301.48
+  },
+  {
+    "id": 2238,
+    "nombre": "MARCO BATIENTE BOLEADO",
+    "medida": 610,
+    "negro": 1171.92,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
     "gris": 1
+  },
+  {
+    "id": 2238,
+    "nombre": "HOJA APERTURA EXTERIOR",
+    "medida": 610,
+    "negro": 1272.85,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 1
+  },
+  {
+    "id": 2238,
+    "nombre": "JUNQUILLO REDONDO",
+    "medida": 610,
+    "negro": 305.71,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 363.34
+  },
+  {
+    "id": 2238,
+    "nombre": "JUNQUILLO PARA BATIENTE",
+    "medida": 610,
+    "negro": 375.61,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 1
+  },
+  {
+    "id": 2238,
+    "nombre": "FIJO RIEL",
+    "medida": 610,
+    "negro": 1374.65,
+    "satinado": 1,
+    "natural": 1,
+    "madera": 1,
+    "gris": 1553.19
   }
 ]

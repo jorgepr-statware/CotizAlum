@@ -191,12 +191,23 @@ export const calculateUneroCost = (hasScreenDoor: boolean = false): number => {
  * @param closureType - Tipo de cierre: 'XO', 'OXXO', o null si no lleva cierre embutido, default null
  * @returns Costo total de jaladeras
  */
-export const calculateJaladeraEmbutirCost = (movileLeaves: number, fixedLeaves: number, closureType: string | null = null): number => {
-  const jaladeraPrice = getAdimentoPrice('Jaladera de Embutir');
+export const calculateJaladeraEmbutirCost = (movileLeaves: number, closureType: string | null = null): number => {
+  var jaladeraPrice = getAdimentoPrice('Jaladera de Embutir');
   // Jaladera de embutir: 1 en XO y 2 en OXXO
+
   let quantity = 0;
-  if (closureType === 'XO') quantity = 1;
-  else if (closureType === 'OXXO') quantity = 2;
+  if(movileLeaves > 0) quantity = 1;
+
+  if (closureType === 'XX' || closureType === 'OXXO') quantity = 2;
+  else if (closureType === 'abatible') 
+    {
+      quantity = 1;
+      jaladeraPrice = getAdimentoPrice('Jaladera Abatible'); // Si es abatible, usamos otro tipo de jaladera
+    }
+  
+  
+  console.log(`Calculando jaladera de embutir para cierre: ${closureType} con ${movileLeaves} hojas móviles, fueron asignadas ${quantity} jaladeras`);
+
   return jaladeraPrice * quantity;
 };
 
@@ -245,13 +256,6 @@ export const calculateTotalAdimentosCost = (
     closureType: null,
   }
 ) => {
-
-    // El ancho y alto es de la ventana completa, asi que tenemos que dividirlo entre el numero de hojas para obtener el ancho y alto de cada hoja, y luego calcular el perímetro de cada hoja para vinil y felpa
-    const hojaWidth = windowWidth / (movileLeaves + fixedLeaves);
-    const hojaHeight = windowHeight;
-    const hojaPerimeter = 2 * (hojaWidth + hojaHeight); // Perímetro de cada hoja
-    const perimetroHojas = hojaPerimeter * (movileLeaves + fixedLeaves); // Perímetro total de hojas para vinil y felpa
-
   const costs = {
     carretilla: calculateCarretillaCost(movileLeaves),
     vinil: calculateVinilCost(options.vinilPerimeter), // Usamos el perímetro total de hojas como valor por defecto para vinil
@@ -262,10 +266,12 @@ export const calculateTotalAdimentosCost = (
     escuadraUniversal: calculateEscuadraUniversalCost(movileLeaves, fixedLeaves, options.extraRails),
     kitTopes: calculateKitTopesCost(movileLeaves, fixedLeaves),
     unero: calculateUneroCost(options.hasScreenDoor),
-    jaladeraEmbutir: calculateJaladeraEmbutirCost(movileLeaves, fixedLeaves, options.closureType),
+    jaladeraEmbutir: calculateJaladeraEmbutirCost(movileLeaves, options.closureType),
   };
 
+  console.log('Costos individuales de aditamentos:', costs);
   const total = Object.values(costs).reduce((sum, cost) => sum + cost, 0);
+  console.log('Costo total de aditamentos:', total);
 
   return {
     ...costs,

@@ -86,7 +86,7 @@ export default function EditProduct() {
         <Text style={[globalStyles.subtitle, { marginTop: 16 }]}>Cantidad</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
           <TouchableOpacity
-            style={[globalStyles.buttonSecondary, { paddingHorizontal: 16 }]}
+            style={[globalStyles.buttonOrange, { paddingHorizontal: 16 }]}
             onPress={() => setQuantity(Math.max(1, quantity - 1))}
           >
             <Text style={globalStyles.buttonText}>−</Text>
@@ -95,7 +95,7 @@ export default function EditProduct() {
             {quantity}
           </Text>
           <TouchableOpacity
-            style={[globalStyles.buttonSecondary, { paddingHorizontal: 16 }]}
+            style={[globalStyles.buttonOrange, { paddingHorizontal: 16 }]}
             onPress={() => setQuantity(quantity + 1)}
           >
             <Text style={globalStyles.buttonText}>+</Text>

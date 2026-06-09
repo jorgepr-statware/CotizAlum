@@ -31,7 +31,7 @@ export default function SelectProduct() {
               <Text style={globalStyles.buttonText}>Ventanas</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[globalStyles.buttonSecondary, { marginTop: 12 }]}
+              style={[globalStyles.buttonOrange, { marginTop: 12 }]}
               onPress={() => setSelectedCategory('puerta')}
             >
               <Text style={globalStyles.buttonText}>Puertas</Text>
@@ -59,7 +59,7 @@ export default function SelectProduct() {
             ))}
           </ScrollView>
           <TouchableOpacity
-            style={[globalStyles.buttonSecondary, { marginTop: 12 }]}
+            style={[globalStyles.buttonOrange, { marginTop: 12 }]}
             onPress={() => setSelectedCategory(null)}
           >
             <Text style={globalStyles.buttonText}>Atrás</Text>

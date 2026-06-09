@@ -58,7 +58,11 @@ export const getProfilePrice = (profileName: string, color: string, medida: numb
 
   // El precio en el JSON es por la medida completa del perfil (ej: 610cm)
   // Dividimos entre la medida para obtener el precio por cm
-  return ((price as number) / profile.medida) * medida; // Multiplicamos por la medida requerida para obtener el precio total
+
+  const totalPrice = (price as number) / profile.medida * medida; // Multiplicamos por la medida requerida para obtener el precio total
+  console.log(`Precio encontrado para perfil ${profileName} color ${color}: ${totalPrice} por ${medida}cm`);
+  
+  return totalPrice; // Multiplicamos por la medida requerida para obtener el precio total
 };
 
 export const getProfilePriceByID = (profileID: number, color: string, medida: number): number => {
@@ -73,7 +77,9 @@ export const getProfilePriceByID = (profileID: number, color: string, medida: nu
     console.warn(`No se encontró precio para color: ${color} en perfil ID: ${profileID}`);
     return 0;
   }
-  return ((price as number) / profile.medida) * medida;
+  const totalPrice = (price as number) / profile.medida * medida;
+  console.log(`Precio encontrado para perfil ID ${profileID} color ${color}: ${totalPrice} por ${medida}cm`);
+  return totalPrice;
 };
 
 /**

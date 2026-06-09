@@ -31,7 +31,7 @@ function generateProductName(product: Product): string {
 export default function AddProduct() {
   const { typeId } = useLocalSearchParams();
   const router = useRouter();
-  const { addProduct } = useQuote();
+  const { addProduct, lastFieldSelections, saveFieldSelections } = useQuote();
 
   const productConfig = getProductTypeConfig(typeId as string);
 
@@ -42,10 +42,13 @@ export default function AddProduct() {
 
   useEffect(() => {
     if (productConfig) {
-      // Inicializar campos dinámicos con valores por defecto
+      // Inicializar campos dinámicos con valores por defecto o últimas selecciones
       const initialFields: Record<string, any> = {};
       productConfig.inputs.forEach((input) => {
-        if (input.defaultValue !== undefined) {
+        // Prioridad: última selección > defaultValue > undefined
+        if (lastFieldSelections[input.id] !== undefined) {
+          initialFields[input.id] = lastFieldSelections[input.id];
+        } else if (input.defaultValue !== undefined) {
           initialFields[input.id] = input.defaultValue;
         }
       });
@@ -58,15 +61,17 @@ export default function AddProduct() {
     const inputConfig = productConfig?.inputs.find((input) => input.id === fieldId);
     
     // Si es un campo number, validar min y max
-    if (inputConfig?.type === 'number') {
-      const numValue = parseFloat(value);
+    if (inputConfig?.type === 'number' && value !== '') {
+      const numValue = typeof value === 'string' ? parseFloat(value) : value;
       
-      if (inputConfig.min !== undefined && numValue < inputConfig.min) {
-        return; // No actualizar si está por debajo del mínimo
-      }
-      
-      if (inputConfig.max !== undefined && numValue > inputConfig.max) {
-        return; // No actualizar si está por encima del máximo
+      if (!isNaN(numValue)) {
+        if (inputConfig.min !== undefined && numValue < inputConfig.min) {
+          return; // No actualizar si está por debajo del mínimo
+        }
+        
+        if (inputConfig.max !== undefined && numValue > inputConfig.max) {
+          return; // No actualizar si está por encima del máximo
+        }
       }
     }
     
@@ -86,7 +91,7 @@ export default function AddProduct() {
 
     // Validar campos requeridos
     const missingFields = productConfig.inputs
-      .filter((input) => input.required && !customFields[input.id])
+      .filter((input) => input.required && customFields[input.id] === undefined)
       .map((input) => input.label);
 
     if (missingFields.length > 0) {
@@ -118,6 +123,9 @@ export default function AddProduct() {
     //Set product name
     newProduct.productName = generateProductName(newProduct);
     addProduct(newProduct);
+    
+    // Guardar las selecciones para la próxima vez
+    saveFieldSelections(customFields);
 
     router.push('/');
   };
@@ -149,7 +157,7 @@ export default function AddProduct() {
             style={globalStyles.input}
             placeholder={input.placeholder || input.label}
             value={customFields[input.id]?.toString() || ''}
-            onChangeText={(value) => handleFieldChange(input.id, parseFloat(value) || '')}
+            onChangeText={(value) => handleFieldChange(input.id, value === '' ? '' : parseFloat(value))}
             keyboardType="numeric"
           />
         );
@@ -202,7 +210,7 @@ export default function AddProduct() {
         <Text style={[globalStyles.subtitle, { marginTop: 16 }]}>Cantidad</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
           <TouchableOpacity
-            style={[globalStyles.buttonSecondary, { paddingHorizontal: 16 }]}
+            style={[globalStyles.buttonOrange, { paddingHorizontal: 16 }]}
             onPress={() => setQuantity(Math.max(1, quantity - 1))}
           >
             <Text style={globalStyles.buttonText}>−</Text>
@@ -211,7 +219,7 @@ export default function AddProduct() {
             {quantity}
           </Text>
           <TouchableOpacity
-            style={[globalStyles.buttonSecondary, { paddingHorizontal: 16 }]}
+            style={[globalStyles.buttonOrange, { paddingHorizontal: 16 }]}
             onPress={() => setQuantity(quantity + 1)}
           >
             <Text style={globalStyles.buttonText}>+</Text>

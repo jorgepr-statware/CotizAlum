@@ -53,8 +53,10 @@ export const getGlassPrice = (glassType: string, glassThickness: number, medida:
     return 0;
   }
 
+  const totalPrice = (price as number) * (medida / 10000); // Convertimos cm² a m² dividiendo por 10,000
   // En el JSON el precio es por metro cuadrado de vidrio, por lo que calculamos el precio total multiplicando por el área (medida)
-  return (price as number) * (medida / 10000); // Convertimos cm² a m² dividiendo por 10,000
+  console.log(`Precio encontrado para vidrio ${glassType} espesor ${glassThickness}: ${totalPrice} por ${medida}cm²`);
+  return totalPrice; // Convertimos cm² a m² dividiendo por 10,000
 };
 
 /**
