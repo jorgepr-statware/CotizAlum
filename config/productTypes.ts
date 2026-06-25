@@ -212,12 +212,14 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
       const areaVidrio = (data.width - DESCUENTO_VIDRIO) * (data.height - DESCUENTO_VIDRIO);
       const hojasTotales = (data['cantidad-hojas-fijas'] || 0) + (data['cantidad-hojas-moviles'] || 0);
       const anchoHoja = data.width / hojasTotales; // Asumimos que las hojas dividen el ancho total
-
+      const hojasMoviles = data['cantidad-hojas-moviles'] || 0;
+      
       const perimetroHoja = (anchoHoja + data.height - DESCUENTO_PERFIL_HOJA_VENTANA_VERTICAL) * 2; // Perímetro de cada hoja para aditamentos
       const perimetroTotalHojas = perimetroHoja * hojasTotales; // Perímetro total de todas las hojas para vinil y felpa
 
-      // Traslape se usa solo para la parte donde se juntan 2 hojas fijas o moviles
-      const medidaTraslape = data.height - DESCUENTO_TRASLAPE * 2 * (hojasTotales - 1); // 2 hojas, 2 alturas, 3 hojas 4 alturas, 4 hojas 6 alturas, etc.
+
+      // Por cada movil hay 2 alturas de traslape, si hay 2 moviles serian 4 alturas.
+      const medidaTraslape = (data.height - DESCUENTO_TRASLAPE) * (hojasMoviles * 2); // 2 hojas, 2 alturas, 3 hojas 4 alturas, 4 hojas 6 alturas, etc.
 
       const perimetroFelpa = perimetroTotalHojas * 2 + perimetroMarco;
 
