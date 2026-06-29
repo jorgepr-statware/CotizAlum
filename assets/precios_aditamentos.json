@@ -53,5 +53,10 @@
     "id": "11",
     "nombre": "Jaladera Abatible",
     "precio": 100
+  },
+  {
+    "id": "12",
+    "nombre": "Tela Mosquitera",
+    "precio": 88
   }
 ]

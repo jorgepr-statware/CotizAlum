@@ -170,18 +170,31 @@ export const calculateKitTopesCost = (movileLeaves: number, fixedLeaves: number)
 
 /**
  * Calcula el costo de Uneros basado en cantidad de mosquiteros
- * Uñero: 1 por mosquitero
- * @param movileLeaves - Cantidad de hojas móviles (no usado en cálculo, mantenido por compatibilidad)
- * @param fixedLeaves - Cantidad de hojas fijas (no usado en cálculo, mantenido por compatibilidad)
+ * Uñero: 1 por cada hoja móvil que lleve mosquitero
+ * @param movileLeaves - Cantidad de hojas móviles
  * @param hasScreenDoor - Si la ventana lleva mosquitero (true/false), default false
  * @returns Costo total de uneros
  */
-export const calculateUneroCost = (hasScreenDoor: boolean = false): number => {
+export const calculateUneroCost = (movileLeaves: number, hasScreenDoor: boolean = false): number => {
   const uneroPrice = getAdimentoPrice('Unero');
-  // Uñero: 1 por mosquitero
-  const quantity = hasScreenDoor ? 1 : 0;
+  // Uñero: 1 por mosquitero, calculado por hoja móvil
+  const quantity = hasScreenDoor ? Math.max(0, movileLeaves) : 0;
   return uneroPrice * quantity;
 };
+
+/**
+ * Calcula el costo de Tela Mosquitera basada en el area de hojas moviles 
+ * Tela Mosquitera: 1 por hoja movil, area de cada hoja en m2
+ * @param movileLeaves - Cantidad de hojas móviles
+ * @param areaPerLeaf - Area de cada hoja movil en m2
+ * @returns Costo total de tela mosquitera
+ */
+export const calculateTelaMosquiteraCost = (areaPerLeaf: number): number => {
+  const telaMosquiteraPrice = getAdimentoPrice('Tela Mosquitera');
+  //cambiar el area a m2 para multiplicar por el precio de tela mosquitera
+  const areaInSquareMeters = areaPerLeaf / 10000;
+  return telaMosquiteraPrice * areaInSquareMeters;
+}
 
 /**
  * Calcula el costo de Jaladeras de Embutir basado en el tipo de cierre
@@ -247,6 +260,7 @@ export const calculateTotalAdimentosCost = (
     felpaPerimeter: number;
     extraRails?: number;
     hasScreenDoor?: boolean;
+    mosquiteroArea: number;
     closureType?: string | null;
   } = {
     vinilPerimeter: 0,
@@ -254,8 +268,15 @@ export const calculateTotalAdimentosCost = (
     extraRails: 0,
     hasScreenDoor: false,
     closureType: null,
+    mosquiteroArea: 0,
   }
 ) => {
+  let precioMosquitero = 0.0;
+  if (options.hasScreenDoor && movileLeaves > 0) {
+    
+    precioMosquitero = calculateTelaMosquiteraCost(options.mosquiteroArea);
+  }
+
   const costs = {
     carretilla: calculateCarretillaCost(movileLeaves),
     vinil: calculateVinilCost(options.vinilPerimeter), // Usamos el perímetro total de hojas como valor por defecto para vinil
@@ -265,8 +286,9 @@ export const calculateTotalAdimentosCost = (
     escuadraAlineacion: calculateEscuadraAlineacionCost(movileLeaves, fixedLeaves),
     escuadraUniversal: calculateEscuadraUniversalCost(movileLeaves, fixedLeaves, options.extraRails),
     kitTopes: calculateKitTopesCost(movileLeaves, fixedLeaves),
-    unero: calculateUneroCost(options.hasScreenDoor),
+    unero: calculateUneroCost(movileLeaves, options.hasScreenDoor),
     jaladeraEmbutir: calculateJaladeraEmbutirCost(movileLeaves, options.closureType),
+    telaMosquitera: precioMosquitero,
   };
 
   console.log('Costos individuales de aditamentos:', costs);

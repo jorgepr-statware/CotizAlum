@@ -1,7 +1,7 @@
 import { Picker } from '@react-native-picker/picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getProductTypeConfig, InputField, getGlassThicknessOptions } from '../config/productTypes';
 import { useQuote } from '../context/QuoteContext';
@@ -139,7 +139,8 @@ export default function AddProduct() {
   }
 
   const renderInputField = (input: InputField) => {
-    switch (input.type) {
+    const inputType = input.type as string;
+    switch (inputType) {
       case 'text':
         return (
           <TextInput
@@ -161,6 +162,40 @@ export default function AddProduct() {
             keyboardType="numeric"
           />
         );
+        
+      case 'number-wheel': // Igual que quantity: botones +/− y número en el centro (no edición por teclado)
+        return (
+          <View key={input.id} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
+            <TouchableOpacity
+              style={[globalStyles.buttonOrange, { paddingHorizontal: 16 }]}
+              onPress={() => {
+                const currentValue = customFields[input.id] ?? (input.defaultValue ?? 0);
+                const candidate = currentValue - 1;
+                if (input.min !== undefined && candidate < input.min) return;
+                handleFieldChange(input.id, candidate);
+              }}
+            >
+              <Text style={globalStyles.buttonText}>−</Text>
+            </TouchableOpacity>
+
+            <Text style={{ fontSize: 18, fontWeight: '600', marginHorizontal: 16, minWidth: 40, textAlign: 'center' }}>
+              {customFields[input.id] ?? (input.defaultValue ?? 0)}
+            </Text>
+
+            <TouchableOpacity
+              style={[globalStyles.buttonOrange, { paddingHorizontal: 16 }]}
+              onPress={() => {
+                const currentValue = customFields[input.id] ?? (input.defaultValue ?? 0);
+                const candidate = currentValue + 1;
+                if (input.max !== undefined && candidate > input.max) return;
+                handleFieldChange(input.id, candidate);
+              }}
+            >
+              <Text style={globalStyles.buttonText}>+</Text>
+            </TouchableOpacity>
+          </View>
+        );
+
       case 'select':
         // Para grosor-vidrio, obtener opciones dinámicamente según el tipo de vidrio
         let optionsToRender = input.options || [];
@@ -180,6 +215,15 @@ export default function AddProduct() {
                 <Picker.Item key={option.value} label={option.label} value={option.value} />
               ))}
             </Picker>
+          </View>
+        );
+      case 'checkbox':
+        return (
+          <View key={input.id} style={[globalStyles.input, { padding: 0, marginBottom: 16 }]}>
+            <Switch
+              value={!!customFields[input.id]}
+              onValueChange={(value) => handleFieldChange(input.id, value)}
+            />
           </View>
         );
       default:

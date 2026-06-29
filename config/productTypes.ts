@@ -3,7 +3,7 @@
  * Permite agregar nuevos tipos, sus opciones de input, y lógica de cálculo.
  */
 
-export type InputFieldType = 'text' | 'number' | 'select';
+export type InputFieldType = 'text' | 'number' | 'select' | 'number-wheel' | 'checkbox';
 
 export interface InputField {
   id: string;
@@ -151,6 +151,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
           vinilPerimeter: perimeter,
           felpaPerimeter: 0,
           hasScreenDoor: false,
+          mosquiteroArea: 0,
           extraRails: 0,
           closureType: 'nada',
         }
@@ -177,7 +178,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
       {
         id: 'cantidad-hojas-fijas',
         label: 'Cantidad de hojas fijas',
-        type: 'number',
+        type: 'number-wheel',
         required: true,
         defaultValue: 1,
         min: 0,
@@ -186,10 +187,21 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
       {
         id: 'cantidad-hojas-moviles',
         label: 'Cantidad de hojas móviles',
-        type: 'number',
+        type: 'number-wheel',
         required: true,
         defaultValue: 1,
         min: 1,
+      },
+      {
+        id: 'hasScreenDoor',
+        label: 'Mosquitero',
+        type: 'select',
+        required: true,
+        defaultValue: 'false',
+        options: [
+          { label: 'No', value: 'false' },
+          { label: 'Sí', value: 'true' },
+        ],
       },
       {
         id: 'vidrio',
@@ -245,6 +257,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
 
       const closureType = data['cantidad-hojas-fijas'] == 0 ? 'XX' : 'XO'; // Si no hay hojas fijas, asumimos que es un cierre de tipo XX (todas móviles), de lo contrario es XO (al menos una fija)
 
+      const hasScreenDoor = data['hasScreenDoor'] === true || data['hasScreenDoor'] === 'true';
       const glassPrice = getGlassPrice(data.vidrio, parseInt(data['grosor-vidrio']), areaVidrio);
       const aditamentosPrice = calculateTotalAdimentosCost(
         data['cantidad-hojas-moviles'] || 0,
@@ -254,13 +267,18 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
         {
           vinilPerimeter: perimetroTotalHojas,
           felpaPerimeter: perimetroFelpa,
-          hasScreenDoor: false, // Aquí podríamos agregar una opción para mosquitero si es necesario
+          hasScreenDoor,
+          mosquiteroArea: anchoHoja * data.height, // Corrediza solo lleva 1 mosquitero
           extraRails: Math.max(0, hojasTotales - 2), // Si hay más de 2 hojas, se necesitan rieles extra
           closureType: closureType,
         }
       ).total;
 
-      const price = marcoPrice + traslapePrice + perfilHojaPrice + glassPrice + aditamentosPrice;
+      const mosquiteroPrice = hasScreenDoor
+        ? getProfilePrice('MOSQUITERO PERIMETRAL', data.color, perimetroHoja)
+        : 0;
+
+      const price = marcoPrice + traslapePrice + perfilHojaPrice + glassPrice + aditamentosPrice + mosquiteroPrice;
 
       return price;
     },
@@ -278,6 +296,48 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
         type: 'select',
         required: true,
         options: getAluminumColorOptions(),
+      },
+      {
+        id: 'cantidad-hojas-fijas',
+        label: 'Cantidad de hojas fijas',
+        type: 'number',
+        required: true,
+        defaultValue: 2,
+        min: 0,
+        max: 2,
+      },
+      {
+        id: 'cantidad-hojas-moviles',
+        label: 'Cantidad de hojas móviles',
+        type: 'number',
+        required: true,
+        defaultValue: 2,
+        min: 1,
+      },
+      {
+        id: 'hasScreenDoor',
+        label: 'Mosquitero',
+        type: 'select',
+        required: true,
+        defaultValue: 'false',
+        options: [
+          { label: 'No', value: 'false' },
+          { label: 'Sí', value: 'true' },
+        ],
+      },
+      {
+        id: 'vidrio',
+        label: 'Tipo de Vidrio',
+        type: 'select',
+        required: true,
+        options: getGlassTypeOptions(),
+      },
+      {
+        id: 'grosor-vidrio',
+        label: 'Grosor del Vidrio (mm)',
+        type: 'select',
+        required: true,
+        options: getGlassThicknessOptions('CLARO'),
       },
     ],
     calculatePrice: (data) => {
@@ -301,6 +361,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
       const adaptadorOXXOPrice = getProfilePrice('ADAPTADOR OXXO', data.color, medidaAdaptadorOXXO);
 
 
+      const hasScreenDoor = data['hasScreenDoor'] === true || data['hasScreenDoor'] === 'true';
       const glassPrice = getGlassPrice(data.vidrio, parseInt(data['grosor-vidrio']), areaVidrio);
       const aditamentosPrice = calculateTotalAdimentosCost(
         data['cantidad-hojas-moviles'] || 0,
@@ -310,13 +371,18 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
         {
           vinilPerimeter: perimetroTotalHojas,
           felpaPerimeter: perimetroFelpa,
-          hasScreenDoor: false, // Aquí podríamos agregar una opción para mosquitero si es necesario
+          hasScreenDoor,
+          mosquiteroArea: (anchoHoja * 2) * data.height, // Área total de mosquitero para 2 hojas móviles
           extraRails: Math.max(0, hojasTotales - 2), // Si hay más de 2 hojas, se necesitan rieles extra
           closureType: 'OXXO',
         }
       ).total;
 
-      const price = marcoPrice + traslapePrice + perfilHojaPrice + glassPrice + aditamentosPrice + adaptadorOXXOPrice;
+      const mosquiteroPrice = hasScreenDoor
+        ? getProfilePrice('MOSQUITERO PERIMETRAL', data.color, perimetroHoja)
+        : 0;
+
+      const price = marcoPrice + traslapePrice + perfilHojaPrice + glassPrice + aditamentosPrice + adaptadorOXXOPrice + mosquiteroPrice;
 
       return price;
     },
@@ -372,6 +438,7 @@ export const WINDOW_TYPES: ProductTypeConfig[] = [
           vinilPerimeter: perimetroHoja,
           felpaPerimeter: 0,
           hasScreenDoor: false, // Aquí podríamos agregar una opción para mosquitero si es necesario
+          mosquiteroArea: 0, // Área de mosquitero si se implementa
           extraRails: Math.max(0, hojasTotales - 2), // Si hay más de 2 hojas, se necesitan rieles extra
           closureType: 'abatible',
         }
