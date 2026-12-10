@@ -1,0 +1,76 @@
+/**
+ * SERIE 4000
+ * Perfiles = nombres exactos en precios_aluminio.json (columna "nombre").
+ * Descuentos en cm. Ajusta aquí si cambian los cortes.
+ */
+import { corrediza, describirCorrediza, fijo, type ConfigCorrediza } from '../formulas';
+import { inputColor, inputMosquitero, inputsHojasCorrediza, inputsVidrio } from '../inputs';
+import type { Serie } from '../types';
+
+const CORREDIZA_4000: ConfigCorrediza = {
+  perfiles: {
+    marco: 'MARCO PERIMETRAL TRIPLE',
+    hoja: 'HOJA PERIMETRAL BOLEADA',
+    traslape: 'ADAPTADOR TRASLAPE',
+    adaptadorOxxo: 'ADAPTADOR OXXO',
+    adaptadorRiel: 'ADAPTADOR RIEL',
+    mosquitero: 'MOSQUITERO PERIMETRAL',
+  },
+  descuentos: { hojaVertical: 6.2, traslape: 6.5, vidrio: 5 },
+  herrajes: { carretilla: 'Carretilla', cierre: 'Jaladera de Embutir', pijas: 6 },
+  rielesBase: 2,
+};
+
+export const SERIE_4000: Serie = {
+  id: '4000',
+  nombre: 'Serie 4000',
+  descripcion: 'Línea pesada: corredizas de marco triple, OXXO y fijos.',
+  tipos: [
+    {
+      id: '4000-corrediza',
+      serieId: '4000',
+      categoria: 'ventana',
+      nombre: 'Corrediza',
+      descripcion: 'XO, XX, XOX, OXO… eliges cuántas hojas fijas y móviles.',
+      icono: 'corrediza',
+      inputs: [
+        inputColor(),
+        ...inputsHojasCorrediza({ def: 1, min: 0, max: 3 }, { def: 1, min: 1, max: 4 }),
+        inputMosquitero(),
+        ...inputsVidrio(),
+      ],
+      calcular: corrediza(CORREDIZA_4000, false),
+      describir: describirCorrediza(false),
+    },
+    {
+      id: '4000-oxxo',
+      serieId: '4000',
+      categoria: 'ventana',
+      nombre: 'Corrediza OXXO',
+      descripcion: '2 móviles al centro con adaptador OXXO y fijas a los lados.',
+      icono: 'oxxo',
+      inputs: [
+        inputColor(),
+        ...inputsHojasCorrediza({ def: 2, min: 0, max: 2 }, { def: 2, min: 2, max: 2 }),
+        inputMosquitero(),
+        ...inputsVidrio(),
+      ],
+      calcular: corrediza(CORREDIZA_4000, true),
+      describir: describirCorrediza(true),
+    },
+    {
+      id: '4000-fijo',
+      serieId: '4000',
+      categoria: 'ventana',
+      nombre: 'Fijo',
+      descripcion: 'Ventana fija sin apertura.',
+      icono: 'fijo',
+      inputs: [inputColor(), ...inputsVidrio()],
+      calcular: fijo({
+        perfiles: { marco: 'FIJO RIEL', junquillo: 'JUNQUILLO REDONDO' },
+        descuentos: { vidrio: 5 },
+        pijas: 6,
+      }),
+    },
+  ],
+};

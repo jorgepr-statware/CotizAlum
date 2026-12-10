@@ -1,0 +1,60 @@
+/**
+ * Catálogo: SERIE → TIPO DE PRODUCTO.
+ *
+ * Para agregar una serie nueva:
+ *   1. Crea src/pricing/series/serieXXXX.ts (copia serie2500.ts como base).
+ *   2. Agrega sus perfiles a src/assets/precios_aluminio.json (precio 1 si aún no lo tienes).
+ *   3. Agrégala a SERIES abajo. La interfaz la muestra automáticamente.
+ */
+import { Desglose, type ResultadoPrecio } from './breakdown';
+import { SERIE_2500 } from './series/serie2500';
+import { SERIE_4000 } from './series/serie4000';
+import type { DatosProducto, InputField, Serie, TipoProducto } from './types';
+
+export const SERIES: Serie[] = [SERIE_4000, SERIE_2500];
+
+export const getSerie = (id: string) => SERIES.find((s) => s.id === id);
+
+export const getTipo = (tipoId: string): TipoProducto | undefined => {
+  for (const s of SERIES) {
+    const t = s.tipos.find((x) => x.id === tipoId);
+    if (t) return t;
+  }
+  return undefined;
+};
+
+export const resolverOpciones = (input: InputField, values: Record<string, unknown>) =>
+  typeof input.options === 'function' ? input.options(values) : (input.options ?? []);
+
+/** Calcula el precio unitario y su desglose. */
+export const calcularPrecio = (tipo: TipoProducto, datos: DatosProducto): ResultadoPrecio => {
+  const out = new Desglose(String(datos.color ?? '').toLowerCase());
+  tipo.calcular(datos, out);
+  return out.resultado();
+};
+
+/** Valores iniciales de un formulario: último valor recordado > defaultValue. */
+export const valoresIniciales = (tipo: TipoProducto, recordados: Record<string, unknown>) => {
+  const v: Record<string, unknown> = {};
+  for (const input of tipo.inputs) {
+    if (input.recordar && recordados[input.id] !== undefined) v[input.id] = recordados[input.id];
+    else if (input.defaultValue !== undefined) v[input.id] = input.defaultValue;
+  }
+  // Si el grosor recordado no existe para el vidrio actual, lo quitamos
+  const grosor = tipo.inputs.find((i) => i.id === 'grosor');
+  if (grosor && v.grosor !== undefined && !resolverOpciones(grosor, v).some((o) => o.value === v.grosor)) delete v.grosor;
+  return v;
+};
+
+/** Nombre descriptivo para la cotización. */
+export const nombreProducto = (tipo: TipoProducto, datos: DatosProducto) => {
+  const serie = getSerie(tipo.serieId);
+  const base = tipo.categoria === 'puerta' || tipo.nombre.toLowerCase().startsWith('puerta') ? tipo.nombre : `Ventana ${tipo.nombre}`;
+  const config = tipo.describir?.(datos);
+  const titulo = config && !base.toUpperCase().includes(config.toUpperCase()) ? `${base} ${config}` : base;
+  const partes = [titulo, serie?.nombre];
+  if (datos.color) partes.push(`aluminio ${String(datos.color)}`);
+  if (datos.vidrio) partes.push(`cristal ${String(datos.vidrio)} ${String(datos.grosor ?? '')} mm`);
+  if (datos.mosquitero === true) partes.push('con mosquitero');
+  return partes.filter(Boolean).join(', ');
+};
