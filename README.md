@@ -1,50 +1,62 @@
-# Welcome to your Expo app 👋
+# CotizAlum
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Cotizador web de ventanas y puertas de aluminio y vidrio. Hecho con Vite, React y TypeScript. No necesita servidor: las cotizaciones se guardan en el navegador.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Uso local
 
 ```bash
-npm run reset-project
+npm install
+npm run dev       # http://localhost:5173
+npm test          # pruebas del motor de precios
+npm run build     # genera dist/
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Flujo
 
-## Learn more
+**Cotización → 1. Serie → 2. Tipo → 3. Medidas y opciones**
 
-To learn more about developing your project with Expo, look at the following resources:
+Mientras capturas, el formulario muestra el precio unitario y su desglose: cada perfil, el vidrio y cada aditamento con su cantidad e importe. Las piezas con precio **1** salen como *precio pendiente*. Las que no existen en los JSON salen como *falta*.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Precios (`src/assets/`)
 
-## Join the community
+| Archivo | Contenido |
+|---|---|
+| `precios_aluminio.json` | Precio de la **tira completa** (`medida`, normalmente 610 cm) por color. Las columnas de color se leen automáticamente: si agregas una columna nueva (ej. `"champagne"`), aparece como opción de color. |
+| `precios_vidrio.json` | Precio por m² según tipo y grosor (mm). |
+| `precios_aditamentos.json` | Precio por pieza. Felpa y vinil van por metro y la tela mosquitera por m². |
 
-Join our community of developers creating universal apps.
+Un precio igual a `1` significa "pendiente". Cuando actualices los precios, vuelve a publicar la app y usa **Recalcular precios** en las cotizaciones que ya tenías abiertas.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Estructura
+
+```
+src/
+  assets/              JSON de precios
+  pricing/
+    catalog.ts         lista de series, cálculo y nombre del producto
+    formulas.ts        despiece: corrediza/OXXO, fijo, batiente (abatible, proyección, puerta)
+    series/serie4000.ts  perfiles, descuentos y tipos de la Serie 4000
+    series/serie2500.ts  perfiles, descuentos y tipos de la Serie 2500
+    breakdown.ts       desglose y detección de precios pendientes o faltantes
+    prices.ts          lectura de los JSON
+    pricing.test.ts    pruebas
+  components/          pantallas (selección, formulario, cotización, impresión)
+  state/               cotización actual y guardadas (localStorage)
+```
+
+### Agregar una serie nueva
+
+1. Copia `src/pricing/series/serie2500.ts` como `serieXXXX.ts`. Cambia los nombres de perfil, los descuentos y los tipos.
+2. Agrega esos perfiles a `precios_aluminio.json`, con precio 1 si todavía no lo tienes.
+3. Agrega la serie al arreglo `SERIES` en `src/pricing/catalog.ts`.
+
+## Publicar
+
+- **Vercel**: importa el repositorio en vercel.com. Detecta Vite solo (también está `vercel.json`).
+- **GitHub Pages**: mueve `deploy/github-pages.yml` a `.github/workflows/deploy.yml`. Luego ve a *Settings → Pages → Source* y elige **GitHub Actions**. Desde ahí, cada push a `main` corre las pruebas y publica.
+
+El build usa rutas relativas (`base: './'`), así que funciona igual en la raíz de un dominio y en `usuario.github.io/CotizAlum/`.
+
+## PDF
+
+En la cotización, **Imprimir / PDF** abre el diálogo de impresión del navegador. Ahí puedes elegir "Guardar como PDF". La hoja impresa trae fecha, cliente, productos, medidas, cantidades, precios y total.
