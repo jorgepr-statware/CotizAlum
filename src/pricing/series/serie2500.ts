@@ -4,9 +4,10 @@
  * en precios_aluminio.json. Actualiza precios y, si tu proveedor usa otro nombre,
  * cambia el nombre aquí y en el JSON.
  *
- * Los descuentos son estándar aproximados: ajústalos con tu despiece real.
+ * Los descuentos son aproximados: ajústalos en ../descuentos.ts con tu despiece real.
  */
 import { batiente, corrediza, describirCorrediza, fijo, type ConfigCorrediza } from '../formulas';
+import * as D from '../descuentos';
 import { inputColor, inputMosquitero, inputsHojasCorrediza, inputsVidrio } from '../inputs';
 import type { InputField, Serie } from '../types';
 
@@ -19,7 +20,7 @@ const CORREDIZA_2500: ConfigCorrediza = {
     adaptadorRiel: '2500 ADAPTADOR RIEL',
     mosquitero: '2500 MOSQUITERO',
   },
-  descuentos: { hojaVertical: 5, traslape: 5, vidrio: 5 },
+  descuentos: D.CORREDIZA_2500,
   herrajes: { carretilla: 'Carretilla', cierre: 'Jaladera de Embutir', pijas: 6 },
   rielesBase: 2,
 };
@@ -33,7 +34,7 @@ const PUERTA_CORREDIZA_2500: ConfigCorrediza = {
     adaptadorRiel: '2500 ADAPTADOR RIEL',
     mosquitero: '2500 MOSQUITERO PUERTA',
   },
-  descuentos: { hojaVertical: 5, traslape: 5, vidrio: 12 },
+  descuentos: D.PUERTA_CORREDIZA_2500,
   herrajes: { carretilla: 'Carretilla Puerta', cierre: 'Cerradura Puerta', pijas: 8 },
   rielesBase: 2,
 };
@@ -89,7 +90,7 @@ export const SERIE_2500: Serie = {
       inputs: [inputColor(), ...inputsVidrio()],
       calcular: fijo({
         perfiles: { marco: '2500 FIJO', junquillo: '2500 JUNQUILLO' },
-        descuentos: { vidrio: 5 },
+        descuentos: D.FIJO_2500,
         pijas: 6,
       }),
     },
@@ -122,7 +123,7 @@ export const SERIE_2500: Serie = {
           hoja: (d) => (d.apertura === 'interior' ? 'HOJA APERTURA INTERIOR' : 'HOJA APERTURA EXTERIOR'),
           junquillo: 'JUNQUILLO PARA BATIENTE',
         },
-        descuentos: { hoja: 6.2, vidrio: 15 },
+        descuentos: D.ABATIBLE_2500,
         herrajesPorHoja: [
           ['Bisagra', (d) => (d.height > 150 ? 3 : 2), '2 por hoja (3 si mide más de 1.50 m)'],
           ['Brazo de Friccion', 1, '1 par por hoja'],
@@ -143,7 +144,7 @@ export const SERIE_2500: Serie = {
       inputs: [inputColor(), inputHojas(3), ...inputsVidrio()],
       calcular: batiente({
         perfiles: { marco: 'MARCO BATIENTE BOLEADO', hoja: '2500 HOJA PROYECTANTE', junquillo: 'JUNQUILLO PARA BATIENTE' },
-        descuentos: { hoja: 6.2, vidrio: 15 },
+        descuentos: D.PROYECCION_2500,
         herrajesPorHoja: [
           ['Brazo de Proyeccion', 1, '1 par por hoja'],
           ['Jaladera Abatible', 1],
@@ -161,7 +162,7 @@ export const SERIE_2500: Serie = {
       inputs: [inputColor(), inputHojas(2), ...inputsVidrio()],
       calcular: batiente({
         perfiles: { marco: '2500 MARCO PUERTA', hoja: '2500 HOJA PUERTA', junquillo: 'JUNQUILLO PARA BATIENTE', zoclo: '2500 ZOCLO PUERTA' },
-        descuentos: { hoja: 6, vidrio: 18 },
+        descuentos: D.PUERTA_ABATIBLE_2500,
         marcoTresLados: true,
         herrajesPorHoja: [
           ['Bisagra', (d) => (d.height > 220 ? 4 : 3), '3 por hoja (4 si mide más de 2.20 m)'],

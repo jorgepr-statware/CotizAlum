@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { calcularPrecio, getTipo, nombreProducto } from '../pricing/catalog';
+import type { ConfigCortes } from '../pricing/cortes';
 import type { Categoria, DatosProducto } from '../pricing/types';
 
 export interface ItemCotizacion {
@@ -22,13 +23,17 @@ export interface ItemCotizacion {
   pendientes: number;
 }
 
+/** Una cotización con nombre es una obra. */
 export interface Cotizacion {
   id: string;
+  /** Nombre de la obra. */
   nombre: string;
   cliente: string;
   notas: string;
   fecha: string;
   items: ItemCotizacion[];
+  /** Tiras, pérdidas y sobrantes capturados para el plan de cortes de esta obra. */
+  cortes?: ConfigCortes;
 }
 
 const K_ACTUAL = 'cotizalum.actual';
@@ -162,6 +167,17 @@ export function useCotizacion() {
     [actual],
   );
 
+  /** Guarda la configuración de cortes en la obra, esté abierta, guardada o ambas. */
+  const guardarCortes = useCallback((id: string, cortes: ConfigCortes) => {
+    const poner = (c: Cotizacion) => (c.id === id ? { ...c, cortes } : c);
+    setActual(poner);
+    setGuardadas((g) => g.map(poner));
+  }, []);
+
+  const guardada = guardadas.find((g) => g.id === actual.id);
+  const contenido = (c: Cotizacion) => JSON.stringify([c.nombre, c.cliente, c.notas, c.items]);
+  const sinGuardar = actual.items.length > 0 && (!guardada || contenido(guardada) !== contenido(actual));
+
   const abrir = useCallback((c: Cotizacion) => setActual(c), []);
   const borrarGuardada = useCallback((id: string) => setGuardadas((g) => g.filter((x) => x.id !== id)), []);
   const nueva = useCallback(() => setActual(cotizacionVacia()), []);
@@ -169,6 +185,7 @@ export function useCotizacion() {
   return {
     actual,
     guardadas,
+    sinGuardar,
     recordados,
     actualizar,
     guardarItem,
@@ -178,6 +195,7 @@ export function useCotizacion() {
     recalcular,
     recordar,
     guardar,
+    guardarCortes,
     abrir,
     borrarGuardada,
     nueva,

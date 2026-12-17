@@ -1,9 +1,10 @@
 /**
  * SERIE 4000
  * Perfiles = nombres exactos en precios_aluminio.json (columna "nombre").
- * Descuentos en cm. Ajusta aquí si cambian los cortes.
+ * Los descuentos de corte se ajustan en ../descuentos.ts.
  */
 import { corrediza, describirCorrediza, fijo, type ConfigCorrediza } from '../formulas';
+import * as D from '../descuentos';
 import { inputColor, inputMosquitero, inputsHojasCorrediza, inputsVidrio } from '../inputs';
 import type { Serie } from '../types';
 
@@ -16,7 +17,7 @@ const CORREDIZA_4000: ConfigCorrediza = {
     adaptadorRiel: 'ADAPTADOR RIEL',
     mosquitero: 'MOSQUITERO PERIMETRAL',
   },
-  descuentos: { hojaVertical: 6.2, traslape: 6.5, vidrio: 5 },
+  descuentos: D.CORREDIZA_4000,
   herrajes: { carretilla: 'Carretilla', cierre: 'Jaladera de Embutir', pijas: 6 },
   rielesBase: 2,
 };
@@ -68,7 +69,7 @@ export const SERIE_4000: Serie = {
       inputs: [inputColor(), ...inputsVidrio()],
       calcular: fijo({
         perfiles: { marco: 'FIJO RIEL', junquillo: 'JUNQUILLO REDONDO' },
-        descuentos: { vidrio: 5 },
+        descuentos: D.FIJO_4000,
         pijas: 6,
       }),
     },
