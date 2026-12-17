@@ -8,6 +8,17 @@ import { PRECIO_PENDIENTE, findAditamento, findPerfil, findVidrio } from './pric
 export type LineaTipo = 'perfil' | 'vidrio' | 'aditamento';
 export type LineaEstado = 'ok' | 'pendiente' | 'no-encontrado';
 
+/** Corte de los extremos: '45' = ambos a inglete, '90' = ambos rectos, '45-90' = uno y uno. */
+export type TipoCorte = '45' | '90' | '45-90';
+
+/** Pieza real de perfil. `largo` en cm, medido punta a punta (lado largo del inglete). */
+export interface PiezaPerfil {
+  uso: string;
+  largo: number;
+  cantidad: number;
+  corte: TipoCorte;
+}
+
 export interface LineaDesglose {
   tipo: LineaTipo;
   concepto: string;
@@ -16,6 +27,8 @@ export interface LineaDesglose {
   importe: number;
   estado: LineaEstado;
   nota?: string;
+  /** Solo perfiles: piezas a cortar. Su suma es `cantidad`. */
+  piezas?: PiezaPerfil[];
 }
 
 export interface ResultadoPrecio {
@@ -37,17 +50,19 @@ export class Desglose {
     this.errores.push(msg);
   }
 
-  /** Perfil de aluminio. `cm` = longitud total requerida. Precio = precioTira / medidaTira * cm. */
-  perfil(nombre: string, cm: number, nota?: string) {
+  /** Perfil de aluminio. Recibe las piezas a cortar. Precio = precioTira / medidaTira * suma de largos (cm). */
+  perfil(nombre: string, todas: PiezaPerfil[], nota?: string) {
+    const piezas = todas.filter((x) => x.cantidad > 0 && x.largo > 0);
+    const cm = piezas.reduce((s, x) => s + x.largo * x.cantidad, 0);
     if (cm <= 0) return;
     const p = findPerfil(nombre);
     if (!p) {
-      this.lineas.push({ tipo: 'perfil', concepto: nombre, cantidad: cm, unidad: 'cm', importe: 0, estado: 'no-encontrado', nota });
+      this.lineas.push({ tipo: 'perfil', concepto: nombre, cantidad: cm, unidad: 'cm', importe: 0, estado: 'no-encontrado', nota, piezas });
       return;
     }
     const precioTira = p[this.color];
     if (typeof precioTira !== 'number') {
-      this.lineas.push({ tipo: 'perfil', concepto: nombre, cantidad: cm, unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: `Sin precio para color ${this.color}` });
+      this.lineas.push({ tipo: 'perfil', concepto: nombre, cantidad: cm, unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: `Sin precio para color ${this.color}`, piezas });
       return;
     }
     this.lineas.push({
@@ -58,6 +73,7 @@ export class Desglose {
       importe: (precioTira / p.medida) * cm,
       estado: precioTira === PRECIO_PENDIENTE ? 'pendiente' : 'ok',
       nota,
+      piezas,
     });
   }
 

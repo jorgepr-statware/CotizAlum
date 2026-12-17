@@ -116,7 +116,7 @@ input:focus, select:focus { outline: 2px solid #9cc2de; border-color: var(--prim
 .small { font-size: 0.8rem; }
 
 /* ── Cotización ── */
-.cabecera-cot { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+.cabecera-cot { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px; }
 @media (max-width: 640px) { .cabecera-cot { grid-template-columns: 1fr; } }
 .barra { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 16px; }
 .espacio { flex: 1; }
@@ -141,11 +141,69 @@ input:focus, select:focus { outline: 2px solid #9cc2de; border-color: var(--prim
 
 /* ── Modal ── */
 .modal-fondo { position: fixed; inset: 0; background: rgba(20, 25, 30, 0.4); display: grid; place-items: center; padding: 16px; z-index: 10; }
-.modal { background: var(--surface); border-radius: var(--radius); padding: 20px; width: min(560px, 100%); max-height: 85vh; overflow: auto; }
+.modal { background: var(--surface); border-radius: var(--radius); padding: 20px; width: min(680px, 100%); max-height: 85vh; overflow: auto; }
 .modal h2 { margin-top: 0; }
 .lista-guardadas { list-style: none; padding: 0; margin: 0; }
 .lista-guardadas li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .lista-guardadas li > div { flex: 1; display: flex; flex-direction: column; }
+
+/* ── Desglose y cortes ── */
+.titulo-obra { margin: 0; font-size: 1.25rem; }
+.error-campo { color: var(--danger); font-weight: 400; }
+input[aria-invalid='true'] { border-color: var(--danger); }
+.selector-barra { display: flex; gap: 12px; align-items: center; font-size: 0.9rem; margin-bottom: 8px; }
+.selector-lista { max-height: 260px; overflow: auto; }
+.selector-lista .label-check { font-weight: 400; margin-bottom: 8px; }
+.label-check input { flex: none; }
+.pestanas { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.pestanas button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font-weight: 600; color: var(--muted); }
+.pestanas button[aria-selected='true'] { color: var(--primary); border-bottom-color: var(--primary); }
+
+.config-cortes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.config-ancho { grid-column: 1 / -1; }
+.largos { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.fila-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; }
+.fila-agregar { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: end; }
+.fila-agregar label { flex: 1 1 110px; }
+.fila-agregar .campo-perfil { flex: 3 1 240px; }
+.fila-agregar .btn { margin-bottom: 12px; }
+.lista-sobrantes { list-style: none; margin: 0 0 12px; padding: 0; font-size: 0.9rem; }
+.lista-sobrantes li { display: flex; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.lista-sobrantes li > span:first-child { flex: 1; }
+@media (max-width: 760px) { .config-cortes { grid-template-columns: 1fr; } }
+
+.tabla { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.92rem; }
+.tabla th, .tabla td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tabla th.num, .tabla td.num { text-align: right; }
+.sin-salto { white-space: nowrap; }
+.tabla .nota { display: block; color: var(--muted); }
+.tabla-seccion th { padding-top: 18px; color: var(--primary); }
+.tabla-subtotal td { font-weight: 600; }
+.tabla tfoot td { font-size: 1.1rem; border-bottom: 0; }
+
+.resumen-plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 8px; }
+.resumen-plan > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.resumen-plan dt { color: var(--muted); font-size: 0.85rem; }
+.resumen-plan dd { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.resumen-plan small { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+@media (max-width: 640px) { .resumen-plan { grid-template-columns: 1fr 1fr; } .fila-3 { grid-template-columns: 1fr; gap: 0; } }
+.plan h3 { margin: 22px 0 8px; }
+.aviso-rojo { background: #fde7e5; color: var(--danger); }
+.aviso ul { margin: 4px 0 0; padding-left: 18px; }
+.grupo-cortes h4 { display: flex; justify-content: space-between; gap: 12px; margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); }
+.grupo-cortes h4 .muted { font-weight: 400; white-space: nowrap; }
+.tira { margin-bottom: 16px; font-size: 0.9rem; }
+.tira-titulo { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-bottom: 4px; }
+.tira-resto { margin-left: auto; }
+.dibujo { display: block; height: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.dibujo-tira { fill: #eceeea; stroke: #9aa39b; }
+.dibujo-pieza { fill: var(--glass); stroke: var(--primary); stroke-width: 1; }
+.dibujo text { text-anchor: middle; fill: var(--ink); }
+.dibujo-medida { font-size: 12.5px; font-weight: 700; }
+.dibujo-clave { font-size: 11px; }
+.cortes { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+.cortes li { break-inside: avoid; }
+@media (max-width: 640px) { .cortes { columns: 1; } }
 
 /* ── Impresión / PDF ── */
 .print-only { display: none; }
@@ -154,6 +212,8 @@ input:focus, select:focus { outline: 2px solid #9cc2de; border-color: var(--prim
   :root { background: white; }
   .no-print { display: none !important; }
   .print-only { display: block; }
+  table.print-only { display: table; }
+  header.print-only { display: flex; }
   .app { max-width: none; padding: 0; }
   main { padding: 0; }
   .hoja header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--ink); margin-bottom: 14px; }
@@ -162,4 +222,11 @@ input:focus, select:focus { outline: 2px solid #9cc2de; border-color: var(--prim
   .hoja th, .hoja td { border-bottom: 1px solid #ccc; padding: 6px 4px; text-align: left; vertical-align: top; }
   .hoja th.num, .hoja td.num { text-align: right; }
   .hoja tfoot td { border-bottom: 0; font-size: 12pt; }
+  .hoja .tabla { font-size: 9.5pt; margin-bottom: 10px; }
+  .hoja .tabla th, .hoja .tabla td { padding: 4px; }
+  .hoja tr, .tira { break-inside: avoid; }
+  .hoja h3, .grupo-cortes h4 { break-after: avoid; }
+  .tira { font-size: 9pt; margin-bottom: 12px; }
+  .resumen-plan > div { padding: 6px 10px; }
+  .resumen-plan dd { font-size: 13pt; }
 }

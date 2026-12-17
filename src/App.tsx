@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { FormularioProducto } from './components/FormularioProducto';
 import { SeleccionSerie, SeleccionTipo } from './components/Seleccion';
 import { VistaCotizacion } from './components/VistaCotizacion';
+import { VistaDespiece } from './components/VistaDespiece';
 import { getSerie, getTipo } from './pricing/catalog';
 import { useCotizacion } from './state/useCotizacion';
 
@@ -13,7 +14,9 @@ type Vista =
   | { v: 'cotizacion' }
   | { v: 'serie' }
   | { v: 'tipo'; serieId: string }
-  | { v: 'form'; tipoId: string; itemId?: string };
+  | { v: 'form'; tipoId: string; itemId?: string }
+  /** Desglose y cortes de la obra abierta, o de una guardada sin abrirla. */
+  | { v: 'despiece'; obra: 'actual' | string };
 
 export default function App() {
   const api = useCotizacion();
@@ -24,6 +27,7 @@ export default function App() {
   }, [vista]);
 
   const irA = (v: Vista) => setVista(v);
+  const obra = vista.v !== 'despiece' ? undefined : vista.obra === 'actual' ? api.actual : api.guardadas.find((g) => g.id === vista.obra);
   const tipoActual = vista.v === 'form' ? getTipo(vista.tipoId) : undefined;
   const serieActual = vista.v === 'tipo' ? getSerie(vista.serieId) : tipoActual ? getSerie(tipoActual.serieId) : undefined;
   const itemEditando = vista.v === 'form' && vista.itemId ? api.actual.items.find((i) => i.id === vista.itemId) : undefined;
@@ -37,7 +41,13 @@ export default function App() {
         {vista.v !== 'cotizacion' && (
           <nav className="migas" aria-label="Pasos">
             <button onClick={() => irA({ v: 'cotizacion' })}>Cotización</button>
-            {!itemEditando && (
+            {vista.v === 'despiece' && (
+              <>
+                <span>›</span>
+                <button disabled>Desglose y cortes</button>
+              </>
+            )}
+            {!itemEditando && vista.v !== 'despiece' && (
               <>
                 <span>›</span>
                 <button onClick={() => irA({ v: 'serie' })} disabled={vista.v === 'serie'}>
@@ -63,12 +73,14 @@ export default function App() {
           <VistaCotizacion
             api={api}
             onAgregar={() => irA({ v: 'serie' })}
+            onDespiece={(id) => irA({ v: 'despiece', obra: id })}
             onEditar={(itemId) => {
               const item = api.actual.items.find((i) => i.id === itemId);
               if (item) irA({ v: 'form', tipoId: item.tipoId, itemId });
             }}
           />
         )}
+        {obra && <VistaDespiece obra={obra} onConfig={(c) => api.guardarCortes(obra.id, c)} onVolver={() => irA({ v: 'cotizacion' })} />}
         {vista.v === 'serie' && <SeleccionSerie onElegir={(serieId) => irA({ v: 'tipo', serieId })} />}
         {vista.v === 'tipo' && <SeleccionTipo serieId={vista.serieId} onElegir={(tipoId) => irA({ v: 'form', tipoId })} />}
         {vista.v === 'form' && (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { getTipo } from '../pricing/catalog';
 import { formatoMedida, formatoMoneda, type CotizacionApi } from '../state/useCotizacion';
 import { IconoProducto } from './IconoProducto';
@@ -7,22 +7,33 @@ interface Props {
   api: CotizacionApi;
   onAgregar: () => void;
   onEditar: (itemId: string) => void;
+  /** Abre desglose y cortes de la cotización actual o de una obra guardada (id). */
+  onDespiece: (obra: 'actual' | string) => void;
 }
 
-export function VistaCotizacion({ api, onAgregar, onEditar }: Props) {
+export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece }: Props) {
   const { actual } = api;
   const [verGuardadas, setVerGuardadas] = useState(false);
+  const [faltaNombre, setFaltaNombre] = useState(false);
+  const campoNombre = useRef<HTMLInputElement>(null);
   const total = actual.items.reduce((s, i) => s + i.precioUnitario * i.cantidad, 0);
   const piezas = actual.items.reduce((s, i) => s + i.cantidad, 0);
   const conPendientes = actual.items.filter((i) => i.pendientes > 0).length;
 
   const guardar = () => {
-    const nombre = window.prompt('Nombre de la cotización', actual.nombre || actual.cliente || '');
-    if (nombre && nombre.trim()) api.guardar(nombre.trim());
+    const nombre = actual.nombre.trim();
+    if (!nombre) {
+      setFaltaNombre(true);
+      campoNombre.current?.focus();
+      return;
+    }
+    const repetida = api.guardadas.some((g) => g.id !== actual.id && g.nombre.toLowerCase() === nombre.toLowerCase());
+    if (repetida && !window.confirm(`Ya hay otra obra llamada "${nombre}". ¿Guardar esta también con ese nombre?`)) return;
+    api.guardar(nombre);
   };
 
   const nueva = () => {
-    if (actual.items.length === 0 || window.confirm('¿Empezar una cotización nueva? Lo que no hayas guardado se perderá.')) api.nueva();
+    if (!api.sinGuardar || window.confirm('¿Empezar una cotización nueva? Lo que no hayas guardado se perderá.')) api.nueva();
   };
 
   return (
@@ -30,12 +41,26 @@ export function VistaCotizacion({ api, onAgregar, onEditar }: Props) {
       <section className="no-print">
         <div className="cabecera-cot">
           <label>
+            Obra
+            <input
+              ref={campoNombre}
+              value={actual.nombre}
+              aria-invalid={faltaNombre}
+              onChange={(e) => {
+                setFaltaNombre(false);
+                api.actualizar({ nombre: e.target.value });
+              }}
+              placeholder="ej. Casa López"
+            />
+            {faltaNombre && <span className="error-campo">Ponle nombre a la obra para guardarla.</span>}
+          </label>
+          <label>
             Cliente
             <input value={actual.cliente} onChange={(e) => api.actualizar({ cliente: e.target.value })} placeholder="Nombre del cliente" />
           </label>
           <label>
             Notas
-            <input value={actual.notas} onChange={(e) => api.actualizar({ notas: e.target.value })} placeholder="Opcional: obra, condiciones, vigencia…" />
+            <input value={actual.notas} onChange={(e) => api.actualizar({ notas: e.target.value })} placeholder="Opcional: condiciones, vigencia…" />
           </label>
         </div>
 
@@ -44,11 +69,14 @@ export function VistaCotizacion({ api, onAgregar, onEditar }: Props) {
             + Agregar producto
           </button>
           <span className="espacio" />
-          <button className="btn" onClick={guardar} disabled={actual.items.length === 0}>
-            Guardar
+          <button className="btn" onClick={guardar} disabled={!api.sinGuardar}>
+            {api.sinGuardar || actual.items.length === 0 ? 'Guardar obra' : 'Obra guardada'}
           </button>
           <button className="btn" onClick={() => setVerGuardadas(true)}>
-            Guardadas ({api.guardadas.length})
+            Obras ({api.guardadas.length})
+          </button>
+          <button className="btn" onClick={() => onDespiece('actual')} disabled={actual.items.length === 0}>
+            Desglose y cortes
           </button>
           <button className="btn" onClick={() => window.print()} disabled={actual.items.length === 0}>
             Imprimir / PDF
@@ -128,10 +156,10 @@ export function VistaCotizacion({ api, onAgregar, onEditar }: Props) {
 
       {verGuardadas && (
         <div className="modal-fondo no-print" onClick={() => setVerGuardadas(false)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Cotizaciones guardadas">
-            <h2>Cotizaciones guardadas</h2>
+          <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Obras guardadas">
+            <h2>Obras guardadas</h2>
             {api.guardadas.length === 0 ? (
-              <p className="muted">Aún no hay cotizaciones guardadas en este navegador.</p>
+              <p className="muted">Aún no hay obras guardadas en este navegador.</p>
             ) : (
               <ul className="lista-guardadas">
                 {api.guardadas.map((c) => (
@@ -146,13 +174,16 @@ export function VistaCotizacion({ api, onAgregar, onEditar }: Props) {
                     <button
                       className="btn"
                       onClick={() => {
-                        if (actual.items.length === 0 || window.confirm(`¿Abrir "${c.nombre}"? Se reemplaza la cotización actual.`)) {
+                        if (!api.sinGuardar || window.confirm(`¿Abrir "${c.nombre}"? Se pierden los cambios sin guardar de la cotización actual.`)) {
                           api.abrir(c);
                           setVerGuardadas(false);
                         }
                       }}
                     >
                       Abrir
+                    </button>
+                    <button className="btn" onClick={() => onDespiece(c.id)}>
+                      Desglose y cortes
                     </button>
                     <button className="link link-rojo" onClick={() => window.confirm(`¿Eliminar "${c.nombre}"?`) && api.borrarGuardada(c.id)}>
                       Eliminar
@@ -161,7 +192,7 @@ export function VistaCotizacion({ api, onAgregar, onEditar }: Props) {
                 ))}
               </ul>
             )}
-            <p className="muted small">Las cotizaciones se guardan en este navegador; no se comparten entre dispositivos.</p>
+            <p className="muted small">Las obras se guardan en este navegador; no se comparten entre dispositivos.</p>
             <div className="acciones">
               <button className="btn" onClick={() => setVerGuardadas(false)}>
                 Cerrar
@@ -185,6 +216,7 @@ function HojaImpresion({ api, total }: { api: CotizacionApi; total: number }) {
         <h1>Cotización</h1>
         <div>
           <div>Fecha: {new Date().toLocaleDateString('es-MX', { dateStyle: 'long' })}</div>
+          {actual.nombre && <div>Obra: {actual.nombre}</div>}
           {actual.cliente && <div>Cliente: {actual.cliente}</div>}
         </div>
       </header>

@@ -4,13 +4,20 @@
  *
  * Todas las medidas están en cm.
  */
-import type { Desglose } from './breakdown';
+import type { Desglose, PiezaPerfil, TipoCorte } from './breakdown';
+import type { DescuentosBatiente, DescuentosCorrediza, DescuentosFijo } from './descuentos';
 import type { DatosProducto } from './types';
 
 const num = (v: unknown, def = 0) => {
   const n = typeof v === 'number' ? v : parseFloat(String(v ?? ''));
   return Number.isFinite(n) ? n : def;
 };
+const pieza = (uso: string, largo: number, cantidad: number, corte: TipoCorte): PiezaPerfil => ({ uso, largo, cantidad, corte });
+/** Marco de 4 lados a inglete: 2 horizontales + 2 verticales por cada `n`. */
+const cuadro = (uso: string, ancho: number, alto: number, n = 1) => [
+  pieza(`${uso} horizontal`, ancho, 2 * n, '45'),
+  pieza(`${uso} vertical`, alto, 2 * n, '45'),
+];
 const bool = (v: unknown) => v === true || v === 'true';
 
 /** Valida medidas comunes. Devuelve false si hay errores. */
@@ -37,14 +44,7 @@ export interface ConfigCorrediza {
     adaptadorRiel: string;
     mosquitero: string;
   };
-  descuentos: {
-    /** Se resta a la altura de cada hoja. */
-    hojaVertical: number;
-    /** Se resta a cada altura de traslape / adaptador OXXO. */
-    traslape: number;
-    /** Se resta al ancho y alto de cada hoja para obtener el vidrio. */
-    vidrio: number;
-  };
+  descuentos: DescuentosCorrediza;
   herrajes: {
     carretilla: string;
     /** Jaladera / cierre: 1 por hoja móvil. */
@@ -78,18 +78,20 @@ export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProdu
   const A = d.height;
   const anchoHoja = W / n;
   const perimetroMarco = 2 * (W + A);
-  const perimetroHoja = 2 * (anchoHoja + A - D.hojaVertical);
+  const cortaAncho = anchoHoja - D.hojaHorizontal;
+  const cortaAlto = A - D.hojaVertical;
+  const perimetroHoja = 2 * (cortaAncho + cortaAlto);
   const perimetroHojas = perimetroHoja * n;
 
   // Perfiles
-  out.perfil(P.marco, perimetroMarco, 'Perímetro del marco');
-  out.perfil(P.hoja, perimetroHojas, `${n} hojas`);
+  out.perfil(P.marco, cuadro('Marco', W, A), 'Perímetro del marco');
+  out.perfil(P.hoja, cuadro('Hoja', cortaAncho, cortaAlto, n), `${n} hojas`);
   const alturasTraslape = oxxo ? 2 * (n - 2) : 2 * (n - 1);
-  out.perfil(P.traslape, (A - D.traslape) * alturasTraslape, `${alturasTraslape} alturas`);
-  if (oxxo) out.perfil(P.adaptadorOxxo, A - D.traslape, 'Cruce central');
+  out.perfil(P.traslape, [pieza('Traslape', A - D.traslape, alturasTraslape, '90')], `${alturasTraslape} alturas`);
+  if (oxxo) out.perfil(P.adaptadorOxxo, [pieza('Adaptador OXXO', A - D.traslape, 1, '90')], 'Cruce central');
 
   const rielesExtra = oxxo ? 0 : Math.max(0, n - cfg.rielesBase);
-  if (rielesExtra > 0) out.perfil(P.adaptadorRiel, 2 * W * rielesExtra, `${rielesExtra} riel(es) extra`);
+  if (rielesExtra > 0) out.perfil(P.adaptadorRiel, [pieza('Riel extra', W, 2 * rielesExtra, '90')], `${rielesExtra} riel(es) extra`);
 
   // Vidrio (por hoja)
   const areaVidrio = Math.max(0, anchoHoja - D.vidrio) * Math.max(0, A - D.vidrio) * n;
@@ -98,7 +100,7 @@ export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProdu
   // Mosquitero: corrediza 1, OXXO 2 (uno por cada móvil central)
   if (bool(d.mosquitero)) {
     const mosquiteros = oxxo ? 2 : 1;
-    out.perfil(P.mosquitero, perimetroHoja * mosquiteros, `${mosquiteros} mosquitero(s)`);
+    out.perfil(P.mosquitero, cuadro('Mosquitero', cortaAncho, cortaAlto, mosquiteros), `${mosquiteros} mosquitero(s)`);
     out.area('Tela Mosquitera', anchoHoja * A * mosquiteros);
     out.pieza('Unero', mosquiteros);
   }
@@ -130,7 +132,7 @@ export const describirCorrediza = (oxxo: boolean) => (d: DatosProducto) => {
 
 export interface ConfigFijo {
   perfiles: { marco: string; junquillo: string };
-  descuentos: { vidrio: number };
+  descuentos: DescuentosFijo;
   pijas: number;
 }
 
@@ -141,8 +143,9 @@ export const fijo = (cfg: ConfigFijo) => (d: DatosProducto, out: Desglose) => {
   const W = d.width;
   const A = d.height;
   const perimetro = 2 * (W + A);
-  out.perfil(cfg.perfiles.marco, perimetro, 'Perímetro');
-  out.perfil(cfg.perfiles.junquillo, perimetro, 'Perímetro');
+  out.perfil(cfg.perfiles.marco, cuadro('Marco', W, A), 'Perímetro');
+  const J = cfg.descuentos.junquillo;
+  out.perfil(cfg.perfiles.junquillo, cuadro('Junquillo', W - J, A - J), 'Perímetro');
   out.vidrio(String(d.vidrio), String(d.grosor), Math.max(0, W - cfg.descuentos.vidrio) * Math.max(0, A - cfg.descuentos.vidrio));
   out.metros('Vinil', perimetro);
   out.pieza('Pija', cfg.pijas);
@@ -161,12 +164,7 @@ export interface ConfigBatiente {
     /** Travesaño inferior de la hoja (puertas). */
     zoclo?: string;
   };
-  descuentos: {
-    /** Se resta al ancho (por hoja) y al alto para obtener la hoja. */
-    hoja: number;
-    /** Se resta al ancho (por hoja) y al alto para junquillo y vidrio. */
-    vidrio: number;
-  };
+  descuentos: DescuentosBatiente;
   /** Puertas: el marco va en 3 lados (sin umbral). */
   marcoTresLados?: boolean;
   /** Herrajes por hoja: [nombre aditamento, cantidad por hoja | función]. */
@@ -191,16 +189,24 @@ export const batiente = (cfg: ConfigBatiente) => (d: DatosProducto, out: Desglos
   const anchoVidrio = Math.max(0, W / hojas - D.vidrio);
   const altoVidrio = Math.max(0, A - D.vidrio);
 
-  out.perfil(P.marco, cfg.marcoTresLados ? W + 2 * A : 2 * (W + A), cfg.marcoTresLados ? '3 lados' : 'Perímetro');
+  if (cfg.marcoTresLados) {
+    out.perfil(P.marco, [pieza('Marco superior', W, 1, '45'), pieza('Marco vertical', A, 2, '45-90')], '3 lados');
+  } else {
+    out.perfil(P.marco, cuadro('Marco', W, A), 'Perímetro');
+  }
   const nombreHoja = typeof P.hoja === 'function' ? P.hoja(d) : P.hoja;
   if (P.zoclo) {
     // Puerta: zoclo abajo, perfil de hoja en los otros 3 lados
-    out.perfil(nombreHoja, (anchoHoja + 2 * altoHoja) * hojas, `${hojas} hoja(s)`);
-    out.perfil(P.zoclo, anchoHoja * hojas);
+    out.perfil(
+      nombreHoja,
+      [pieza('Hoja superior', anchoHoja, hojas, '45'), pieza('Hoja vertical', altoHoja, 2 * hojas, '45-90')],
+      `${hojas} hoja(s)`,
+    );
+    out.perfil(P.zoclo, [pieza('Zoclo', anchoHoja, hojas, '90')]);
   } else {
-    out.perfil(nombreHoja, 2 * (anchoHoja + altoHoja) * hojas, `${hojas} hoja(s)`);
+    out.perfil(nombreHoja, cuadro('Hoja', anchoHoja, altoHoja, hojas), `${hojas} hoja(s)`);
   }
-  out.perfil(P.junquillo, 2 * (anchoVidrio + altoVidrio) * hojas);
+  out.perfil(P.junquillo, cuadro('Junquillo', anchoVidrio, altoVidrio, hojas));
   out.vidrio(String(d.vidrio), String(d.grosor), anchoVidrio * altoVidrio * hojas);
 
   for (const [nombre, cant, nota] of cfg.herrajesPorHoja) {
