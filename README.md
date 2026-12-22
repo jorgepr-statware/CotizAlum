@@ -32,11 +32,19 @@ Las medidas de corte salen de los descuentos de `src/pricing/descuentos.ts`. Cam
 
 | Archivo | Contenido |
 |---|---|
-| `precios_aluminio.json` | Precio de la **tira completa** (`medida`, normalmente 610 cm) por color. Las columnas de color se leen automáticamente: si agregas una columna nueva (ej. `"champagne"`), aparece como opción de color. |
+| `precios_aluminio.json` | Lista completa del proveedor: precio de la **tira completa** por clave y color, y su largo (`medida`, cm). **No se edita a mano**: se genera desde el Excel (ver abajo). |
 | `precios_vidrio.json` | Precio por m² según tipo y grosor (mm). |
 | `precios_aditamentos.json` | Precio por pieza. Felpa y vinil van por metro y la tela mosquitera por m². |
 
-Un precio igual a `1` significa "pendiente". Cuando actualices los precios, vuelve a publicar la app y usa **Recalcular precios** en las cotizaciones que ya tenías abiertas.
+### Actualizar los precios de perfiles
+
+1. Guarda el Excel del proveedor (formato de Grupo Dialuc: columnas CLAVE, DESCRIPCIÓN, LONG y una por color).
+2. Corre `npm run precios -- "ruta/a/la lista.xlsx"`. Muestra cuántos precios suben y bajan, y qué claves aparecieron o desaparecieron.
+3. Corre `npm test`: falla si una clave que usa el cotizador ya no viene en la lista.
+
+Las series (`src/pricing/series/*.ts`) apuntan a la **clave** del proveedor, no al nombre. Las columnas de color se traducen en `COLORES`, al inicio de `scripts/importar-precios.mjs`; ahí se agrega un color nuevo.
+
+En vidrio y aditamentos, un precio igual a `1` significa "pendiente". Cuando actualices los precios, vuelve a publicar la app y usa **Recalcular precios** en las cotizaciones que ya tenías abiertas.
 
 ## Estructura
 

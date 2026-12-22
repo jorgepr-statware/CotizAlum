@@ -3,7 +3,7 @@
  *
  * Para agregar una serie nueva:
  *   1. Crea src/pricing/series/serieXXXX.ts (copia serie2500.ts como base).
- *   2. Agrega sus perfiles a src/assets/precios_aluminio.json (precio 1 si aún no lo tienes).
+ *   2. Usa la clave del proveedor de cada perfil (src/assets/precios_aluminio.json, generado desde el Excel).
  *   3. Agrégala a SERIES abajo. La interfaz la muestra automáticamente.
  */
 import { Desglose, type ResultadoPrecio } from './breakdown';

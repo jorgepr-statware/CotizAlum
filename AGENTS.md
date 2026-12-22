@@ -10,7 +10,8 @@ Webapp (Vite + React 19 + TypeScript, sin router ni backend) para cotizar ventan
 
 ## Reglas
 - Todo cálculo de precio vive en `src/pricing`. La UI no calcula nada.
-- Los nombres de perfil/aditamento en `series/*.ts` deben coincidir **exactamente** con `nombre` en los JSON de `src/assets`. Una pieza nueva se agrega al JSON con precio `1` (= pendiente).
+- Los perfiles en `series/*.ts` se indican con la **clave** del proveedor (número) de `precios_aluminio.json`; un texto significa "sin clave todavía" y sale sin precio. Ese JSON se genera con `npm run precios -- lista.xlsx` (`scripts/importar-precios.mjs`); no se edita a mano.
+- Los aditamentos y vidrios se buscan por `nombre` exacto en sus JSON. Una pieza nueva se agrega con precio `1` (= pendiente).
 - Una serie nueva va en un archivo `series/serieXXXX.ts` y se agrega a `SERIES` en `catalog.ts`. Las fórmulas genéricas están en `formulas.ts` y se parametrizan con perfiles, descuentos (cm) y herrajes.
 - Los descuentos de corte viven solo en `descuentos.ts`. `Desglose.perfil` recibe piezas (uso, largo, cantidad, ángulo): de ahí salen el precio y el plan de cortes (`cortes.ts`).
 - Medidas internas en cm; el vidrio y la tela se cobran por m²; los perfiles, proporcionalmente a la tira (`medida`).

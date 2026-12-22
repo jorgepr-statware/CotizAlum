@@ -1,7 +1,8 @@
 /**
  * Acceso a las listas de precios (JSON en src/assets).
  *
- * - precios_aluminio.json  -> precio de la TIRA completa (campo "medida", normalmente 610 cm) por color.
+ * - precios_aluminio.json  -> lista del proveedor: precio de la TIRA completa ("medida", en cm) por color.
+ *                             Se genera con `npm run precios -- lista.xlsx`; no se edita a mano.
  * - precios_vidrio.json    -> precio por m² según tipo y grosor (mm).
  * - precios_aditamentos.json -> precio por pieza (o por metro / m² según el aditamento).
  *
@@ -15,13 +16,22 @@ import aditamentosData from '../assets/precios_aditamentos.json';
 export const PRECIO_PENDIENTE = 1;
 
 export interface PerfilPrecio {
-  id: number;
+  /** Clave del proveedor. Es lo que usan las series para encontrar el perfil. */
+  clave: number;
   nombre: string;
-  serie: string;
+  /** Largo de la tira en cm. */
   medida: number;
-  nota?: string;
-  [color: string]: string | number | undefined;
+  /** Hoja y sección del Excel donde aparece. */
+  secciones: string[];
+  /** Precio de la tira por color (id de color). */
+  precios: Record<string, number>;
 }
+
+/**
+ * Cómo una serie indica un perfil: la clave del proveedor (número) o, si aún no tiene,
+ * un texto que lo describe. Un texto siempre sale como "sin precio" en el desglose.
+ */
+export type PerfilRef = number | string;
 
 export interface VidrioPrecio {
   nombre: string;
@@ -34,19 +44,16 @@ export interface AditamentoPrecio {
   precio: number;
 }
 
-export const PERFILES = aluminioData as unknown as PerfilPrecio[];
+const ALUMINIO = aluminioData as unknown as { proveedor: string; archivo: string; importado: string; colores: { id: string; nombre: string }[]; perfiles: PerfilPrecio[] };
+export const PERFILES = ALUMINIO.perfiles;
+export const LISTA_ALUMINIO = { proveedor: ALUMINIO.proveedor, archivo: ALUMINIO.archivo, importado: ALUMINIO.importado };
 export const VIDRIOS = vidrioData as unknown as VidrioPrecio[];
 export const ADITAMENTOS = aditamentosData as unknown as AditamentoPrecio[];
 
-const NO_COLOR_KEYS = new Set(['id', 'nombre', 'serie', 'medida', 'nota']);
 const norm = (s: string) => s.trim().toLowerCase();
 
-/** Colores disponibles: se leen de las columnas del JSON de aluminio. */
-export const getColores = (): { label: string; value: string }[] => {
-  const keys = new Set<string>();
-  PERFILES.forEach((p) => Object.keys(p).forEach((k) => !NO_COLOR_KEYS.has(k) && keys.add(k)));
-  return [...keys].map((k) => ({ label: k.charAt(0).toUpperCase() + k.slice(1), value: k }));
-};
+/** Colores disponibles, en el orden del JSON de aluminio. */
+export const getColores = (): { label: string; value: string }[] => ALUMINIO.colores.map((c) => ({ label: c.nombre, value: c.id }));
 
 export const getTiposVidrio = (): { label: string; value: string }[] =>
   VIDRIOS.map((v) => ({ label: v.nombre, value: v.nombre }));
@@ -60,6 +67,9 @@ export const getGrosoresVidrio = (tipo: string): { label: string; value: string 
     .map((k) => ({ label: `${k} mm`, value: k }));
 };
 
-export const findPerfil = (nombre: string) => PERFILES.find((p) => norm(p.nombre) === norm(nombre));
+const POR_CLAVE = new Map(PERFILES.map((p) => [p.clave, p]));
+export const findPerfil = (ref: PerfilRef) => (typeof ref === 'number' ? POR_CLAVE.get(ref) : undefined);
+/** Nombre con el que sale un perfil en desglose y cortes: "1699 HOJA PERIMERAL". */
+export const nombrePerfil = (p: PerfilPrecio) => `${p.clave} ${p.nombre}`;
 export const findVidrio = (nombre: string) => VIDRIOS.find((v) => norm(v.nombre) === norm(nombre));
 export const findAditamento = (nombre: string) => ADITAMENTOS.find((a) => norm(a.nombre) === norm(nombre));

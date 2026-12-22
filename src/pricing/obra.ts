@@ -1,7 +1,6 @@
 /** Desglose consolidado de varias ventanas y lista de piezas de perfil a cortar. */
 import type { LineaDesglose, TipoCorte } from './breakdown';
 import { calcularPrecio, getTipo } from './catalog';
-import { findPerfil } from './prices';
 
 /** Lo mínimo que se necesita de un producto de la cotización. */
 export interface ProductoObra {
@@ -13,7 +12,7 @@ export interface ProductoObra {
   datos: Record<string, unknown>;
 }
 
-export interface LineaTotal extends Omit<LineaDesglose, 'piezas' | 'nota'> {
+export interface LineaTotal extends Omit<LineaDesglose, 'piezas' | 'nota' | 'medida'> {
   /** Solo perfiles. */
   color?: string;
   /** Solo perfiles: equivalente en tiras completas, sin contar merma. */
@@ -50,6 +49,7 @@ export const clavesVentana = (productos: { id: string }[]) => new Map(productos.
 export const desglosarObra = (productos: ProductoObra[], seleccion: ReadonlySet<string>): DesgloseObra => {
   const claves = clavesVentana(productos);
   const lineas = new Map<string, LineaTotal>();
+  const medidas = new Map<LineaTotal, number>();
   const piezas: PiezaCorte[] = [];
   const conError: string[] = [];
   let total = 0;
@@ -81,6 +81,7 @@ export const desglosarObra = (productos: ProductoObra[], seleccion: ReadonlySet<
           cantidad: l.cantidad * p.cantidad,
           importe: l.importe * p.cantidad,
         });
+        if (l.medida) medidas.set(lineas.get(k)!, l.medida);
       }
       for (const z of l.piezas ?? []) {
         piezas.push({
@@ -99,7 +100,8 @@ export const desglosarObra = (productos: ProductoObra[], seleccion: ReadonlySet<
   const salida = [...lineas.values()].sort((a, b) => ORDEN[a.tipo] - ORDEN[b.tipo] || a.concepto.localeCompare(b.concepto, 'es'));
   for (const l of salida) {
     l.cantidad = Math.round(l.cantidad * 100) / 100;
-    if (l.tipo === 'perfil') l.tiras = l.cantidad / (findPerfil(l.concepto)?.medida ?? 610);
+    const medida = medidas.get(l);
+    if (medida) l.tiras = l.cantidad / medida;
   }
   return { lineas: salida, total: Math.round(total * 100) / 100, piezas, conError };
 };

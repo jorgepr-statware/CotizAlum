@@ -1,6 +1,6 @@
 /**
  * SERIE 4000
- * Perfiles = nombres exactos en precios_aluminio.json (columna "nombre").
+ * Perfiles = clave del proveedor en precios_aluminio.json (hoja EUROALUM del Excel).
  * Los descuentos de corte se ajustan en ../descuentos.ts.
  */
 import { corrediza, describirCorrediza, fijo, type ConfigCorrediza } from '../formulas';
@@ -10,12 +10,12 @@ import type { Serie } from '../types';
 
 const CORREDIZA_4000: ConfigCorrediza = {
   perfiles: {
-    marco: 'MARCO PERIMETRAL TRIPLE',
-    hoja: 'HOJA PERIMETRAL BOLEADA',
-    traslape: 'ADAPTADOR TRASLAPE',
-    adaptadorOxxo: 'ADAPTADOR OXXO',
-    adaptadorRiel: 'ADAPTADOR RIEL',
-    mosquitero: 'MOSQUITERO PERIMETRAL',
+    marco: 2346, // MARCO PERIMETRAL TRIPLE 101.6mm
+    hoja: 2297, // HOJA PERIMETRAL REDONDA (Indalum: hoja de ventana; la 2316 es de puerta)
+    traslape: 2276, // ADAPTADOR TRASLAPE REDONDO
+    adaptadorOxxo: 2292, // CERCO OXXO REDONDO
+    adaptadorRiel: 2361, // ADAPTADOR RIEL TRIPLE
+    mosquitero: 2199, // MOSQUITERO CORREDIZO VENTANA
   },
   descuentos: D.CORREDIZA_4000,
   herrajes: { carretilla: 'Carretilla', cierre: 'Jaladera de Embutir', pijas: 6 },
@@ -68,7 +68,7 @@ export const SERIE_4000: Serie = {
       icono: 'fijo',
       inputs: [inputColor(), ...inputsVidrio()],
       calcular: fijo({
-        perfiles: { marco: 'FIJO RIEL', junquillo: 'JUNQUILLO REDONDO' },
+        perfiles: { marco: 12013, junquillo: 12012 }, // FIJO 101, JUNQUILLO REDONDO
         descuentos: D.FIJO_4000,
         pijas: 6,
       }),

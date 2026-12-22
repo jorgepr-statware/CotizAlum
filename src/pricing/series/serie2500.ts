@@ -1,8 +1,7 @@
 /**
  * SERIE 2500
- * Las piezas que empiezan con "2500 ..." se agregaron con precio 1 (pendiente)
- * en precios_aluminio.json. Actualiza precios y, si tu proveedor usa otro nombre,
- * cambia el nombre aquí y en el JSON.
+ * Perfiles = clave del proveedor en precios_aluminio.json (hoja EUROALUM del Excel).
+ * Un texto en lugar de clave = la lista no trae ese perfil: sale "sin precio" en el desglose.
  *
  * Los descuentos son aproximados: ajústalos en ../descuentos.ts con tu despiece real.
  */
@@ -13,12 +12,12 @@ import type { InputField, Serie } from '../types';
 
 const CORREDIZA_2500: ConfigCorrediza = {
   perfiles: {
-    marco: '2500 MARCO CORREDIZO',
-    hoja: '2500 HOJA CORREDIZA',
-    traslape: '2500 TRASLAPE',
-    adaptadorOxxo: '2500 ADAPTADOR OXXO',
-    adaptadorRiel: '2500 ADAPTADOR RIEL',
-    mosquitero: '2500 MOSQUITERO',
+    marco: 1695, // Excel: "RIEL TRIPLE"; Indalum: 1695 = riel doble
+    hoja: 1699, // HOJA PERIMERAL
+    traslape: 1619, // ADAPTADOR TRASLAPE
+    adaptadorOxxo: 'Adaptador OXXO 2500 (no viene en la lista)',
+    adaptadorRiel: 'Adaptador riel 2500 (no viene en la lista)',
+    mosquitero: 1612, // MOSQUITERO PERIMETRAL
   },
   descuentos: D.CORREDIZA_2500,
   herrajes: { carretilla: 'Carretilla', cierre: 'Jaladera de Embutir', pijas: 6 },
@@ -27,12 +26,12 @@ const CORREDIZA_2500: ConfigCorrediza = {
 
 const PUERTA_CORREDIZA_2500: ConfigCorrediza = {
   perfiles: {
-    marco: '2500 MARCO PUERTA CORREDIZA',
-    hoja: '2500 HOJA PUERTA CORREDIZA',
-    traslape: '2500 TRASLAPE',
-    adaptadorOxxo: '2500 ADAPTADOR OXXO',
-    adaptadorRiel: '2500 ADAPTADOR RIEL',
-    mosquitero: '2500 MOSQUITERO PUERTA',
+    marco: 1695,
+    hoja: 1699, // Indalum usa la misma hoja en ventana y puerta corrediza
+    traslape: 1619,
+    adaptadorOxxo: 'Adaptador OXXO 2500 (no viene en la lista)',
+    adaptadorRiel: 'Adaptador riel 2500 (no viene en la lista)',
+    mosquitero: 1612,
   },
   descuentos: D.PUERTA_CORREDIZA_2500,
   herrajes: { carretilla: 'Carretilla Puerta', cierre: 'Cerradura Puerta', pijas: 8 },
@@ -40,8 +39,6 @@ const PUERTA_CORREDIZA_2500: ConfigCorrediza = {
 };
 
 const inputHojas = (max: number): InputField => ({ id: 'hojas', label: 'Número de hojas', type: 'stepper', defaultValue: 1, min: 1, max });
-
-const AVISO_BATIENTE = 'Usa los perfiles "batiente" que ya existían en la lista (MARCO BATIENTE BOLEADO, JUNQUILLO PARA BATIENTE). Verifica que sean de la Serie 2500.';
 
 export const SERIE_2500: Serie = {
   id: '2500',
@@ -89,7 +86,7 @@ export const SERIE_2500: Serie = {
       icono: 'fijo',
       inputs: [inputColor(), ...inputsVidrio()],
       calcular: fijo({
-        perfiles: { marco: '2500 FIJO', junquillo: '2500 JUNQUILLO' },
+        perfiles: { marco: 1618, junquillo: 1668 }, // MARCO FIJO Y BATIENTE, JUNQUILLO REDONDO
         descuentos: D.FIJO_2500,
         pijas: 6,
       }),
@@ -101,7 +98,6 @@ export const SERIE_2500: Serie = {
       nombre: 'Abatible',
       descripcion: 'Abre como puerta, hacia adentro o hacia afuera.',
       icono: 'abatible',
-      aviso: AVISO_BATIENTE,
       inputs: [
         inputColor(),
         inputHojas(2),
@@ -119,9 +115,9 @@ export const SERIE_2500: Serie = {
       ],
       calcular: batiente({
         perfiles: {
-          marco: 'MARCO BATIENTE BOLEADO',
-          hoja: (d) => (d.apertura === 'interior' ? 'HOJA APERTURA INTERIOR' : 'HOJA APERTURA EXTERIOR'),
-          junquillo: 'JUNQUILLO PARA BATIENTE',
+          marco: 1677, // MARCO BATIENTE VENTANA
+          hoja: (d) => (d.apertura === 'interior' ? 1680 : 1678), // HOJA VENTANA APERT INT / EXT
+          junquillo: 1668, // JUNQUILLO REDONDO
         },
         descuentos: D.ABATIBLE_2500,
         herrajesPorHoja: [
@@ -140,10 +136,9 @@ export const SERIE_2500: Serie = {
       nombre: 'Proyección',
       descripcion: 'Bisagra arriba, abre hacia afuera con brazos de proyección.',
       icono: 'proyeccion',
-      aviso: AVISO_BATIENTE,
       inputs: [inputColor(), inputHojas(3), ...inputsVidrio()],
       calcular: batiente({
-        perfiles: { marco: 'MARCO BATIENTE BOLEADO', hoja: '2500 HOJA PROYECTANTE', junquillo: 'JUNQUILLO PARA BATIENTE' },
+        perfiles: { marco: 1677, hoja: 1678, junquillo: 1668 },
         descuentos: D.PROYECCION_2500,
         herrajesPorHoja: [
           ['Brazo de Proyeccion', 1, '1 par por hoja'],
@@ -161,7 +156,7 @@ export const SERIE_2500: Serie = {
       icono: 'puerta-abatible',
       inputs: [inputColor(), inputHojas(2), ...inputsVidrio()],
       calcular: batiente({
-        perfiles: { marco: '2500 MARCO PUERTA', hoja: '2500 HOJA PUERTA', junquillo: 'JUNQUILLO PARA BATIENTE', zoclo: '2500 ZOCLO PUERTA' },
+        perfiles: { marco: 1681, hoja: 1683, junquillo: 1684, zoclo: 1692 }, // MARCO BATIENTE PUERTA, HOJA PUERTA APERT, JUNQUILLO RECTO, ZOCLO
         descuentos: D.PUERTA_ABATIBLE_2500,
         marcoTresLados: true,
         herrajesPorHoja: [

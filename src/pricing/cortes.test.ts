@@ -147,11 +147,11 @@ describe('desglose de obra', () => {
   it('solo suma las ventanas elegidas y conserva su clave', () => {
     const d = desglosarObra(OBRA, new Set(['c']));
     expect(new Set(d.piezas.map((p) => p.ventana))).toEqual(new Set(['V3']));
-    expect(d.lineas.find((l) => l.concepto === 'FIJO RIEL')!.cantidad).toBe(900);
+    expect(d.lineas.find((l) => l.concepto === '12013 FIJO 101')!.cantidad).toBe(900);
   });
 
   it('separa el mismo perfil por color', () => {
-    const marcos = desglosarObra(OBRA, TODAS).lineas.filter((l) => l.concepto === 'MARCO PERIMETRAL TRIPLE');
+    const marcos = desglosarObra(OBRA, TODAS).lineas.filter((l) => l.concepto === '2346 MARCO PERIMETRAL TRIPLE 101.6mm');
     expect(marcos.map((l) => l.color).sort()).toEqual(['gris', 'negro']);
   });
 
@@ -164,7 +164,7 @@ describe('desglose de obra', () => {
 
   it('el plan de la obra completa corta todo, respeta cada tira y es reproducible', () => {
     const { piezas } = desglosarObra(OBRA, TODAS);
-    const c = cfg({ largos: [610, 460], sobrantes: [{ id: 'x', perfil: 'HOJA PERIMETRAL BOLEADA', color: 'negro', largo: 240, cantidad: 2 }] });
+    const c = cfg({ largos: [610, 460], sobrantes: [{ id: 'x', perfil: '2297 HOJA PERIMETRAL REDONDA', color: 'negro', largo: 240, cantidad: 2 }] });
     const plan = planearCortes(piezas, c);
     verificar(piezas, c, plan);
     expect(plan.grupos.every((g) => g.noCaben.length === 0)).toBe(true);

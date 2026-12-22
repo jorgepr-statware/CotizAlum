@@ -1,328 +1,4620 @@
-[
-  {
-    "id": 2238,
-    "nombre": "MARCO PERIMETRAL TRIPLE",
-    "serie": "4000",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1594.5,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1819.89
-  },
-  {
-    "id": 2238,
-    "nombre": "HOJA PERIMETRAL BOLEADA",
-    "serie": "4000",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1276.36,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1363.45
-  },
-  {
-    "id": 2238,
-    "nombre": "ADAPTADOR TRASLAPE",
-    "serie": "4000",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 382.72,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 448.03
-  },
-  {
-    "id": 2238,
-    "nombre": "ADAPTADOR OXXO",
-    "serie": "4000",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 500,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 338.12
-  },
-  {
-    "id": 2238,
-    "nombre": "MOSQUITERO PERIMETRAL",
-    "serie": "4000",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1141.96,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1301.48
-  },
-  {
-    "id": 2238,
-    "nombre": "MARCO BATIENTE BOLEADO",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1171.92,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 2238,
-    "nombre": "HOJA APERTURA EXTERIOR",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1272.85,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 2238,
-    "nombre": "JUNQUILLO REDONDO",
-    "serie": "4000",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 305.71,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 363.34
-  },
-  {
-    "id": 2238,
-    "nombre": "JUNQUILLO PARA BATIENTE",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 375.61,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 2238,
-    "nombre": "FIJO RIEL",
-    "serie": "4000",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1374.65,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1553.19
-  },
-  {
-    "id": 0,
-    "nombre": "ADAPTADOR RIEL",
-    "serie": "4000",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1,
-    "nota": "Riel extra para corredizas de más de 2 hojas"
-  },
-  {
-    "id": 0,
-    "nombre": "HOJA APERTURA INTERIOR",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1,
-    "nota": "Hoja de abatible que abre hacia adentro"
-  },
-  {
-    "id": 0,
-    "nombre": "2500 MARCO CORREDIZO",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 HOJA CORREDIZA",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 TRASLAPE",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 ADAPTADOR OXXO",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 ADAPTADOR RIEL",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 MOSQUITERO",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 FIJO",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 JUNQUILLO",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 HOJA PROYECTANTE",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 MARCO PUERTA",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 HOJA PUERTA",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 ZOCLO PUERTA",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 MARCO PUERTA CORREDIZA",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 HOJA PUERTA CORREDIZA",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  },
-  {
-    "id": 0,
-    "nombre": "2500 MOSQUITERO PUERTA",
-    "serie": "2500",
-    "medida": 610,
-    "blanco": 1,
-    "negro": 1,
-    "natural": 1,
-    "satinado": 1,
-    "madera": 1,
-    "gris": 1
-  }
-]
+{
+  "proveedor": "Grupo Dialuc",
+  "archivo": "RINE2.xlsx",
+  "importado": "2026-12-22",
+  "colores": [
+    {
+      "id": "negro",
+      "nombre": "Negro"
+    },
+    {
+      "id": "negro_pintura",
+      "nombre": "Negro pintura"
+    },
+    {
+      "id": "gris",
+      "nombre": "Gris Europa"
+    },
+    {
+      "id": "blanco",
+      "nombre": "Blanco"
+    },
+    {
+      "id": "natural",
+      "nombre": "Natural"
+    },
+    {
+      "id": "madera",
+      "nombre": "Madera"
+    },
+    {
+      "id": "madera_tex",
+      "nombre": "Madera Tex"
+    }
+  ],
+  "perfiles": [
+    {
+      "clave": 1677,
+      "nombre": "MARCO BATIENTE VENTANA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 581.4,
+        "negro_pintura": 587.25,
+        "gris": 630.96,
+        "blanco": 560.69,
+        "natural": 520.98,
+        "madera": 731.65,
+        "madera_tex": 755.71
+      }
+    },
+    {
+      "clave": 1675,
+      "nombre": "MARCO BAT. PARA MOSQ.FIJO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 594.4,
+        "negro_pintura": 600.34,
+        "gris": 644.73,
+        "blanco": 573.37,
+        "natural": 533.04,
+        "madera": 746.98,
+        "madera_tex": 771.42
+      }
+    },
+    {
+      "clave": 1678,
+      "nombre": "HOJA VENTANA APERT EXT",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 667.84,
+        "negro_pintura": 674.69,
+        "gris": 725.94,
+        "blanco": 643.55,
+        "natural": 596.99,
+        "madera": 843.98,
+        "madera_tex": 872.2
+      }
+    },
+    {
+      "clave": 1679,
+      "nombre": "HOJA VENTANA APERT INT REDON",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 677.01,
+        "negro_pintura": 682.3,
+        "gris": 721.82,
+        "blanco": 658.28,
+        "natural": 622.38,
+        "madera": 812.85,
+        "madera_tex": 834.61
+      }
+    },
+    {
+      "clave": 1680,
+      "nombre": "HOJA VENTANA.APERT INT.",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 663.89,
+        "negro_pintura": 670.52,
+        "gris": 720.14,
+        "blanco": 640.37,
+        "natural": 595.3,
+        "madera": 834.43,
+        "madera_tex": 861.75
+      }
+    },
+    {
+      "clave": 1681,
+      "nombre": "MARCO BATIENTE PUERTA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 780.08,
+        "negro_pintura": 788.01,
+        "gris": 847.35,
+        "blanco": 751.96,
+        "natural": 698.06,
+        "madera": 984.02,
+        "madera_tex": 1016.69
+      }
+    },
+    {
+      "clave": 1682,
+      "nombre": "HOJA PUERTA APERT EXT",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 871.25,
+        "negro_pintura": 880.02,
+        "gris": 945.61,
+        "blanco": 840.18,
+        "natural": 780.6,
+        "madera": 1096.66,
+        "madera_tex": 1132.76
+      }
+    },
+    {
+      "clave": 1683,
+      "nombre": "HOJA PUERTA APERT",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 871.25,
+        "negro_pintura": 880.02,
+        "gris": 945.61,
+        "blanco": 840.18,
+        "natural": 780.6,
+        "madera": 1096.66,
+        "madera_tex": 1132.76
+      }
+    },
+    {
+      "clave": 1684,
+      "nombre": "JUNQUILLO RECTO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 220.46,
+        "negro_pintura": 225.1,
+        "gris": 259.82,
+        "blanco": 204.01,
+        "natural": 172.47,
+        "madera": 339.78,
+        "madera_tex": 358.89
+      }
+    },
+    {
+      "clave": 1667,
+      "nombre": "JUNQUILLO DUO REDONDO 11.53 MM",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 197.73,
+        "negro_pintura": 202.37,
+        "gris": 237.09,
+        "blanco": 181.28,
+        "natural": 149.74,
+        "madera": 317.05,
+        "madera_tex": 336.17
+      }
+    },
+    {
+      "clave": 1668,
+      "nombre": "JUNQUILLO REDODNDO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 211.72,
+        "negro_pintura": 216.36,
+        "gris": 251.08,
+        "blanco": 195.27,
+        "natural": 163.73,
+        "madera": 331.04,
+        "madera_tex": 350.15
+      }
+    },
+    {
+      "clave": 1654,
+      "nombre": "HOJA DE LUJO APERTURA INTERIOR",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 1303.64,
+        "negro_pintura": 1314.22,
+        "gris": 1393.4,
+        "blanco": 1266.12,
+        "natural": 1194.2,
+        "madera": 1575.75,
+        "madera_tex": 1619.34
+      }
+    },
+    {
+      "clave": 1669,
+      "nombre": "PLETINA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 173.26,
+        "negro_pintura": 177.9,
+        "gris": 212.62,
+        "blanco": 156.81,
+        "natural": 125.27,
+        "madera": 292.58,
+        "madera_tex": 311.69
+      }
+    },
+    {
+      "clave": 1686,
+      "nombre": "JUNQUILLO RECTO DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 207.35,
+        "negro_pintura": 211.99,
+        "gris": 246.71,
+        "blanco": 190.9,
+        "natural": 159.36,
+        "madera": 326.67,
+        "madera_tex": 345.78
+      }
+    },
+    {
+      "clave": 1688,
+      "nombre": "MARCO BATIENTE DE LUJO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 996.71,
+        "negro_pintura": 1004.4,
+        "gris": 1061.87,
+        "blanco": 969.48,
+        "natural": 917.27,
+        "madera": 1194.25,
+        "madera_tex": 1225.89
+      }
+    },
+    {
+      "clave": 1689,
+      "nombre": "HOJA DE LUJO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 1303.69,
+        "negro_pintura": 1314.28,
+        "gris": 1393.47,
+        "blanco": 1266.16,
+        "natural": 1194.22,
+        "madera": 1575.87,
+        "madera_tex": 1619.47
+      }
+    },
+    {
+      "clave": 1690,
+      "nombre": "TRAVESAÑO DE LUJO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 1207.31,
+        "negro_pintura": 1211.95,
+        "gris": 1246.67,
+        "blanco": 1190.86,
+        "natural": 1159.32,
+        "madera": 1326.63,
+        "madera_tex": 1345.75
+      }
+    },
+    {
+      "clave": 1692,
+      "nombre": "ZOCLO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 1329.11,
+        "negro_pintura": 1334.97,
+        "gris": 1378.84,
+        "blanco": 1308.33,
+        "natural": 1268.48,
+        "madera": 1479.86,
+        "madera_tex": 1504.01
+      }
+    },
+    {
+      "clave": 1612,
+      "nombre": "MOSQUITERO PERIMETRAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 829.01,
+        "negro_pintura": 837.37,
+        "gris": 899.95,
+        "blanco": 799.35,
+        "natural": 742.51,
+        "madera": 1044.08,
+        "madera_tex": 1078.53
+      }
+    },
+    {
+      "clave": 1614,
+      "nombre": "MULLION PARA RIEL TRIPLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 313.11,
+        "negro_pintura": 317.75,
+        "gris": 352.47,
+        "blanco": 296.66,
+        "natural": 265.12,
+        "madera": 432.44,
+        "madera_tex": 451.55
+      }
+    },
+    {
+      "clave": 1616,
+      "nombre": "MULLION PARA RIEL DOBLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 222.21,
+        "negro_pintura": 226.85,
+        "gris": 261.57,
+        "blanco": 205.76,
+        "natural": 174.22,
+        "madera": 341.53,
+        "madera_tex": 360.64
+      }
+    },
+    {
+      "clave": 1618,
+      "nombre": "MARCO FIJO Y BATIENTE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 799.65,
+        "negro_pintura": 806.97,
+        "gris": 861.76,
+        "blanco": 773.69,
+        "natural": 723.92,
+        "madera": 987.94,
+        "madera_tex": 1018.11
+      }
+    },
+    {
+      "clave": 1619,
+      "nombre": "ADAPTADOR TRASLAPE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 308.74,
+        "negro_pintura": 313.38,
+        "gris": 348.1,
+        "blanco": 292.29,
+        "natural": 260.75,
+        "madera": 428.06,
+        "madera_tex": 447.18
+      }
+    },
+    {
+      "clave": 1693,
+      "nombre": "JUNQUILLO DUO RECTO 25mm",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 211.72,
+        "negro_pintura": 216.36,
+        "gris": 251.08,
+        "blanco": 195.27,
+        "natural": 163.73,
+        "madera": 331.04,
+        "madera_tex": 350.15
+      }
+    },
+    {
+      "clave": 1694,
+      "nombre": "RIEL DOBLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 1251.32,
+        "negro_pintura": 1264.47,
+        "gris": 1362.83,
+        "blanco": 1204.72,
+        "natural": 1115.37,
+        "madera": 1589.36,
+        "madera_tex": 1643.5
+      }
+    },
+    {
+      "clave": 1695,
+      "nombre": "RIEL TRIPLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 899.74,
+        "negro_pintura": 909.46,
+        "gris": 982.11,
+        "blanco": 865.32,
+        "natural": 799.32,
+        "madera": 1149.45,
+        "madera_tex": 1189.45
+      }
+    },
+    {
+      "clave": 1699,
+      "nombre": "HOJA PERIMERAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZA EUROALUM 2500"
+      ],
+      "precios": {
+        "negro": 797.96,
+        "negro_pintura": 807.13,
+        "gris": 875.65,
+        "blanco": 765.49,
+        "natural": 703.25,
+        "madera": 1033.48,
+        "madera_tex": 1071.21
+      }
+    },
+    {
+      "clave": 2215,
+      "nombre": "INTERMEDIO COMERCIAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 885.88,
+        "negro_pintura": 892.08,
+        "gris": 938.44,
+        "blanco": 863.91,
+        "natural": 821.79,
+        "madera": 1045.22,
+        "madera_tex": 1070.74
+      }
+    },
+    {
+      "clave": 2273,
+      "nombre": "CONTRA MARCO CERRADO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 904.53,
+        "negro_pintura": 911.95,
+        "gris": 967.46,
+        "blanco": 878.23,
+        "natural": 827.81,
+        "madera": 1095.3,
+        "madera_tex": 1125.86
+      }
+    },
+    {
+      "clave": 2274,
+      "nombre": "CONTRAMARCO ABIERTO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 740.63,
+        "negro_pintura": 749.81,
+        "gris": 818.49,
+        "blanco": 708.09,
+        "natural": 645.71,
+        "madera": 976.66,
+        "madera_tex": 1014.47
+      }
+    },
+    {
+      "clave": 2275,
+      "nombre": "CONTRAMARCO RESIDENCIAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 1005.67,
+        "negro_pintura": 1010.91,
+        "gris": 1050.07,
+        "blanco": 987.12,
+        "natural": 951.54,
+        "madera": 1140.28,
+        "madera_tex": 1161.84
+      }
+    },
+    {
+      "clave": 2277,
+      "nombre": "CABEZAL COMERCIAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 1226.86,
+        "negro_pintura": 1234.55,
+        "gris": 1292.14,
+        "blanco": 1199.57,
+        "natural": 1147.26,
+        "madera": 1424.76,
+        "madera_tex": 1456.46
+      }
+    },
+    {
+      "clave": 2278,
+      "nombre": "ZOCLO COMERCIAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 1750.86,
+        "negro_pintura": 1761.43,
+        "gris": 1840.48,
+        "blanco": 1713.41,
+        "natural": 1641.6,
+        "madera": 2022.54,
+        "madera_tex": 2066.06
+      }
+    },
+    {
+      "clave": 2287,
+      "nombre": "CERCO CHAPA COMERCIAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 914.43,
+        "negro_pintura": 921.29,
+        "gris": 972.59,
+        "blanco": 890.13,
+        "natural": 843.53,
+        "madera": 1090.73,
+        "madera_tex": 1118.96
+      }
+    },
+    {
+      "clave": 2216,
+      "nombre": "INTERMEDIO RESIDNECIAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 1357.27,
+        "negro_pintura": 1366.76,
+        "gris": 1437.76,
+        "blanco": 1323.62,
+        "natural": 1259.12,
+        "madera": 1601.3,
+        "madera_tex": 1640.38
+      }
+    },
+    {
+      "clave": 2279,
+      "nombre": "ZOCLO RESIDENCIAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 2311.8,
+        "negro_pintura": 2326.03,
+        "gris": 2432.4,
+        "blanco": 2261.4,
+        "natural": 2164.77,
+        "madera": 2677.41,
+        "madera_tex": 2735.98
+      }
+    },
+    {
+      "clave": 2288,
+      "nombre": "CERCO CHAPA RESIDENCIAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 1306.16,
+        "negro_pintura": 1315.67,
+        "gris": 1386.87,
+        "blanco": 1272.42,
+        "natural": 1207.75,
+        "madera": 1550.84,
+        "madera_tex": 1590.03
+      }
+    },
+    {
+      "clave": 2220,
+      "nombre": "JUNQUILLO CUADRADO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 283.39,
+        "negro_pintura": 288.03,
+        "gris": 322.75,
+        "blanco": 266.94,
+        "natural": 235.4,
+        "madera": 402.72,
+        "madera_tex": 421.83
+      }
+    },
+    {
+      "clave": 2221,
+      "nombre": "JUNQUILLO OVALADO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 277.27,
+        "negro_pintura": 281.92,
+        "gris": 316.63,
+        "blanco": 260.82,
+        "natural": 229.29,
+        "madera": 396.6,
+        "madera_tex": 415.71
+      }
+    },
+    {
+      "clave": 2222,
+      "nombre": "JUNQUILLO BISELADO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 269.41,
+        "negro_pintura": 274.05,
+        "gris": 308.77,
+        "blanco": 252.96,
+        "natural": 221.42,
+        "madera": 388.73,
+        "madera_tex": 407.84
+      }
+    },
+    {
+      "clave": 2289,
+      "nombre": "ADAPTADOR PARA CERCO CHAPA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA BATIENTE COMERCIAL / RESIDENCIAL EUROALUM 3500"
+      ],
+      "precios": {
+        "negro": 273.78,
+        "negro_pintura": 278.42,
+        "gris": 313.14,
+        "blanco": 257.33,
+        "natural": 225.79,
+        "madera": 393.1,
+        "madera_tex": 412.21
+      }
+    },
+    {
+      "clave": 2303,
+      "nombre": "BOLSA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1001.65,
+        "negro_pintura": 1014.62,
+        "gris": 1111.67,
+        "blanco": 955.67,
+        "natural": 867.51,
+        "madera": 1335.17,
+        "madera_tex": 1388.6
+      }
+    },
+    {
+      "clave": 2304,
+      "nombre": "BOLSA DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1140.56,
+        "negro_pintura": 1153.92,
+        "gris": 1253.82,
+        "blanco": 1093.22,
+        "natural": 1002.48,
+        "madera": 1483.9,
+        "madera_tex": 1538.9
+      }
+    },
+    {
+      "clave": 2306,
+      "nombre": "ESCALONADO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 856.24,
+        "negro_pintura": 867.12,
+        "gris": 948.52,
+        "blanco": 817.67,
+        "natural": 743.73,
+        "madera": 1135.99,
+        "madera_tex": 1180.81
+      }
+    },
+    {
+      "clave": 2307,
+      "nombre": "ESCALONADO DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1005.75,
+        "negro_pintura": 1016.78,
+        "gris": 1099.28,
+        "blanco": 966.66,
+        "natural": 891.72,
+        "madera": 1289.29,
+        "madera_tex": 1334.71
+      }
+    },
+    {
+      "clave": 2308,
+      "nombre": "JUNQUILLO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 307.75,
+        "negro_pintura": 312.68,
+        "gris": 349.51,
+        "blanco": 290.3,
+        "natural": 256.84,
+        "madera": 434.35,
+        "madera_tex": 454.63
+      }
+    },
+    {
+      "clave": 2309,
+      "nombre": "JUNQUILLO DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 285.14,
+        "negro_pintura": 289.78,
+        "gris": 324.5,
+        "blanco": 268.69,
+        "natural": 237.15,
+        "madera": 404.46,
+        "madera_tex": 423.58
+      }
+    },
+    {
+      "clave": 2321,
+      "nombre": "MOLDURA UNION",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 532.71,
+        "negro_pintura": 539.54,
+        "gris": 590.58,
+        "blanco": 508.53,
+        "natural": 462.16,
+        "madera": 708.13,
+        "madera_tex": 736.23
+      }
+    },
+    {
+      "clave": 2322,
+      "nombre": "TAPA LISA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 327.97,
+        "negro_pintura": 332.61,
+        "gris": 367.33,
+        "blanco": 311.52,
+        "natural": 279.98,
+        "madera": 447.29,
+        "madera_tex": 466.41
+      }
+    },
+    {
+      "clave": 2348,
+      "nombre": "MULLION 3800 - 3500",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · FIJO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 514.46,
+        "negro_pintura": 521.24,
+        "gris": 571.97,
+        "blanco": 490.43,
+        "natural": 444.35,
+        "madera": 688.79,
+        "madera_tex": 716.71
+      }
+    },
+    {
+      "clave": 22208,
+      "nombre": "JAMBA DOBLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 780.44,
+        "negro_pintura": 792.5,
+        "gris": 882.66,
+        "blanco": 737.72,
+        "natural": 655.82,
+        "madera": 1090.32,
+        "madera_tex": 1139.96
+      }
+    },
+    {
+      "clave": 2138,
+      "nombre": "HOJA MOSQUITERO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 472.2,
+        "negro_pintura": 476.84,
+        "gris": 511.56,
+        "blanco": 455.75,
+        "natural": 424.21,
+        "madera": 591.52,
+        "madera_tex": 610.63
+      }
+    },
+    {
+      "clave": 2214,
+      "nombre": "GUIA DE REFUERZO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800",
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000",
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 229.2,
+        "negro_pintura": 233.84,
+        "gris": 268.56,
+        "blanco": 212.75,
+        "natural": 181.21,
+        "madera": 348.52,
+        "madera_tex": 367.64
+      }
+    },
+    {
+      "clave": 2218,
+      "nombre": "PERFIL DE REFUERZO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800",
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000",
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 521.15,
+        "negro_pintura": 525.79,
+        "gris": 560.51,
+        "blanco": 504.7,
+        "natural": 473.16,
+        "madera": 640.47,
+        "madera_tex": 659.58
+      }
+    },
+    {
+      "clave": 12209,
+      "nombre": "JAMBA TRIPLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1113.61,
+        "negro_pintura": 1130.21,
+        "gris": 1254.35,
+        "blanco": 1054.79,
+        "natural": 942.03,
+        "madera": 1540.27,
+        "madera_tex": 1608.61
+      }
+    },
+    {
+      "clave": 12240,
+      "nombre": "CABEZAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 716.7,
+        "negro_pintura": 727.41,
+        "gris": 807.49,
+        "blanco": 678.75,
+        "natural": 606.01,
+        "madera": 991.94,
+        "madera_tex": 1036.03
+      }
+    },
+    {
+      "clave": 12241,
+      "nombre": "CABEZAL DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 683,
+        "negro_pintura": 693.19,
+        "gris": 769.47,
+        "blanco": 646.85,
+        "natural": 577.57,
+        "madera": 945.14,
+        "madera_tex": 987.13
+      }
+    },
+    {
+      "clave": 12245,
+      "nombre": "ZOCLO Y CABEZAL PUERTA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1019.02,
+        "negro_pintura": 1031.12,
+        "gris": 1121.62,
+        "blanco": 976.14,
+        "natural": 893.93,
+        "madera": 1330.06,
+        "madera_tex": 1379.88
+      }
+    },
+    {
+      "clave": 12246,
+      "nombre": "ZOCLO Y CABEZAL PUERTA DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 980.74,
+        "negro_pintura": 992.32,
+        "gris": 1078.92,
+        "blanco": 939.7,
+        "natural": 861.03,
+        "madera": 1278.39,
+        "madera_tex": 1326.07
+      }
+    },
+    {
+      "clave": 12271,
+      "nombre": "RIEL COLGANTE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 456.41,
+        "negro_pintura": 462.2,
+        "gris": 505.56,
+        "blanco": 435.86,
+        "natural": 396.48,
+        "madera": 605.42,
+        "madera_tex": 629.28
+      }
+    },
+    {
+      "clave": 12272,
+      "nombre": "GUIA PARA MOSQUITERO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 273.78,
+        "negro_pintura": 278.42,
+        "gris": 313.14,
+        "blanco": 257.33,
+        "natural": 225.79,
+        "madera": 393.1,
+        "madera_tex": 412.21
+      }
+    },
+    {
+      "clave": 12288,
+      "nombre": "CERCO VENTANA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 766.88,
+        "negro_pintura": 776.6,
+        "gris": 849.25,
+        "blanco": 732.45,
+        "natural": 666.46,
+        "madera": 1016.59,
+        "madera_tex": 1056.58
+      }
+    },
+    {
+      "clave": 12289,
+      "nombre": "CERCO VENTANA DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 733.18,
+        "negro_pintura": 742.38,
+        "gris": 811.22,
+        "blanco": 700.55,
+        "natural": 638.02,
+        "madera": 969.78,
+        "madera_tex": 1007.69
+      }
+    },
+    {
+      "clave": 12290,
+      "nombre": "CERCO PUERTA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 950.7,
+        "negro_pintura": 961.44,
+        "gris": 1041.78,
+        "blanco": 912.63,
+        "natural": 839.65,
+        "madera": 1226.82,
+        "madera_tex": 1271.05
+      }
+    },
+    {
+      "clave": 12291,
+      "nombre": "CERCO PUERTA DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 913.14,
+        "negro_pintura": 923.35,
+        "gris": 999.73,
+        "blanco": 876.95,
+        "natural": 807.56,
+        "madera": 1175.65,
+        "madera_tex": 1217.7
+      }
+    },
+    {
+      "clave": 12292,
+      "nombre": "ADAPTADOR OXXO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 265.91,
+        "negro_pintura": 270.55,
+        "gris": 305.27,
+        "blanco": 249.46,
+        "natural": 217.92,
+        "madera": 385.23,
+        "madera_tex": 404.35
+      }
+    },
+    {
+      "clave": 12297,
+      "nombre": "TRASLAPE VENTANA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 819.05,
+        "negro_pintura": 827.06,
+        "gris": 886.97,
+        "blanco": 790.66,
+        "natural": 736.24,
+        "madera": 1024.95,
+        "madera_tex": 1057.94
+      }
+    },
+    {
+      "clave": 12298,
+      "nombre": "TRASLAPE VENTANA DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 785.34,
+        "negro_pintura": 792.84,
+        "gris": 848.94,
+        "blanco": 758.76,
+        "natural": 707.8,
+        "madera": 978.15,
+        "madera_tex": 1009.04
+      }
+    },
+    {
+      "clave": 12299,
+      "nombre": "TRASLAPÉ PUERTA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1058.55,
+        "negro_pintura": 1067.58,
+        "gris": 1135.07,
+        "blanco": 1026.57,
+        "natural": 965.27,
+        "madera": 1290.51,
+        "madera_tex": 1327.66
+      }
+    },
+    {
+      "clave": 12300,
+      "nombre": "TRASLAPE PUERTA DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1020.12,
+        "negro_pintura": 1028.61,
+        "gris": 1092.14,
+        "blanco": 990.02,
+        "natural": 932.31,
+        "madera": 1238.47,
+        "madera_tex": 1273.44
+      }
+    },
+    {
+      "clave": 12301,
+      "nombre": "GOTERON",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 206.47,
+        "negro_pintura": 211.11,
+        "gris": 245.83,
+        "blanco": 190.02,
+        "natural": 158.48,
+        "madera": 325.8,
+        "madera_tex": 344.91
+      }
+    },
+    {
+      "clave": 12302,
+      "nombre": "RIEL DOBLE CON CEJA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1056.34,
+        "negro_pintura": 1066.49,
+        "gris": 1142.45,
+        "blanco": 1020.35,
+        "natural": 951.35,
+        "madera": 1317.39,
+        "madera_tex": 1359.21
+      }
+    },
+    {
+      "clave": 12315,
+      "nombre": "ADAPTADOR MOSQUITERO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 203.85,
+        "negro_pintura": 208.49,
+        "gris": 243.21,
+        "blanco": 187.4,
+        "natural": 155.86,
+        "madera": 323.17,
+        "madera_tex": 342.29
+      }
+    },
+    {
+      "clave": 22264,
+      "nombre": "RIEL TRIPLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1506,
+        "negro_pintura": 1520.04,
+        "gris": 1625.02,
+        "blanco": 1456.26,
+        "natural": 1360.89,
+        "madera": 1866.81,
+        "madera_tex": 1924.6
+      }
+    },
+    {
+      "clave": 22263,
+      "nombre": "RIEL DOBLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · CORREDIZO EUROALUM 3800"
+      ],
+      "precios": {
+        "negro": 1011.64,
+        "negro_pintura": 1021.07,
+        "gris": 1091.56,
+        "blanco": 978.24,
+        "natural": 914.2,
+        "madera": 1253.93,
+        "madera_tex": 1292.74
+      }
+    },
+    {
+      "clave": 2198,
+      "nombre": "MOSQUITERO CORREDIZO PUERTA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1154.67,
+        "negro_pintura": 1165.48,
+        "gris": 1246.3,
+        "blanco": 1116.37,
+        "natural": 1042.95,
+        "madera": 1432.46,
+        "madera_tex": 1476.96
+      }
+    },
+    {
+      "clave": 2199,
+      "nombre": "MOSQUITERO CORREDIZO VETANA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 985.77,
+        "negro_pintura": 995.41,
+        "gris": 1067.49,
+        "blanco": 951.61,
+        "natural": 886.13,
+        "madera": 1233.51,
+        "madera_tex": 1273.19
+      }
+    },
+    {
+      "clave": 2251,
+      "nombre": "INTERMEDIO HOJA PERIMETRAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 804.52,
+        "negro_pintura": 812.16,
+        "gris": 869.32,
+        "blanco": 777.43,
+        "natural": 725.51,
+        "madera": 1000.96,
+        "madera_tex": 1032.43
+      }
+    },
+    {
+      "clave": 2276,
+      "nombre": "ADAPTADOR TRASLAPE REDONDO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 367.31,
+        "negro_pintura": 371.95,
+        "gris": 406.67,
+        "blanco": 350.85,
+        "natural": 319.32,
+        "madera": 486.63,
+        "madera_tex": 505.74
+      }
+    },
+    {
+      "clave": 2292,
+      "nombre": "CERCO OXXO REDONDO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 284.27,
+        "negro_pintura": 288.91,
+        "gris": 323.63,
+        "blanco": 267.82,
+        "natural": 236.28,
+        "madera": 403.59,
+        "madera_tex": 422.7
+      }
+    },
+    {
+      "clave": 2297,
+      "nombre": "HOJA PERIMETRAL REDONDA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 944.9,
+        "negro_pintura": 955.37,
+        "gris": 1033.68,
+        "blanco": 907.8,
+        "natural": 836.67,
+        "madera": 1214.03,
+        "madera_tex": 1257.14
+      }
+    },
+    {
+      "clave": 2298,
+      "nombre": "HOJA PERIMETRAL DUO REDONDA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 912.97,
+        "negro_pintura": 923.42,
+        "gris": 1001.53,
+        "blanco": 875.96,
+        "natural": 805,
+        "madera": 1181.45,
+        "madera_tex": 1224.46
+      }
+    },
+    {
+      "clave": 2314,
+      "nombre": "MARCO PERIMETRAL DOBLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1291.81,
+        "negro_pintura": 1304.45,
+        "gris": 1398.95,
+        "blanco": 1247.03,
+        "natural": 1161.19,
+        "madera": 1616.6,
+        "madera_tex": 1668.63
+      }
+    },
+    {
+      "clave": 2316,
+      "nombre": "HOJA PERIMETRAL REDONDA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1207.33,
+        "negro_pintura": 1218.92,
+        "gris": 1305.61,
+        "blanco": 1166.26,
+        "natural": 1087.51,
+        "madera": 1505.28,
+        "madera_tex": 1553
+      }
+    },
+    {
+      "clave": 2319,
+      "nombre": "HOJA PERIMETRAL DUO REDONDA",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1151.89,
+        "negro_pintura": 1162.83,
+        "gris": 1244.67,
+        "blanco": 1113.1,
+        "natural": 1038.76,
+        "madera": 1433.17,
+        "madera_tex": 1478.22
+      }
+    },
+    {
+      "clave": 12009,
+      "nombre": "FIJO 69.61",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1026.92,
+        "negro_pintura": 1035.07,
+        "gris": 1096,
+        "blanco": 998.05,
+        "natural": 942.71,
+        "madera": 1236.32,
+        "madera_tex": 1269.86
+      }
+    },
+    {
+      "clave": 12013,
+      "nombre": "FIJO 101",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000",
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1392.25,
+        "negro_pintura": 1403.48,
+        "gris": 1487.48,
+        "blanco": 1352.44,
+        "natural": 1276.14,
+        "madera": 1680.95,
+        "madera_tex": 1727.2
+      }
+    },
+    {
+      "clave": 12012,
+      "nombre": "JUNQUILLO REDONDO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000",
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 306.57,
+        "negro_pintura": 311.43,
+        "gris": 347.78,
+        "blanco": 289.35,
+        "natural": 256.33,
+        "madera": 431.5,
+        "madera_tex": 451.51
+      }
+    },
+    {
+      "clave": 12010,
+      "nombre": "JUNQUILLO REDONDO DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000",
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 252.8,
+        "negro_pintura": 257.44,
+        "gris": 292.16,
+        "blanco": 236.35,
+        "natural": 204.81,
+        "madera": 372.12,
+        "madera_tex": 391.24
+      }
+    },
+    {
+      "clave": 12015,
+      "nombre": "INTERMEDIO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000",
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1054.45,
+        "negro_pintura": 1063.2,
+        "gris": 1128.64,
+        "blanco": 1023.45,
+        "natural": 964.01,
+        "madera": 1279.35,
+        "madera_tex": 1315.37
+      }
+    },
+    {
+      "clave": 12016,
+      "nombre": "REFUERZO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000",
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 755.03,
+        "negro_pintura": 763.08,
+        "gris": 823.27,
+        "blanco": 726.51,
+        "natural": 671.84,
+        "madera": 961.88,
+        "madera_tex": 995.02
+      }
+    },
+    {
+      "clave": 2344,
+      "nombre": "ADAPTADOR TRASLAPE LARGO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 384.97,
+        "negro_pintura": 390.15,
+        "gris": 428.91,
+        "blanco": 366.6,
+        "natural": 331.39,
+        "madera": 518.19,
+        "madera_tex": 539.53
+      }
+    },
+    {
+      "clave": 2346,
+      "nombre": "MARCO PERIMETRAL TRIPLE 101.6mm",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1611.8,
+        "negro_pintura": 1627.24,
+        "gris": 1742.7,
+        "blanco": 1557.09,
+        "natural": 1452.21,
+        "madera": 2008.62,
+        "madera_tex": 2072.19
+      }
+    },
+    {
+      "clave": 2361,
+      "nombre": "ADAPTADOR RIEL TRIPLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA CORREDIZA EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 608.44,
+        "negro_pintura": 614.47,
+        "gris": 659.61,
+        "blanco": 587.05,
+        "natural": 546.05,
+        "madera": 763.56,
+        "madera_tex": 788.4
+      }
+    },
+    {
+      "clave": 2236,
+      "nombre": "TRAVESAÑO HOJA Y MARCO CON JUNQ.",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1082.06,
+        "negro_pintura": 1091.99,
+        "gris": 1166.3,
+        "blanco": 1046.85,
+        "natural": 979.35,
+        "madera": 1337.44,
+        "madera_tex": 1378.35
+      }
+    },
+    {
+      "clave": 2301,
+      "nombre": "HOJA CON UN JUNQUILLO REDONDO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1203.46,
+        "negro_pintura": 1214.4,
+        "gris": 1296.24,
+        "blanco": 1164.68,
+        "natural": 1090.33,
+        "madera": 1484.74,
+        "madera_tex": 1529.8
+      }
+    },
+    {
+      "clave": 2302,
+      "nombre": "MARCO BATIENTE REDONDO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1076.52,
+        "negro_pintura": 1086.1,
+        "gris": 1157.76,
+        "blanco": 1042.57,
+        "natural": 977.47,
+        "madera": 1322.81,
+        "madera_tex": 1362.26
+      }
+    },
+    {
+      "clave": 2333,
+      "nombre": "JUNQUILLO REDONDO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 346.33,
+        "negro_pintura": 350.97,
+        "gris": 385.69,
+        "blanco": 329.88,
+        "natural": 298.34,
+        "madera": 465.65,
+        "madera_tex": 484.76
+      }
+    },
+    {
+      "clave": 2334,
+      "nombre": "HOJA VENTANA APERTURA EXT.",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 1164.48,
+        "negro_pintura": 1169.12,
+        "gris": 1203.84,
+        "blanco": 1148.03,
+        "natural": 1116.49,
+        "madera": 1283.8,
+        "madera_tex": 1302.92
+      }
+    },
+    {
+      "clave": 2349,
+      "nombre": "JUNQUILLO REDONDO DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · VENTANA Y PUERTA BATIENTE EUROALUM 4000"
+      ],
+      "precios": {
+        "negro": 292.13,
+        "negro_pintura": 296.78,
+        "gris": 331.49,
+        "blanco": 275.68,
+        "natural": 244.15,
+        "madera": 411.46,
+        "madera_tex": 430.57
+      }
+    },
+    {
+      "clave": 4024,
+      "nombre": "ADAPTADOR RIEL BAJO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 619.2,
+        "negro_pintura": 624.19,
+        "gris": 661.5,
+        "blanco": 601.52,
+        "natural": 567.63,
+        "madera": 747.43,
+        "madera_tex": 767.97
+      }
+    },
+    {
+      "clave": 4041,
+      "nombre": "RIEL MARCO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1961.63,
+        "negro_pintura": 1975.34,
+        "gris": 2077.88,
+        "blanco": 1913.03,
+        "natural": 1819.88,
+        "madera": 2314.07,
+        "madera_tex": 2370.52
+      }
+    },
+    {
+      "clave": 4044,
+      "nombre": "ADAPTADOR TRASLAPE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 543.58,
+        "negro_pintura": 549.95,
+        "gris": 597.54,
+        "blanco": 521.03,
+        "natural": 477.8,
+        "madera": 707.14,
+        "madera_tex": 733.34
+      }
+    },
+    {
+      "clave": 4045,
+      "nombre": "ADAPTADOR RIEL TRIPLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 968.95,
+        "negro_pintura": 976.6,
+        "gris": 1033.8,
+        "blanco": 941.84,
+        "natural": 889.88,
+        "madera": 1165.54,
+        "madera_tex": 1197.03
+      }
+    },
+    {
+      "clave": 12014,
+      "nombre": "FIJO 152.40",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 2073.44,
+        "negro_pintura": 2087.53,
+        "gris": 2192.94,
+        "blanco": 2023.49,
+        "natural": 1927.75,
+        "madera": 2435.7,
+        "madera_tex": 2493.73
+      }
+    },
+    {
+      "clave": 2188,
+      "nombre": "TAPA REFUERZO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 191.61,
+        "negro_pintura": 196.25,
+        "gris": 230.97,
+        "blanco": 175.16,
+        "natural": 143.62,
+        "madera": 310.94,
+        "madera_tex": 330.05
+      }
+    },
+    {
+      "clave": 4050,
+      "nombre": "PERFIL OXXO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 355.63,
+        "negro_pintura": 360.31,
+        "gris": 395.26,
+        "blanco": 339.07,
+        "natural": 307.32,
+        "madera": 475.76,
+        "madera_tex": 495
+      }
+    },
+    {
+      "clave": 4053,
+      "nombre": "RIEL BAJO DOBLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1354.83,
+        "negro_pintura": 1365.78,
+        "gris": 1447.69,
+        "blanco": 1316.02,
+        "natural": 1241.62,
+        "madera": 1636.33,
+        "madera_tex": 1681.42
+      }
+    },
+    {
+      "clave": 4054,
+      "nombre": "RIEL BAJPO TRIPLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1855.62,
+        "negro_pintura": 1871.01,
+        "gris": 1986.09,
+        "blanco": 1801.09,
+        "natural": 1696.56,
+        "madera": 2251.14,
+        "madera_tex": 2314.49
+      }
+    },
+    {
+      "clave": 14055,
+      "nombre": "HOJA PERIMETRAL",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1441.3,
+        "negro_pintura": 1455.77,
+        "gris": 1563.99,
+        "blanco": 1390.02,
+        "natural": 1291.71,
+        "madera": 1813.24,
+        "madera_tex": 1872.81
+      }
+    },
+    {
+      "clave": 4056,
+      "nombre": "HOJA PERIMETRAL DUO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1352.24,
+        "negro_pintura": 1365.7,
+        "gris": 1466.38,
+        "blanco": 1304.53,
+        "natural": 1213.07,
+        "madera": 1698.28,
+        "madera_tex": 1753.71
+      }
+    },
+    {
+      "clave": 4057,
+      "nombre": "RIEL MARCO TRIPLE",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 2689.58,
+        "negro_pintura": 2708.92,
+        "gris": 2853.62,
+        "blanco": 2621.01,
+        "natural": 2489.57,
+        "madera": 3186.88,
+        "madera_tex": 3266.54
+      }
+    },
+    {
+      "clave": 4059,
+      "nombre": "MOSQUITERO CORREDIZO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1355.79,
+        "negro_pintura": 1369.21,
+        "gris": 1469.55,
+        "blanco": 1308.24,
+        "natural": 1217.09,
+        "madera": 1700.66,
+        "madera_tex": 1755.91
+      }
+    },
+    {
+      "clave": 4086,
+      "nombre": "HOJA VIDRIO LAMINO",
+      "medida": 610,
+      "secciones": [
+        "EUROALUM · PUERTA CORREDIZA EUROALUM 4500"
+      ],
+      "precios": {
+        "negro": 1413.96,
+        "negro_pintura": 1428.12,
+        "gris": 1534.08,
+        "blanco": 1363.75,
+        "natural": 1267.5,
+        "madera": 1778.11,
+        "madera_tex": 1836.44
+      }
+    },
+    {
+      "clave": 11031,
+      "nombre": "ANGULO 1/2 X 0.050",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · ANGULOS"
+      ],
+      "precios": {
+        "negro": 174.13,
+        "negro_pintura": 178.77,
+        "gris": 213.49,
+        "blanco": 157.68,
+        "natural": 126.14,
+        "madera": 293.45,
+        "madera_tex": 312.57
+      }
+    },
+    {
+      "clave": 11033,
+      "nombre": "ANGULO 3/4 X 0.050",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · ANGULOS"
+      ],
+      "precios": {
+        "negro": 174.13,
+        "negro_pintura": 178.77,
+        "gris": 213.49,
+        "blanco": 157.68,
+        "natural": 126.14,
+        "madera": 293.45,
+        "madera_tex": 312.57
+      }
+    },
+    {
+      "clave": 11124,
+      "nombre": "ANGULO 1 X 0.040",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · ANGULOS"
+      ],
+      "precios": {
+        "negro": 203.85,
+        "negro_pintura": 208.49,
+        "gris": 243.21,
+        "blanco": 187.4,
+        "natural": 155.86,
+        "madera": 323.17,
+        "madera_tex": 342.29
+      }
+    },
+    {
+      "clave": 1320,
+      "nombre": "ANGULO 1 1/2 X 0.063",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · ANGULOS"
+      ],
+      "precios": {
+        "negro": 366.43,
+        "negro_pintura": 371.07,
+        "gris": 405.79,
+        "blanco": 349.98,
+        "natural": 318.44,
+        "madera": 485.75,
+        "madera_tex": 504.87
+      }
+    },
+    {
+      "clave": 1314,
+      "nombre": "ANGULO 1 1/2 X 0.188",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · ANGULOS"
+      ],
+      "precios": {
+        "negro": 893.51,
+        "negro_pintura": 898.15,
+        "gris": 932.87,
+        "blanco": 877.06,
+        "natural": 845.52,
+        "madera": 1012.83,
+        "madera_tex": 1031.95
+      }
+    },
+    {
+      "clave": 2351,
+      "nombre": "TUBO CUADRADO 3/4 X 0.050",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS CUADRADOS"
+      ],
+      "precios": {
+        "negro": 269.41,
+        "negro_pintura": 274.05,
+        "gris": 308.77,
+        "blanco": 252.96,
+        "natural": 221.42,
+        "madera": 388.73,
+        "madera_tex": 407.84
+      }
+    },
+    {
+      "clave": 11161,
+      "nombre": "TUBO CUADRADO 1 X 0.045",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS CUADRADOS"
+      ],
+      "precios": {
+        "negro": 337.59,
+        "negro_pintura": 342.23,
+        "gris": 376.95,
+        "blanco": 321.14,
+        "natural": 289.6,
+        "madera": 456.91,
+        "madera_tex": 476.02
+      }
+    },
+    {
+      "clave": 11154,
+      "nombre": "TUBO CUADRADO 1 1/4 X 0.049",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS CUADRADOS"
+      ],
+      "precios": {
+        "negro": 444.23,
+        "negro_pintura": 448.87,
+        "gris": 483.59,
+        "blanco": 427.78,
+        "natural": 396.24,
+        "madera": 563.55,
+        "madera_tex": 582.66
+      }
+    },
+    {
+      "clave": 11067,
+      "nombre": "TUBO CUADRADO 1 1/2 X 0.050",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS CUADRADOS"
+      ],
+      "precios": {
+        "negro": 462.58,
+        "negro_pintura": 467.22,
+        "gris": 501.94,
+        "blanco": 446.13,
+        "natural": 414.59,
+        "madera": 581.91,
+        "madera_tex": 601.02
+      }
+    },
+    {
+      "clave": 11093,
+      "nombre": "TUBO CUADRADO 1 3/4 X 0.045",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS CUADRADOS"
+      ],
+      "precios": {
+        "negro": 566.27,
+        "negro_pintura": 571.28,
+        "gris": 608.75,
+        "blanco": 548.52,
+        "natural": 514.48,
+        "madera": 695.05,
+        "madera_tex": 715.68
+      }
+    },
+    {
+      "clave": 11156,
+      "nombre": "TUBO CUADRADO 2 X 0.053",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS CUADRADOS"
+      ],
+      "precios": {
+        "negro": 746.56,
+        "negro_pintura": 752.3,
+        "gris": 795.28,
+        "blanco": 726.19,
+        "natural": 687.16,
+        "madera": 894.26,
+        "madera_tex": 917.92
+      }
+    },
+    {
+      "clave": 2358,
+      "nombre": "TUBO CUADRADO 3 x 0.063",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS CUADRADOS"
+      ],
+      "precios": {
+        "negro": 1636.61,
+        "negro_pintura": 1645.21,
+        "gris": 1709.57,
+        "blanco": 1606.11,
+        "natural": 1547.65,
+        "madera": 1857.79,
+        "madera_tex": 1893.22
+      }
+    },
+    {
+      "clave": 2365,
+      "nombre": "TUBO CUADRADO 4 X 0.125",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS CUADRADOS"
+      ],
+      "precios": {
+        "negro": 3397.06,
+        "negro_pintura": 3420.04,
+        "gris": 3591.94,
+        "blanco": 3315.6,
+        "natural": 3159.45,
+        "madera": 3987.85,
+        "madera_tex": 4082.49
+      }
+    },
+    {
+      "clave": 13803,
+      "nombre": "TUBO 3/4 X 3/8, TOALLERO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 278.15,
+        "negro_pintura": 282.79,
+        "gris": 317.51,
+        "blanco": 261.7,
+        "natural": 230.16,
+        "madera": 397.47,
+        "madera_tex": 416.58
+      }
+    },
+    {
+      "clave": 11086,
+      "nombre": "TUBO RECT 3/4 X 1 1/2 X 0.044",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 351.57,
+        "negro_pintura": 356.21,
+        "gris": 390.93,
+        "blanco": 335.12,
+        "natural": 303.58,
+        "madera": 470.9,
+        "madera_tex": 490.01
+      }
+    },
+    {
+      "clave": 11121,
+      "nombre": "TUBO RECT 1 X 2 X 0.050",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 486.18,
+        "negro_pintura": 490.82,
+        "gris": 525.54,
+        "blanco": 469.73,
+        "natural": 438.19,
+        "madera": 605.51,
+        "madera_tex": 624.62
+      }
+    },
+    {
+      "clave": 2516,
+      "nombre": "TUBO RECT 1 X 3 X 0.078",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 843.58,
+        "negro_pintura": 849.33,
+        "gris": 892.3,
+        "blanco": 823.22,
+        "natural": 784.18,
+        "madera": 991.28,
+        "madera_tex": 1014.94
+      }
+    },
+    {
+      "clave": 11099,
+      "nombre": "TUBO RECT 1 1/4 X 2 1/2 X 0.054",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 707.55,
+        "negro_pintura": 712.93,
+        "gris": 753.15,
+        "blanco": 688.49,
+        "natural": 651.95,
+        "madera": 845.79,
+        "madera_tex": 867.93
+      }
+    },
+    {
+      "clave": 11084,
+      "nombre": "TUBO RECT 1 1/2 X 3 X 0.059",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 921.09,
+        "negro_pintura": 927.54,
+        "gris": 975.81,
+        "blanco": 898.21,
+        "natural": 854.37,
+        "madera": 1086.97,
+        "madera_tex": 1113.55
+      }
+    },
+    {
+      "clave": 11122,
+      "nombre": "TUBO RECT 1 3/4 X 3 X 0.058",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 839.47,
+        "negro_pintura": 846.29,
+        "gris": 897.31,
+        "blanco": 815.29,
+        "natural": 768.95,
+        "madera": 1014.81,
+        "madera_tex": 1042.9
+      }
+    },
+    {
+      "clave": 2520,
+      "nombre": "TUBO RECT 1 3/4 X 4 X 0.078",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 1349.87,
+        "negro_pintura": 1358.13,
+        "gris": 1419.95,
+        "blanco": 1320.58,
+        "natural": 1264.43,
+        "madera": 1562.32,
+        "madera_tex": 1596.35
+      }
+    },
+    {
+      "clave": 8085,
+      "nombre": "RECT. 5.812 X 3.687X0.125",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS RECTANGULARES"
+      ],
+      "precios": {
+        "negro": 4048,
+        "negro_pintura": 4075.17,
+        "gris": 4278.36,
+        "blanco": 3951.72,
+        "natural": 3767.15,
+        "madera": 4746.33,
+        "madera_tex": 4858.19
+      }
+    },
+    {
+      "clave": 2105,
+      "nombre": "TUBO REDONDO 1/2 X 0.049",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS REDONDOS"
+      ],
+      "precios": {
+        "negro": 192.49,
+        "negro_pintura": 197.13,
+        "gris": 231.85,
+        "blanco": 176.04,
+        "natural": 144.5,
+        "madera": 311.81,
+        "madera_tex": 330.92
+      }
+    },
+    {
+      "clave": 2107,
+      "nombre": "TUBO REDONDO 5/8 X 0.049",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS REDONDOS"
+      ],
+      "precios": {
+        "negro": 223.95,
+        "negro_pintura": 228.6,
+        "gris": 263.31,
+        "blanco": 207.5,
+        "natural": 175.97,
+        "madera": 343.28,
+        "madera_tex": 362.39
+      }
+    },
+    {
+      "clave": 2109,
+      "nombre": "TUBO REDONDO 3/4 X 0.049",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS REDONDOS"
+      ],
+      "precios": {
+        "negro": 250.18,
+        "negro_pintura": 254.82,
+        "gris": 289.54,
+        "blanco": 233.73,
+        "natural": 202.19,
+        "madera": 369.5,
+        "madera_tex": 388.61
+      }
+    },
+    {
+      "clave": 2114,
+      "nombre": "TUBO REDONDO 1 1/2 X 0.050",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS REDONDOS"
+      ],
+      "precios": {
+        "negro": 434.61,
+        "negro_pintura": 439.25,
+        "gris": 473.97,
+        "blanco": 418.16,
+        "natural": 386.62,
+        "madera": 553.93,
+        "madera_tex": 573.05
+      }
+    },
+    {
+      "clave": 2121,
+      "nombre": "TUBO REDONDO 1 X 0.050",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS REDONDOS"
+      ],
+      "precios": {
+        "negro": 312.24,
+        "negro_pintura": 316.88,
+        "gris": 351.6,
+        "blanco": 295.79,
+        "natural": 264.25,
+        "madera": 431.56,
+        "madera_tex": 450.67
+      }
+    },
+    {
+      "clave": 2126,
+      "nombre": "TUBO REDONDO 7/8 X 0.049",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS REDONDOS"
+      ],
+      "precios": {
+        "negro": 279.9,
+        "negro_pintura": 284.54,
+        "gris": 319.26,
+        "blanco": 263.45,
+        "natural": 231.91,
+        "madera": 399.22,
+        "madera_tex": 418.33
+      }
+    },
+    {
+      "clave": 2131,
+      "nombre": "TUBO REDONDO 3/8 X 0.042",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS REDONDOS"
+      ],
+      "precios": {
+        "negro": 151.4,
+        "negro_pintura": 156.05,
+        "gris": 190.76,
+        "blanco": 134.95,
+        "natural": 103.42,
+        "madera": 270.73,
+        "madera_tex": 289.84
+      }
+    },
+    {
+      "clave": 2162,
+      "nombre": "TUBO REDONDO 4 X 0.050",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · TUBOS REDONDOS"
+      ],
+      "precios": {
+        "negro": 1111.98,
+        "negro_pintura": 1121,
+        "gris": 1188.54,
+        "blanco": 1079.98,
+        "natural": 1018.63,
+        "madera": 1344.07,
+        "madera_tex": 1381.25
+      }
+    },
+    {
+      "clave": 6370,
+      "nombre": "JUNQUILLO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 1 1/2\"",
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 204.72,
+        "negro_pintura": 209.37,
+        "gris": 244.08,
+        "blanco": 188.27,
+        "natural": 156.74,
+        "madera": 324.05,
+        "madera_tex": 343.16
+      }
+    },
+    {
+      "clave": 9073,
+      "nombre": "BOLSA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 484.87,
+        "negro_pintura": 492.28,
+        "gris": 547.75,
+        "blanco": 458.58,
+        "natural": 408.2,
+        "madera": 675.49,
+        "madera_tex": 706.03
+      }
+    },
+    {
+      "clave": 9074,
+      "nombre": "ESCALONADO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 406.66,
+        "negro_pintura": 412.95,
+        "gris": 459.94,
+        "blanco": 384.39,
+        "natural": 341.7,
+        "madera": 568.19,
+        "madera_tex": 594.06
+      }
+    },
+    {
+      "clave": 9075,
+      "nombre": "TAPA BOLSA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 234.44,
+        "negro_pintura": 239.09,
+        "gris": 273.8,
+        "blanco": 217.99,
+        "natural": 186.46,
+        "madera": 353.77,
+        "madera_tex": 372.88
+      }
+    },
+    {
+      "clave": 9076,
+      "nombre": "CANAL LISO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 400.39,
+        "negro_pintura": 406.62,
+        "gris": 453.19,
+        "blanco": 378.32,
+        "natural": 336.02,
+        "madera": 560.46,
+        "madera_tex": 586.1
+      }
+    },
+    {
+      "clave": 9077,
+      "nombre": "TAPA LISA DE 1 1/2\"",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 188.99,
+        "negro_pintura": 193.63,
+        "gris": 228.35,
+        "blanco": 172.54,
+        "natural": 141,
+        "madera": 308.31,
+        "madera_tex": 327.43
+      }
+    },
+    {
+      "clave": 9078,
+      "nombre": "MOLDURA UNIÓN",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 228.33,
+        "negro_pintura": 232.97,
+        "gris": 267.69,
+        "blanco": 211.87,
+        "natural": 180.34,
+        "madera": 347.65,
+        "madera_tex": 366.76
+      }
+    },
+    {
+      "clave": 4051,
+      "nombre": "TAPA LISA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 236.19,
+        "negro_pintura": 240.83,
+        "gris": 275.55,
+        "blanco": 219.74,
+        "natural": 188.2,
+        "madera": 355.51,
+        "madera_tex": 374.63
+      }
+    },
+    {
+      "clave": 7792,
+      "nombre": "MOLDURA UNIÓN",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 312.24,
+        "negro_pintura": 316.88,
+        "gris": 351.6,
+        "blanco": 295.79,
+        "natural": 264.25,
+        "madera": 431.56,
+        "madera_tex": 450.67
+      }
+    },
+    {
+      "clave": 8586,
+      "nombre": "ESQUINERO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 1000.03,
+        "negro_pintura": 1011.33,
+        "gris": 1095.79,
+        "blanco": 960.01,
+        "natural": 883.28,
+        "madera": 1290.34,
+        "madera_tex": 1336.84
+      }
+    },
+    {
+      "clave": 8591,
+      "nombre": "CANAL LISO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 552.91,
+        "negro_pintura": 561.09,
+        "gris": 622.27,
+        "blanco": 523.91,
+        "natural": 468.34,
+        "madera": 763.18,
+        "madera_tex": 796.86
+      }
+    },
+    {
+      "clave": 9083,
+      "nombre": "BOLSA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 622.52,
+        "negro_pintura": 631.89,
+        "gris": 701.96,
+        "blanco": 589.31,
+        "natural": 525.66,
+        "madera": 863.35,
+        "madera_tex": 901.92
+      }
+    },
+    {
+      "clave": 9084,
+      "nombre": "ESCALONADO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 538.47,
+        "negro_pintura": 546.48,
+        "gris": 606.39,
+        "blanco": 510.08,
+        "natural": 455.66,
+        "madera": 744.37,
+        "madera_tex": 777.35
+      }
+    },
+    {
+      "clave": 9086,
+      "nombre": "BOLSA CORTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 606.62,
+        "negro_pintura": 615.11,
+        "gris": 678.62,
+        "blanco": 576.53,
+        "natural": 518.84,
+        "madera": 824.9,
+        "madera_tex": 859.86
+      }
+    },
+    {
+      "clave": 9085,
+      "nombre": "TAPA BOLSA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 347.1,
+        "negro_pintura": 352.84,
+        "gris": 395.82,
+        "blanco": 326.73,
+        "natural": 287.7,
+        "madera": 494.8,
+        "madera_tex": 518.45
+      }
+    },
+    {
+      "clave": 9088,
+      "nombre": "JUNQUILLO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 2\""
+      ],
+      "precios": {
+        "negro": 232.7,
+        "negro_pintura": 237.34,
+        "gris": 272.06,
+        "blanco": 216.24,
+        "natural": 184.71,
+        "madera": 352.02,
+        "madera_tex": 371.13
+      }
+    },
+    {
+      "clave": 7315,
+      "nombre": "TAPA BOLSA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 487.3,
+        "negro_pintura": 494.32,
+        "gris": 546.82,
+        "blanco": 462.42,
+        "natural": 414.73,
+        "madera": 667.74,
+        "madera_tex": 696.64
+      }
+    },
+    {
+      "clave": 7316,
+      "nombre": "TAPA LISA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 333.73,
+        "negro_pintura": 338.4,
+        "gris": 373.33,
+        "blanco": 317.18,
+        "natural": 285.45,
+        "madera": 453.78,
+        "madera_tex": 473.01
+      }
+    },
+    {
+      "clave": 9105,
+      "nombre": "BOLSA CORTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 821.36,
+        "negro_pintura": 832.68,
+        "gris": 917.36,
+        "blanco": 781.23,
+        "natural": 704.31,
+        "madera": 1112.39,
+        "madera_tex": 1159.01
+      }
+    },
+    {
+      "clave": 9112,
+      "nombre": "JUNQUILLO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 279.9,
+        "negro_pintura": 284.54,
+        "gris": 319.26,
+        "blanco": 263.45,
+        "natural": 231.91,
+        "madera": 399.22,
+        "madera_tex": 418.33
+      }
+    },
+    {
+      "clave": 9113,
+      "nombre": "BOLSA DOBLE",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 1557.24,
+        "negro_pintura": 1567.54,
+        "gris": 1644.6,
+        "blanco": 1520.73,
+        "natural": 1450.73,
+        "madera": 1822.08,
+        "madera_tex": 1864.5
+      }
+    },
+    {
+      "clave": 9114,
+      "nombre": "CANAL LISO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 769.74,
+        "negro_pintura": 779.9,
+        "gris": 855.9,
+        "blanco": 733.73,
+        "natural": 664.69,
+        "madera": 1030.94,
+        "madera_tex": 1072.78
+      }
+    },
+    {
+      "clave": 9115,
+      "nombre": "ESQUINERO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 1362.54,
+        "negro_pintura": 1377.82,
+        "gris": 1492.14,
+        "blanco": 1308.37,
+        "natural": 1204.53,
+        "madera": 1755.43,
+        "madera_tex": 1818.37
+      }
+    },
+    {
+      "clave": 9135,
+      "nombre": "BOLSA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 912.29,
+        "negro_pintura": 925.25,
+        "gris": 1022.21,
+        "blanco": 866.34,
+        "natural": 778.27,
+        "madera": 1245.52,
+        "madera_tex": 1298.9
+      }
+    },
+    {
+      "clave": 9136,
+      "nombre": "ESCALONADO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 822.65,
+        "negro_pintura": 833.8,
+        "gris": 917.21,
+        "blanco": 783.13,
+        "natural": 707.36,
+        "madera": 1109.32,
+        "madera_tex": 1155.24
+      }
+    },
+    {
+      "clave": 10266,
+      "nombre": "MOLDURA UNION",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · FIJO DE 3\""
+      ],
+      "precios": {
+        "negro": 473.53,
+        "negro_pintura": 480.37,
+        "gris": 531.51,
+        "blanco": 449.3,
+        "natural": 402.84,
+        "madera": 649.31,
+        "madera_tex": 677.47
+      }
+    },
+    {
+      "clave": 11835,
+      "nombre": "JAMBA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 428.94,
+        "negro_pintura": 437.17,
+        "gris": 498.78,
+        "blanco": 399.74,
+        "natural": 343.78,
+        "madera": 640.66,
+        "madera_tex": 674.58
+      }
+    },
+    {
+      "clave": 11836,
+      "nombre": "CERCO TRASLAPE",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 223.95,
+        "negro_pintura": 228.6,
+        "gris": 263.31,
+        "blanco": 207.5,
+        "natural": 175.97,
+        "madera": 343.28,
+        "madera_tex": 362.39
+      }
+    },
+    {
+      "clave": 11837,
+      "nombre": "ZOCLO CABEZAL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 311.95,
+        "negro_pintura": 317.3,
+        "gris": 357.31,
+        "blanco": 292.99,
+        "natural": 256.64,
+        "madera": 449.46,
+        "madera_tex": 471.49
+      }
+    },
+    {
+      "clave": 11838,
+      "nombre": "RIEL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 1 1/2\""
+      ],
+      "precios": {
+        "negro": 281.17,
+        "negro_pintura": 286.12,
+        "gris": 323.17,
+        "blanco": 263.61,
+        "natural": 229.96,
+        "madera": 408.49,
+        "madera_tex": 428.89
+      }
+    },
+    {
+      "clave": 6533,
+      "nombre": "MOSQ. HORIZONTAL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 440.66,
+        "negro_pintura": 446.75,
+        "gris": 492.26,
+        "blanco": 419.09,
+        "natural": 377.75,
+        "madera": 597.09,
+        "madera_tex": 622.15
+      }
+    },
+    {
+      "clave": 6534,
+      "nombre": "MOSQ VERTICAL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 458.67,
+        "negro_pintura": 463.48,
+        "gris": 499.47,
+        "blanco": 441.61,
+        "natural": 408.92,
+        "madera": 582.35,
+        "madera_tex": 602.17
+      }
+    },
+    {
+      "clave": 653446,
+      "nombre": "MOSQ VERTICAL",
+      "medida": 460,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 345.88,
+        "negro_pintura": 349.51,
+        "gris": 376.65,
+        "blanco": 333.02,
+        "natural": 308.37,
+        "madera": 439.15,
+        "madera_tex": 454.09
+      }
+    },
+    {
+      "clave": 7101,
+      "nombre": "MOSQ INTERMEDIO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 594.57,
+        "negro_pintura": 599.21,
+        "gris": 633.93,
+        "blanco": 578.12,
+        "natural": 546.58,
+        "madera": 713.89,
+        "madera_tex": 733.01
+      }
+    },
+    {
+      "clave": 7518,
+      "nombre": "JAMBA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 654.24,
+        "negro_pintura": 664.69,
+        "gris": 742.8,
+        "blanco": 617.23,
+        "natural": 546.27,
+        "madera": 922.72,
+        "madera_tex": 965.72
+      }
+    },
+    {
+      "clave": 7525,
+      "nombre": "CERCO FIJO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 260.67,
+        "negro_pintura": 265.31,
+        "gris": 300.03,
+        "blanco": 244.22,
+        "natural": 212.68,
+        "madera": 379.99,
+        "madera_tex": 399.1
+      }
+    },
+    {
+      "clave": 7818,
+      "nombre": "ADAPTADOR XX",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 251.93,
+        "negro_pintura": 256.57,
+        "gris": 291.29,
+        "blanco": 235.47,
+        "natural": 203.94,
+        "madera": 371.25,
+        "madera_tex": 390.36
+      }
+    },
+    {
+      "clave": 7819,
+      "nombre": "JAMBA C/MOSQ.",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 801.74,
+        "negro_pintura": 813.57,
+        "gris": 902.06,
+        "blanco": 759.81,
+        "natural": 679.43,
+        "madera": 1105.87,
+        "madera_tex": 1154.59
+      }
+    },
+    {
+      "clave": 7821,
+      "nombre": "CERCO PUERTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 387.41,
+        "negro_pintura": 392.05,
+        "gris": 426.77,
+        "blanco": 370.96,
+        "natural": 339.42,
+        "madera": 506.73,
+        "madera_tex": 525.85
+      }
+    },
+    {
+      "clave": 782146,
+      "nombre": "CERCO PUERTA",
+      "medida": 460,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 292.15,
+        "negro_pintura": 295.65,
+        "gris": 321.83,
+        "blanco": 279.74,
+        "natural": 255.96,
+        "madera": 382.13,
+        "madera_tex": 396.54
+      }
+    },
+    {
+      "clave": 7825,
+      "nombre": "ZOCLO PUERTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 695.29,
+        "negro_pintura": 703.27,
+        "gris": 762.97,
+        "blanco": 667,
+        "natural": 612.77,
+        "madera": 900.47,
+        "madera_tex": 933.33
+      }
+    },
+    {
+      "clave": 8320,
+      "nombre": "CERCO VENTANA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 348.08,
+        "negro_pintura": 352.72,
+        "gris": 387.44,
+        "blanco": 331.62,
+        "natural": 300.09,
+        "madera": 467.4,
+        "madera_tex": 486.51
+      }
+    },
+    {
+      "clave": 8370,
+      "nombre": "RIEL C/MOSQ EXT",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 622.06,
+        "negro_pintura": 629.14,
+        "gris": 682.06,
+        "blanco": 596.99,
+        "natural": 548.91,
+        "madera": 803.96,
+        "madera_tex": 833.09
+      }
+    },
+    {
+      "clave": 8371,
+      "nombre": "RIEL C/MOSQ INT",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 697.88,
+        "negro_pintura": 705.52,
+        "gris": 762.68,
+        "blanco": 670.79,
+        "natural": 618.87,
+        "madera": 894.32,
+        "madera_tex": 925.79
+      }
+    },
+    {
+      "clave": 9953,
+      "nombre": "RIEL S/MOSQ",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 441.74,
+        "negro_pintura": 447.74,
+        "gris": 492.62,
+        "blanco": 420.48,
+        "natural": 379.71,
+        "madera": 595.99,
+        "madera_tex": 620.7
+      }
+    },
+    {
+      "clave": 9954,
+      "nombre": "TRASLAPE VENTANA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 407.51,
+        "negro_pintura": 412.16,
+        "gris": 446.87,
+        "blanco": 391.06,
+        "natural": 359.53,
+        "madera": 526.84,
+        "madera_tex": 545.95
+      }
+    },
+    {
+      "clave": 9955,
+      "nombre": "TRASLAPE PUERTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 488.67,
+        "negro_pintura": 494.07,
+        "gris": 534.51,
+        "blanco": 469.51,
+        "natural": 432.78,
+        "madera": 627.63,
+        "madera_tex": 649.89
+      }
+    },
+    {
+      "clave": 995546,
+      "nombre": "TRASLAPE PUERTA",
+      "medida": 460,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 368.5,
+        "negro_pintura": 372.58,
+        "gris": 403.07,
+        "blanco": 354.05,
+        "natural": 326.36,
+        "madera": 473.3,
+        "madera_tex": 490.08
+      }
+    },
+    {
+      "clave": 9966,
+      "nombre": "ADAPTADOR P/MOSQ.",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 2\""
+      ],
+      "precios": {
+        "negro": 237.94,
+        "negro_pintura": 242.58,
+        "gris": 277.3,
+        "blanco": 221.49,
+        "natural": 189.95,
+        "madera": 357.26,
+        "madera_tex": 376.38
+      }
+    },
+    {
+      "clave": 7826,
+      "nombre": "JAMBA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 802.19,
+        "negro_pintura": 813.37,
+        "gris": 896.99,
+        "blanco": 762.56,
+        "natural": 686.6,
+        "madera": 1089.58,
+        "madera_tex": 1135.61
+      }
+    },
+    {
+      "clave": 7828,
+      "nombre": "ADAPTADOR OXXO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 297.38,
+        "negro_pintura": 302.02,
+        "gris": 336.74,
+        "blanco": 280.93,
+        "natural": 249.39,
+        "madera": 416.7,
+        "madera_tex": 435.82
+      }
+    },
+    {
+      "clave": 7835,
+      "nombre": "ZOCLO VENTANA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 673.04,
+        "negro_pintura": 682.83,
+        "gris": 756.08,
+        "blanco": 638.33,
+        "natural": 571.8,
+        "madera": 924.78,
+        "madera_tex": 965.11
+      }
+    },
+    {
+      "clave": 7836,
+      "nombre": "CABEZAL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 486.07,
+        "negro_pintura": 493.11,
+        "gris": 545.83,
+        "blanco": 461.09,
+        "natural": 413.21,
+        "madera": 667.23,
+        "madera_tex": 696.25
+      }
+    },
+    {
+      "clave": 7842,
+      "nombre": "ZOCLO PUERTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 907.69,
+        "negro_pintura": 917.8,
+        "gris": 993.37,
+        "blanco": 871.88,
+        "natural": 803.23,
+        "madera": 1167.44,
+        "madera_tex": 1209.05
+      }
+    },
+    {
+      "clave": 7843,
+      "nombre": "CERCO VENTANA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 551.96,
+        "negro_pintura": 557.34,
+        "gris": 597.56,
+        "blanco": 532.9,
+        "natural": 496.36,
+        "madera": 690.2,
+        "madera_tex": 712.35
+      }
+    },
+    {
+      "clave": 7844,
+      "nombre": "TRASLAPE VENTANA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 546.95,
+        "negro_pintura": 553.88,
+        "gris": 605.75,
+        "blanco": 522.37,
+        "natural": 475.26,
+        "madera": 725.21,
+        "madera_tex": 753.76
+      }
+    },
+    {
+      "clave": 7847,
+      "nombre": "CERCO PUERTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 644.42,
+        "negro_pintura": 650.7,
+        "gris": 697.7,
+        "blanco": 622.15,
+        "natural": 579.46,
+        "madera": 805.94,
+        "madera_tex": 831.81
+      }
+    },
+    {
+      "clave": 784746,
+      "nombre": "CERCO PUERTA",
+      "medida": 460,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 485.95,
+        "negro_pintura": 490.69,
+        "gris": 526.13,
+        "blanco": 469.16,
+        "natural": 436.97,
+        "madera": 607.76,
+        "madera_tex": 627.27
+      }
+    },
+    {
+      "clave": 7848,
+      "nombre": "TRASLAPE PUERTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 691.49,
+        "negro_pintura": 699.36,
+        "gris": 758.21,
+        "blanco": 663.6,
+        "natural": 610.14,
+        "madera": 893.76,
+        "madera_tex": 926.16
+      }
+    },
+    {
+      "clave": 784846,
+      "nombre": "TRASLAPE PUERTA",
+      "medida": 460,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 521.45,
+        "negro_pintura": 527.39,
+        "gris": 571.77,
+        "blanco": 500.42,
+        "natural": 460.11,
+        "madera": 673.98,
+        "madera_tex": 698.41
+      }
+    },
+    {
+      "clave": 7862,
+      "nombre": "JAMBA C/MOSQ",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 1045.65,
+        "negro_pintura": 1059.94,
+        "gris": 1166.85,
+        "blanco": 994.99,
+        "natural": 897.88,
+        "madera": 1413.08,
+        "madera_tex": 1471.93
+      }
+    },
+    {
+      "clave": 8681,
+      "nombre": "CERCO FIJO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 356.01,
+        "negro_pintura": 361.33,
+        "gris": 401.13,
+        "blanco": 337.15,
+        "natural": 301,
+        "madera": 492.8,
+        "madera_tex": 514.71
+      }
+    },
+    {
+      "clave": 9082,
+      "nombre": "INTERMEDIO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 516.88,
+        "negro_pintura": 524.66,
+        "gris": 582.88,
+        "blanco": 489.29,
+        "natural": 436.41,
+        "madera": 716.97,
+        "madera_tex": 749.02
+      }
+    },
+    {
+      "clave": 9272,
+      "nombre": "RIEL C/MOSQ",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 686.7,
+        "negro_pintura": 696.86,
+        "gris": 772.86,
+        "blanco": 650.69,
+        "natural": 581.65,
+        "madera": 947.9,
+        "madera_tex": 989.74
+      }
+    },
+    {
+      "clave": 9274,
+      "nombre": "RIEL C/MOSQ.INTERIOR",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 890.36,
+        "negro_pintura": 900.53,
+        "gris": 976.52,
+        "blanco": 854.35,
+        "natural": 785.32,
+        "madera": 1151.56,
+        "madera_tex": 1193.4
+      }
+    },
+    {
+      "clave": 9957,
+      "nombre": "RIEL S/MOSQ",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 576.9,
+        "negro_pintura": 585.39,
+        "gris": 648.9,
+        "blanco": 546.81,
+        "natural": 489.12,
+        "madera": 795.18,
+        "madera_tex": 830.14
+      }
+    },
+    {
+      "clave": 10220,
+      "nombre": "ADAPTADOR OXXO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 201.23,
+        "negro_pintura": 205.87,
+        "gris": 240.59,
+        "blanco": 184.78,
+        "natural": 153.24,
+        "madera": 320.55,
+        "madera_tex": 339.66
+      }
+    },
+    {
+      "clave": 10237,
+      "nombre": "TAPA BOLSA CORTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CORREDIZA DE 3\""
+      ],
+      "precios": {
+        "negro": 449.44,
+        "negro_pintura": 455.86,
+        "gris": 503.92,
+        "blanco": 426.66,
+        "natural": 383.01,
+        "madera": 614.6,
+        "madera_tex": 641.05
+      }
+    },
+    {
+      "clave": 8550,
+      "nombre": "BATIENTE 1 1/2\"",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 430.08,
+        "negro_pintura": 435.96,
+        "gris": 480,
+        "blanco": 409.21,
+        "natural": 369.21,
+        "madera": 581.41,
+        "madera_tex": 605.66
+      }
+    },
+    {
+      "clave": 11032,
+      "nombre": "BATIENTE 3/4\"",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 186.37,
+        "negro_pintura": 191.01,
+        "gris": 225.73,
+        "blanco": 169.92,
+        "natural": 138.38,
+        "madera": 305.69,
+        "madera_tex": 324.81
+      }
+    },
+    {
+      "clave": 4105,
+      "nombre": "BATIENTE CORTO 6.10",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 190.74,
+        "negro_pintura": 195.38,
+        "gris": 230.1,
+        "blanco": 174.29,
+        "natural": 142.75,
+        "madera": 310.06,
+        "madera_tex": 329.18
+      }
+    },
+    {
+      "clave": 5060,
+      "nombre": "BATIENTE C/VENAS 1 3/4",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 505.6,
+        "negro_pintura": 512.81,
+        "gris": 566.73,
+        "blanco": 480.05,
+        "natural": 431.07,
+        "madera": 690.91,
+        "madera_tex": 720.6
+      }
+    },
+    {
+      "clave": 5844,
+      "nombre": "BATIENTE 2\"",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 359.44,
+        "negro_pintura": 364.08,
+        "gris": 398.8,
+        "blanco": 342.99,
+        "natural": 311.45,
+        "madera": 478.76,
+        "madera_tex": 497.88
+      }
+    },
+    {
+      "clave": 9183,
+      "nombre": "INTERMEDIO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 666.62,
+        "negro_pintura": 672.05,
+        "gris": 712.7,
+        "blanco": 647.36,
+        "natural": 610.44,
+        "madera": 806.31,
+        "madera_tex": 828.69
+      }
+    },
+    {
+      "clave": 9184,
+      "nombre": "REMATE",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 654.44,
+        "negro_pintura": 659.73,
+        "gris": 699.32,
+        "blanco": 635.68,
+        "natural": 599.72,
+        "madera": 790.5,
+        "madera_tex": 812.29
+      }
+    },
+    {
+      "clave": 9187,
+      "nombre": "ZOCLO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 1112.22,
+        "negro_pintura": 1121.5,
+        "gris": 1190.94,
+        "blanco": 1079.32,
+        "natural": 1016.24,
+        "madera": 1350.87,
+        "madera_tex": 1389.09
+      }
+    },
+    {
+      "clave": 9204,
+      "nombre": "CERCO CHAPA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 676.67,
+        "negro_pintura": 682.75,
+        "gris": 728.27,
+        "blanco": 655.1,
+        "natural": 613.75,
+        "madera": 833.09,
+        "madera_tex": 858.15
+      }
+    },
+    {
+      "clave": 920446,
+      "nombre": "CERCO CHAPA",
+      "medida": 460,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 510.27,
+        "negro_pintura": 514.86,
+        "gris": 549.18,
+        "blanco": 494.01,
+        "natural": 462.83,
+        "madera": 628.24,
+        "madera_tex": 647.13
+      }
+    },
+    {
+      "clave": 9207,
+      "nombre": "CABEZAL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PUERTA BATIENTE DE 1 3/4\""
+      ],
+      "precios": {
+        "negro": 721.34,
+        "negro_pintura": 727.62,
+        "gris": 774.62,
+        "blanco": 699.07,
+        "natural": 656.38,
+        "madera": 882.86,
+        "madera_tex": 908.73
+      }
+    },
+    {
+      "clave": 7102,
+      "nombre": "BATIENTE SILLA ALTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 340.21,
+        "negro_pintura": 344.85,
+        "gris": 379.57,
+        "blanco": 323.76,
+        "natural": 292.22,
+        "madera": 459.53,
+        "madera_tex": 478.65
+      }
+    },
+    {
+      "clave": 7949,
+      "nombre": "MARCO HORIZONTAL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 337.59,
+        "negro_pintura": 342.23,
+        "gris": 376.95,
+        "blanco": 321.14,
+        "natural": 289.6,
+        "madera": 456.91,
+        "madera_tex": 476.02
+      }
+    },
+    {
+      "clave": 9525,
+      "nombre": "MARCO ECONOMICO 1.22",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 306.12,
+        "negro_pintura": 310.76,
+        "gris": 345.48,
+        "blanco": 289.67,
+        "natural": 258.13,
+        "madera": 425.44,
+        "madera_tex": 444.56
+      }
+    },
+    {
+      "clave": 11046,
+      "nombre": "MARCO SEMILUJO 1.75",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 371.68,
+        "negro_pintura": 376.32,
+        "gris": 411.04,
+        "blanco": 355.23,
+        "natural": 323.69,
+        "madera": 491,
+        "madera_tex": 510.11
+      }
+    },
+    {
+      "clave": 11173,
+      "nombre": "MARCO LUJO 2.00",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 427.62,
+        "negro_pintura": 432.26,
+        "gris": 466.98,
+        "blanco": 411.17,
+        "natural": 379.63,
+        "madera": 546.94,
+        "madera_tex": 566.06
+      }
+    },
+    {
+      "clave": 11174,
+      "nombre": "RIEL SUPERIOR",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 717.41,
+        "negro_pintura": 727.29,
+        "gris": 801.17,
+        "blanco": 682.4,
+        "natural": 615.29,
+        "madera": 971.34,
+        "madera_tex": 1012.01
+      }
+    },
+    {
+      "clave": 11386,
+      "nombre": "JAMBA LATERAL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 260.67,
+        "negro_pintura": 265.31,
+        "gris": 300.03,
+        "blanco": 244.22,
+        "natural": 212.68,
+        "madera": 379.99,
+        "madera_tex": 399.1
+      }
+    },
+    {
+      "clave": 1138655,
+      "nombre": "JAMBA LATERAL",
+      "medida": 550,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 235.03,
+        "negro_pintura": 239.21,
+        "gris": 270.52,
+        "blanco": 220.19,
+        "natural": 191.76,
+        "madera": 342.61,
+        "madera_tex": 359.85
+      }
+    },
+    {
+      "clave": 11387,
+      "nombre": "RIEL INFERIOR BAÑO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · CANCEL DE BAÑO"
+      ],
+      "precios": {
+        "negro": 291.35,
+        "negro_pintura": 296.19,
+        "gris": 332.39,
+        "blanco": 274.2,
+        "natural": 241.32,
+        "madera": 415.77,
+        "madera_tex": 435.7
+      }
+    },
+    {
+      "clave": 3316,
+      "nombre": "RIEL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PORTAVIDRIOS Y VITRINAS"
+      ],
+      "precios": {
+        "negro": 244.93,
+        "negro_pintura": 249.57,
+        "gris": 284.29,
+        "blanco": 228.48,
+        "natural": 196.94,
+        "madera": 364.26,
+        "madera_tex": 383.37
+      }
+    },
+    {
+      "clave": 3329,
+      "nombre": "GUÍA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PORTAVIDRIOS Y VITRINAS"
+      ],
+      "precios": {
+        "negro": 309.62,
+        "negro_pintura": 314.26,
+        "gris": 348.98,
+        "blanco": 293.16,
+        "natural": 261.63,
+        "madera": 428.94,
+        "madera_tex": 448.05
+      }
+    },
+    {
+      "clave": 3358,
+      "nombre": "ZAPATA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PORTAVIDRIOS Y VITRINAS"
+      ],
+      "precios": {
+        "negro": 377.8,
+        "negro_pintura": 382.44,
+        "gris": 417.16,
+        "blanco": 361.34,
+        "natural": 329.81,
+        "madera": 497.12,
+        "madera_tex": 516.23
+      }
+    },
+    {
+      "clave": 7013,
+      "nombre": "PORTA VIDRIO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PORTAVIDRIOS Y VITRINAS"
+      ],
+      "precios": {
+        "negro": 226.58,
+        "negro_pintura": 231.22,
+        "gris": 265.94,
+        "blanco": 210.13,
+        "natural": 178.59,
+        "madera": 345.9,
+        "madera_tex": 365.01
+      }
+    },
+    {
+      "clave": 7014,
+      "nombre": "JUNQUILLO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PORTAVIDRIOS Y VITRINAS"
+      ],
+      "precios": {
+        "negro": 172.38,
+        "negro_pintura": 177.02,
+        "gris": 211.74,
+        "blanco": 155.93,
+        "natural": 124.39,
+        "madera": 291.71,
+        "madera_tex": 310.82
+      }
+    },
+    {
+      "clave": 5173,
+      "nombre": "SOLERA MOSQUITERO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES PARA CELOSÍA"
+      ],
+      "precios": {
+        "negro": 279.02,
+        "negro_pintura": 283.66,
+        "gris": 318.38,
+        "blanco": 262.57,
+        "natural": 231.03,
+        "madera": 398.35,
+        "madera_tex": 417.46
+      }
+    },
+    {
+      "clave": 7333,
+      "nombre": "SOLERA MOSQUITERO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES PARA CELOSÍA"
+      ],
+      "precios": {
+        "negro": 182,
+        "negro_pintura": 186.64,
+        "gris": 221.36,
+        "blanco": 165.55,
+        "natural": 134.01,
+        "madera": 301.32,
+        "madera_tex": 320.43
+      }
+    },
+    {
+      "clave": 7794,
+      "nombre": "CABEZAL PARA CELOSÍA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES PARA CELOSÍA"
+      ],
+      "precios": {
+        "negro": 622.82,
+        "negro_pintura": 630.18,
+        "gris": 685.22,
+        "blanco": 596.74,
+        "natural": 546.74,
+        "madera": 811.99,
+        "madera_tex": 842.29
+      }
+    },
+    {
+      "clave": 7795,
+      "nombre": "REPIZON PARA CELOSÍA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES PARA CELOSÍA"
+      ],
+      "precios": {
+        "negro": 604.56,
+        "negro_pintura": 612.12,
+        "gris": 668.64,
+        "blanco": 577.77,
+        "natural": 526.43,
+        "madera": 798.82,
+        "madera_tex": 829.94
+      }
+    },
+    {
+      "clave": 8050,
+      "nombre": "MOSQUITERO ZETA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES PARA CELOSÍA"
+      ],
+      "precios": {
+        "negro": 374.64,
+        "negro_pintura": 379.73,
+        "gris": 417.84,
+        "blanco": 356.58,
+        "natural": 321.97,
+        "madera": 505.6,
+        "madera_tex": 526.58
+      }
+    },
+    {
+      "clave": 6617,
+      "nombre": "DUELA LISA 5",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · D U E L A S"
+      ],
+      "precios": {
+        "negro": 613.26,
+        "negro_pintura": 622.6,
+        "gris": 692.46,
+        "blanco": 580.16,
+        "natural": 516.7,
+        "madera": 853.37,
+        "madera_tex": 891.83
+      }
+    },
+    {
+      "clave": 27050,
+      "nombre": "DUELA DOBLE VISTA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · D U E L A S"
+      ],
+      "precios": {
+        "negro": 992.58,
+        "negro_pintura": 1000.71,
+        "gris": 1061.53,
+        "blanco": 963.76,
+        "natural": 908.51,
+        "madera": 1201.61,
+        "madera_tex": 1235.09
+      }
+    },
+    {
+      "clave": 51468,
+      "nombre": "BÁSICO P/FACHADA INT 3 X 1 3/4",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 1984.85,
+        "negro_pintura": 1992.6,
+        "gris": 2050.61,
+        "blanco": 1957.36,
+        "natural": 1904.67,
+        "madera": 2184.2,
+        "madera_tex": 2216.14
+      }
+    },
+    {
+      "clave": 12208,
+      "nombre": "BÁSICO P/FACHADA INT 4 X 1 3/4",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 2375.76,
+        "negro_pintura": 2384.74,
+        "gris": 2451.84,
+        "blanco": 2343.97,
+        "natural": 2283.01,
+        "madera": 2606.41,
+        "madera_tex": 2643.35
+      }
+    },
+    {
+      "clave": 8164236,
+      "nombre": "CUADRICULA SIMULADA",
+      "medida": 366,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 50.46,
+        "negro_pintura": 53.24,
+        "gris": 74.08,
+        "blanco": 40.59,
+        "natural": 21.67,
+        "madera": 122.05,
+        "madera_tex": 133.52
+      }
+    },
+    {
+      "clave": 12188,
+      "nombre": "PERFIL PARA CUADRICULA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 333.22,
+        "negro_pintura": 337.86,
+        "gris": 372.58,
+        "blanco": 316.77,
+        "natural": 285.23,
+        "madera": 452.54,
+        "madera_tex": 471.65
+      }
+    },
+    {
+      "clave": 2415,
+      "nombre": "RECERCADO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 335.84,
+        "negro_pintura": 340.48,
+        "gris": 375.2,
+        "blanco": 319.39,
+        "natural": 287.85,
+        "madera": 455.16,
+        "madera_tex": 474.28
+      }
+    },
+    {
+      "clave": 2416,
+      "nombre": "CUADRICULA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 417.13,
+        "negro_pintura": 421.77,
+        "gris": 456.49,
+        "blanco": 400.68,
+        "natural": 369.14,
+        "madera": 536.45,
+        "madera_tex": 555.57
+      }
+    },
+    {
+      "clave": 9366,
+      "nombre": "PASAMANOS OVALADO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 858.91,
+        "negro_pintura": 867.77,
+        "gris": 934.03,
+        "blanco": 827.51,
+        "natural": 767.32,
+        "madera": 1086.64,
+        "madera_tex": 1123.12
+      }
+    },
+    {
+      "clave": 9302,
+      "nombre": "PASAMANOS REDONDO 2",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 1105.22,
+        "negro_pintura": 1111.56,
+        "gris": 1158.98,
+        "blanco": 1082.75,
+        "natural": 1039.67,
+        "madera": 1268.19,
+        "madera_tex": 1294.3
+      }
+    },
+    {
+      "clave": 9306,
+      "nombre": "PASAMANOS REDONDO 3 1/8",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 1564.45,
+        "negro_pintura": 1575.49,
+        "gris": 1658.05,
+        "blanco": 1525.33,
+        "natural": 1450.33,
+        "madera": 1848.21,
+        "madera_tex": 1893.66
+      }
+    },
+    {
+      "clave": 3188,
+      "nombre": "PISA ALFOMBRAS",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 194.24,
+        "negro_pintura": 198.88,
+        "gris": 233.6,
+        "blanco": 177.78,
+        "natural": 146.25,
+        "madera": 313.56,
+        "madera_tex": 332.67
+      }
+    },
+    {
+      "clave": 4042,
+      "nombre": "SARDINEL DE 3",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 601.78,
+        "negro_pintura": 607.16,
+        "gris": 647.38,
+        "blanco": 582.73,
+        "natural": 546.19,
+        "madera": 740.02,
+        "madera_tex": 762.17
+      }
+    },
+    {
+      "clave": 9247,
+      "nombre": "REPISON CAPFCE",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 571.68,
+        "negro_pintura": 579.69,
+        "gris": 639.6,
+        "blanco": 543.29,
+        "natural": 488.87,
+        "madera": 777.59,
+        "madera_tex": 810.57
+      }
+    },
+    {
+      "clave": 3160,
+      "nombre": "PECHO DE PALOMA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 224.83,
+        "negro_pintura": 229.47,
+        "gris": 264.19,
+        "blanco": 208.38,
+        "natural": 176.84,
+        "madera": 344.15,
+        "madera_tex": 363.27
+      }
+    },
+    {
+      "clave": 9351,
+      "nombre": "PERFIL PARA DOMODE 5",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 1195.22,
+        "negro_pintura": 1210.54,
+        "gris": 1325.07,
+        "blanco": 1140.96,
+        "natural": 1036.92,
+        "madera": 1588.85,
+        "madera_tex": 1651.9
+      }
+    },
+    {
+      "clave": 9356,
+      "nombre": "MEDIA CANAL P/DOMO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 645.26,
+        "negro_pintura": 653.32,
+        "gris": 713.66,
+        "blanco": 616.67,
+        "natural": 561.86,
+        "madera": 852.62,
+        "madera_tex": 885.83
+      }
+    },
+    {
+      "clave": 12115,
+      "nombre": "RIEL PARA PORTÓN",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 1609.87,
+        "negro_pintura": 1620.57,
+        "gris": 1700.59,
+        "blanco": 1571.95,
+        "natural": 1499.26,
+        "madera": 1884.9,
+        "madera_tex": 1928.95
+      }
+    },
+    {
+      "clave": 11758,
+      "nombre": "PERFIL SERVILLETERO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 4163.03,
+        "negro_pintura": 4194.91,
+        "gris": 4433.31,
+        "blanco": 4050.06,
+        "natural": 3833.5,
+        "madera": 4982.4,
+        "madera_tex": 5113.65
+      }
+    },
+    {
+      "clave": 10545,
+      "nombre": "SERVILLETERO DESFASADO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 5135.06,
+        "negro_pintura": 5179.29,
+        "gris": 5510.09,
+        "blanco": 4978.31,
+        "natural": 4677.83,
+        "madera": 6271.98,
+        "madera_tex": 6454.09
+      }
+    },
+    {
+      "clave": 6053,
+      "nombre": "CELOSÍA FIJA 3 \"L\"",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 537.57,
+        "negro_pintura": 543.94,
+        "gris": 591.57,
+        "blanco": 515,
+        "natural": 471.73,
+        "madera": 701.27,
+        "madera_tex": 727.5
+      }
+    },
+    {
+      "clave": 9338,
+      "nombre": "TABLETA DE CELOSIA CHICA",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 335.42,
+        "negro_pintura": 340.23,
+        "gris": 376.22,
+        "blanco": 318.37,
+        "natural": 285.67,
+        "madera": 459.11,
+        "madera_tex": 478.92
+      }
+    },
+    {
+      "clave": 8327,
+      "nombre": "ZOCLO HERCULITE",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · PERFILES VARIOS"
+      ],
+      "precios": {
+        "negro": 2799.89,
+        "negro_pintura": 2811.38,
+        "gris": 2897.33,
+        "blanco": 2759.16,
+        "natural": 2681.09,
+        "madera": 3095.28,
+        "madera_tex": 3142.6
+      }
+    },
+    {
+      "clave": 12273,
+      "nombre": "CONTRAMARCO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · VENTANA PROYECCIÓN S-35"
+      ],
+      "precios": {
+        "negro": 562.99,
+        "negro_pintura": 567.91,
+        "gris": 604.75,
+        "blanco": 545.53,
+        "natural": 512.07,
+        "madera": 689.59,
+        "madera_tex": 709.86
+      }
+    },
+    {
+      "clave": 12275,
+      "nombre": "INTERMEDIO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · VENTANA PROYECCIÓN S-35"
+      ],
+      "precios": {
+        "negro": 630.09,
+        "negro_pintura": 636.02,
+        "gris": 680.35,
+        "blanco": 609.08,
+        "natural": 568.82,
+        "madera": 782.44,
+        "madera_tex": 806.85
+      }
+    },
+    {
+      "clave": 12276,
+      "nombre": "MARCO RECTO",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · VENTANA PROYECCIÓN S-35"
+      ],
+      "precios": {
+        "negro": 704.55,
+        "negro_pintura": 711.26,
+        "gris": 761.44,
+        "blanco": 680.78,
+        "natural": 635.21,
+        "madera": 876.99,
+        "madera_tex": 904.61
+      }
+    },
+    {
+      "clave": 12274,
+      "nombre": "MARCO COLONIAL",
+      "medida": 610,
+      "secciones": [
+        "TRADICIONAL · VENTANA PROYECCIÓN S-35"
+      ],
+      "precios": {
+        "negro": 674.54,
+        "negro_pintura": 680.9,
+        "gris": 728.42,
+        "blanco": 652.02,
+        "natural": 608.85,
+        "madera": 837.89,
+        "madera_tex": 864.05
+      }
+    }
+  ]
+}

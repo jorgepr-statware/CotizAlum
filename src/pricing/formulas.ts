@@ -6,6 +6,7 @@
  */
 import type { Desglose, PiezaPerfil, TipoCorte } from './breakdown';
 import type { DescuentosBatiente, DescuentosCorrediza, DescuentosFijo } from './descuentos';
+import type { PerfilRef } from './prices';
 import type { DatosProducto } from './types';
 
 const num = (v: unknown, def = 0) => {
@@ -37,12 +38,12 @@ const validarVidrio = (d: DatosProducto, out: Desglose) => {
 
 export interface ConfigCorrediza {
   perfiles: {
-    marco: string;
-    hoja: string;
-    traslape: string;
-    adaptadorOxxo: string;
-    adaptadorRiel: string;
-    mosquitero: string;
+    marco: PerfilRef;
+    hoja: PerfilRef;
+    traslape: PerfilRef;
+    adaptadorOxxo: PerfilRef;
+    adaptadorRiel: PerfilRef;
+    mosquitero: PerfilRef;
   };
   descuentos: DescuentosCorrediza;
   herrajes: {
@@ -131,7 +132,7 @@ export const describirCorrediza = (oxxo: boolean) => (d: DatosProducto) => {
 // ───────────────────────────────── FIJO ─────────────────────────────────
 
 export interface ConfigFijo {
-  perfiles: { marco: string; junquillo: string };
+  perfiles: { marco: PerfilRef; junquillo: PerfilRef };
   descuentos: DescuentosFijo;
   pijas: number;
 }
@@ -157,12 +158,12 @@ export const fijo = (cfg: ConfigFijo) => (d: DatosProducto, out: Desglose) => {
 
 export interface ConfigBatiente {
   perfiles: {
-    marco: string;
+    marco: PerfilRef;
     /** Perfil de hoja. Si es función, se elige según los datos (ej. apertura interior/exterior). */
-    hoja: string | ((d: DatosProducto) => string);
-    junquillo: string;
+    hoja: PerfilRef | ((d: DatosProducto) => PerfilRef);
+    junquillo: PerfilRef;
     /** Travesaño inferior de la hoja (puertas). */
-    zoclo?: string;
+    zoclo?: PerfilRef;
   };
   descuentos: DescuentosBatiente;
   /** Puertas: el marco va en 3 lados (sin umbral). */

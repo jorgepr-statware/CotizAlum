@@ -3,7 +3,7 @@
  * se agrega como una línea con su cantidad e importe. Así el precio final es
  * auditable y se detectan precios pendientes (=1) o piezas que no existen en los JSON.
  */
-import { PRECIO_PENDIENTE, findAditamento, findPerfil, findVidrio } from './prices';
+import { PRECIO_PENDIENTE, findAditamento, findPerfil, findVidrio, nombrePerfil, type PerfilRef } from './prices';
 
 export type LineaTipo = 'perfil' | 'vidrio' | 'aditamento';
 export type LineaEstado = 'ok' | 'pendiente' | 'no-encontrado';
@@ -27,6 +27,8 @@ export interface LineaDesglose {
   importe: number;
   estado: LineaEstado;
   nota?: string;
+  /** Solo perfiles: largo de la tira (cm). */
+  medida?: number;
   /** Solo perfiles: piezas a cortar. Su suma es `cantidad`. */
   piezas?: PiezaPerfil[];
 }
@@ -51,23 +53,26 @@ export class Desglose {
   }
 
   /** Perfil de aluminio. Recibe las piezas a cortar. Precio = precioTira / medidaTira * suma de largos (cm). */
-  perfil(nombre: string, todas: PiezaPerfil[], nota?: string) {
+  perfil(ref: PerfilRef, todas: PiezaPerfil[], nota?: string) {
     const piezas = todas.filter((x) => x.cantidad > 0 && x.largo > 0);
     const cm = piezas.reduce((s, x) => s + x.largo * x.cantidad, 0);
     if (cm <= 0) return;
-    const p = findPerfil(nombre);
+    const p = findPerfil(ref);
     if (!p) {
-      this.lineas.push({ tipo: 'perfil', concepto: nombre, cantidad: cm, unidad: 'cm', importe: 0, estado: 'no-encontrado', nota, piezas });
+      const concepto = typeof ref === 'number' ? `Clave ${ref}` : ref;
+      const motivo = typeof ref === 'number' ? 'La clave no está en la lista de precios' : 'Sin clave del proveedor asignada';
+      this.lineas.push({ tipo: 'perfil', concepto, cantidad: round2(cm), unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: motivo, piezas });
       return;
     }
-    const precioTira = p[this.color];
+    const precioTira = p.precios[this.color];
     if (typeof precioTira !== 'number') {
-      this.lineas.push({ tipo: 'perfil', concepto: nombre, cantidad: cm, unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: `Sin precio para color ${this.color}`, piezas });
+      this.lineas.push({ tipo: 'perfil', concepto: nombrePerfil(p), cantidad: round2(cm), unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: `Sin precio para color ${this.color}`, medida: p.medida, piezas });
       return;
     }
     this.lineas.push({
       tipo: 'perfil',
-      concepto: p.nombre,
+      medida: p.medida,
+      concepto: nombrePerfil(p),
       cantidad: round2(cm),
       unidad: 'cm',
       importe: (precioTira / p.medida) * cm,
