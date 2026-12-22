@@ -3,10 +3,12 @@
  *  - cotizalum.actual     -> cotización en curso (se guarda sola en cada cambio)
  *  - cotizalum.guardadas  -> cotizaciones guardadas con nombre
  *  - cotizalum.recordados -> últimas selecciones (color, vidrio, grosor)
+ *  - cotizalum.folio      -> último folio usado ({ anio, n })
  */
 import { useCallback, useEffect, useState } from 'react';
 import { calcularPrecio, getTipo, nombreProducto } from '../pricing/catalog';
 import type { ConfigCortes } from '../pricing/cortes';
+import { formatoFolio, ventaInicial, type AjusteVenta, type ConfigVenta } from '../pricing/venta';
 import type { Categoria, DatosProducto } from '../pricing/types';
 
 export interface ItemCotizacion {
@@ -34,11 +36,14 @@ export interface Cotizacion {
   items: ItemCotizacion[];
   /** Tiras, pérdidas y sobrantes capturados para el plan de cortes de esta obra. */
   cortes?: ConfigCortes;
+  /** Utilidad, ajustes por ventana, IVA, folio y textos de la cotización impresa. */
+  venta?: ConfigVenta;
 }
 
 const K_ACTUAL = 'cotizalum.actual';
 const K_GUARDADAS = 'cotizalum.guardadas';
 const K_RECORDADOS = 'cotizalum.recordados';
+const K_FOLIO = 'cotizalum.folio';
 
 const leer = <T,>(k: string, def: T): T => {
   try {
@@ -174,8 +179,37 @@ export function useCotizacion() {
     setGuardadas((g) => g.map(poner));
   }, []);
 
+  const actualizarVenta = useCallback(
+    (cambios: Partial<ConfigVenta>) => setActual((c) => ({ ...c, venta: { ...ventaInicial(), ...c.venta, ...cambios } })),
+    [],
+  );
+
+  const ajustarVenta = useCallback(
+    (itemId: string, ajuste: AjusteVenta) =>
+      setActual((c) => {
+        const v = { ...ventaInicial(), ...c.venta };
+        const ajustes = { ...v.ajustes };
+        if (ajuste.modo === 'general') delete ajustes[itemId];
+        else ajustes[itemId] = ajuste;
+        return { ...c, venta: { ...v, ajustes } };
+      }),
+    [],
+  );
+
+  /** Da folio consecutivo a la cotización si aún no tiene (COT-2026-001, 002…; reinicia cada año). */
+  const asegurarFolio = useCallback(() => {
+    setActual((c) => {
+      if (c.venta?.folio) return c;
+      const anio = new Date().getFullYear();
+      const ultimo = leer<{ anio: number; n: number }>(K_FOLIO, { anio, n: 0 });
+      const n = ultimo.anio === anio ? ultimo.n + 1 : 1;
+      escribir(K_FOLIO, { anio, n });
+      return { ...c, venta: { ...ventaInicial(), ...c.venta, folio: formatoFolio(anio, n) } };
+    });
+  }, []);
+
   const guardada = guardadas.find((g) => g.id === actual.id);
-  const contenido = (c: Cotizacion) => JSON.stringify([c.nombre, c.cliente, c.notas, c.items]);
+  const contenido = (c: Cotizacion) => JSON.stringify([c.nombre, c.cliente, c.notas, c.items, c.venta ?? null]);
   const sinGuardar = actual.items.length > 0 && (!guardada || contenido(guardada) !== contenido(actual));
 
   const abrir = useCallback((c: Cotizacion) => setActual(c), []);
@@ -196,6 +230,9 @@ export function useCotizacion() {
     recordar,
     guardar,
     guardarCortes,
+    actualizarVenta,
+    ajustarVenta,
+    asegurarFolio,
     abrir,
     borrarGuardada,
     nueva,

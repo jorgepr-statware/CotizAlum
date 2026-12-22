@@ -205,10 +205,69 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .cortes li { break-inside: avoid; }
 @media (max-width: 640px) { .cortes { columns: 1; } }
 
+/* ── Precios de venta ── */
+.venta-config { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 1fr; gap: 12px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 2px; margin-bottom: 16px; }
+.venta-iva { margin-bottom: 22px; }
+@media (max-width: 760px) { .venta-config { grid-template-columns: 1fr 1fr; } }
+.tabla-scroll { overflow-x: auto; }
+.venta-tabla td { vertical-align: middle; }
+.venta-producto { display: flex; align-items: center; gap: 10px; min-width: 220px; }
+.venta-sub { display: block; font-size: 0.8rem; }
+.venta-tabla th, .venta-tabla td { padding: 7px 6px; }
+.venta-producto .dibujo-ventana { flex: none; }
+.venta-ajuste { display: flex; flex-direction: column; gap: 4px; width: 150px; }
+.venta-ajuste select, .venta-valor { width: 100%; padding: 6px 8px; }
+.venta-ajustada td { background: #f4f8fc; }
+.texto-rojo { color: var(--danger); }
+.venta-resumen { margin: 16px 0; }
+.venta-condiciones { width: 100%; font: inherit; font-weight: 400; margin-top: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; resize: vertical; }
+
+/* ── Cotización impresa ── */
+.cot-pdf { --marca: #1e4c9a; position: relative; color: #1d2327; font-size: 9.5pt; }
+.cot-marca-agua { position: fixed; top: 50%; left: 50%; width: 82%; transform: translate(-50%, -50%); opacity: 0.06; z-index: -1; pointer-events: none; }
+.cot-encabezado { display: flex; align-items: center; gap: 18px; border-bottom: 2.5px solid var(--marca); padding-bottom: 10px; margin-bottom: 12px; }
+.cot-logo { height: 62px; width: auto; }
+.cot-contacto { color: #4a5059; line-height: 1.5; }
+.cot-folio { margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 2px; color: #4a5059; }
+.cot-folio strong { color: var(--marca); font-size: 13pt; }
+.cot-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.cot-datos > div { background: #eef3fa; border-radius: 6px; padding: 6px 10px; display: flex; flex-direction: column; }
+.cot-datos span { color: #5b6470; font-size: 8pt; }
+.cot-datos strong { font-size: 10pt; }
+.cot-tabla { width: 100%; border-collapse: collapse; }
+.cot-tabla thead { display: table-header-group; }
+.cot-tabla th { color: var(--marca); font-size: 8.5pt; text-align: left; padding: 5px 6px; border-bottom: 1.5px solid var(--marca); }
+.cot-tabla td { padding: 6px; border-bottom: 0.5pt solid #c9d1dc; vertical-align: middle; }
+.cot-tabla tr { break-inside: avoid; }
+.cot-tabla .num { text-align: right; white-space: nowrap; }
+.cot-tabla .cot-clave { width: 34px; font-weight: 700; }
+.cot-tabla .cot-dibujo { width: 112px; }
+.cot-detalle { display: block; color: #5b6470; font-size: 8.5pt; margin-top: 2px; }
+.cot-cierre { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-top: 12px; break-inside: avoid; }
+.cot-letra { color: #4a5059; font-size: 8.5pt; max-width: 58%; }
+.cot-letra span { font-weight: 700; }
+.cot-notas { margin: 8px 0 0; color: #1d2327; font-size: 9pt; }
+.cot-totales { margin: 0; min-width: 240px; }
+.cot-totales > div { display: flex; justify-content: space-between; padding: 3px 8px; }
+.cot-totales dt { color: #5b6470; }
+.cot-totales dd { margin: 0; }
+.cot-total { background: #e3ebf7; border-radius: 6px; margin-top: 4px; padding: 7px 8px !important; color: var(--marca); font-weight: 700; font-size: 12pt; }
+.cot-total dt { color: var(--marca); }
+.cot-condiciones { margin-top: 22px; padding-top: 12px; border-top: 1px solid #c9d1dc; break-inside: avoid; font-size: 9pt; line-height: 1.45; }
+.cot-condiciones h3 { color: var(--marca); font-size: 9.5pt; margin: 10px 0 2px; letter-spacing: 0.03em; }
+.cot-condiciones p { margin: 4px 0; }
+.cot-condiciones ul { margin: 4px 0; padding-left: 18px; }
+.cot-firma { margin: 28px auto 0; width: 260px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.cot-firma span { text-transform: uppercase; letter-spacing: 0.08em; font-size: 8.5pt; color: #4a5059; }
+.cot-firma-linea { border-bottom: 1px solid #1d2327; height: 42px; }
+.cot-pie { margin-top: 18px; text-align: center; color: #8a9099; font-size: 8pt; }
+.dibujo-ventana { display: block; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
 /* ── Impresión / PDF ── */
 .print-only { display: none; }
 @media print {
-  @page { margin: 16mm; }
+  @page { size: letter; margin: 12mm 12mm 14mm; }
+  .cot-pdf, .cot-pdf * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   :root { background: white; }
   .no-print { display: none !important; }
   .print-only { display: block; }

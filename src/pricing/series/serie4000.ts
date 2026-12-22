@@ -66,7 +66,7 @@ export const SERIE_4000: Serie = {
       nombre: 'Fijo',
       descripcion: 'Ventana fija sin apertura.',
       icono: 'fijo',
-      describir: (d) => (d.fondo === 'triple' ? 'Fondo triple' : 'Fondo doble'),
+      describir: (d) => (d.fondo === 'triple' ? 'Fondo triple' : ''),
       inputs: [
         inputColor(),
         {

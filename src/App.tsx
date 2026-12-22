@@ -3,6 +3,7 @@ import { FormularioProducto } from './components/FormularioProducto';
 import { SeleccionSerie, SeleccionTipo } from './components/Seleccion';
 import { VistaCotizacion } from './components/VistaCotizacion';
 import { VistaDespiece } from './components/VistaDespiece';
+import { VistaVenta } from './components/VistaVenta';
 import { getSerie, getTipo } from './pricing/catalog';
 import { useCotizacion } from './state/useCotizacion';
 
@@ -16,7 +17,9 @@ type Vista =
   | { v: 'tipo'; serieId: string }
   | { v: 'form'; tipoId: string; itemId?: string }
   /** Desglose y cortes de la obra abierta, o de una guardada sin abrirla. */
-  | { v: 'despiece'; obra: 'actual' | string };
+  | { v: 'despiece'; obra: 'actual' | string }
+  /** Precios de venta e impresión de la cotización actual. */
+  | { v: 'venta' };
 
 export default function App() {
   const api = useCotizacion();
@@ -41,13 +44,13 @@ export default function App() {
         {vista.v !== 'cotizacion' && (
           <nav className="migas" aria-label="Pasos">
             <button onClick={() => irA({ v: 'cotizacion' })}>Cotización</button>
-            {vista.v === 'despiece' && (
+            {(vista.v === 'despiece' || vista.v === 'venta') && (
               <>
                 <span>›</span>
-                <button disabled>Desglose y cortes</button>
+                <button disabled>{vista.v === 'venta' ? 'Precios e impresión' : 'Desglose y cortes'}</button>
               </>
             )}
-            {!itemEditando && vista.v !== 'despiece' && (
+            {!itemEditando && vista.v !== 'despiece' && vista.v !== 'venta' && (
               <>
                 <span>›</span>
                 <button onClick={() => irA({ v: 'serie' })} disabled={vista.v === 'serie'}>
@@ -74,6 +77,7 @@ export default function App() {
             api={api}
             onAgregar={() => irA({ v: 'serie' })}
             onDespiece={(id) => irA({ v: 'despiece', obra: id })}
+            onVenta={() => irA({ v: 'venta' })}
             onEditar={(itemId) => {
               const item = api.actual.items.find((i) => i.id === itemId);
               if (item) irA({ v: 'form', tipoId: item.tipoId, itemId });
@@ -81,6 +85,7 @@ export default function App() {
           />
         )}
         {obra && <VistaDespiece obra={obra} onConfig={(c) => api.guardarCortes(obra.id, c)} onVolver={() => irA({ v: 'cotizacion' })} />}
+        {vista.v === 'venta' && <VistaVenta api={api} onVolver={() => irA({ v: 'cotizacion' })} />}
         {vista.v === 'serie' && <SeleccionSerie onElegir={(serieId) => irA({ v: 'tipo', serieId })} />}
         {vista.v === 'tipo' && <SeleccionTipo serieId={vista.serieId} onElegir={(tipoId) => irA({ v: 'form', tipoId })} />}
         {vista.v === 'form' && (

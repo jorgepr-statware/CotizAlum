@@ -48,6 +48,20 @@ export const valoresIniciales = (tipo: TipoProducto, recordados: Record<string, 
   return v;
 };
 
+/** Partes del nombre, por separado, para la cotización impresa. */
+export const partesProducto = (tipo: TipoProducto, datos: DatosProducto) => {
+  const config = tipo.describir?.(datos);
+  const mosquiteros = numMosquiteros(datos);
+  return {
+    // "Corrediza XO", "Abatible apertura exterior": las siglas se quedan en mayúsculas
+    titulo: config && !tipo.nombre.toUpperCase().includes(config.toUpperCase()) ? `${tipo.nombre} ${/[a-z]/.test(config) ? config.charAt(0).toLowerCase() + config.slice(1) : config}` : tipo.nombre,
+    serie: getSerie(tipo.serieId)?.nombre ?? '',
+    color: datos.color ? (getColores().find((c) => c.value === datos.color)?.label ?? String(datos.color)) : '',
+    cristal: datos.vidrio ? `${String(datos.vidrio)} ${String(datos.grosor ?? '')} mm`.trim() : '',
+    mosquitero: mosquiteros > 1 ? `con ${mosquiteros} mosquiteros` : mosquiteros === 1 ? 'con mosquitero' : '',
+  };
+};
+
 /** Nombre descriptivo para la cotización. */
 export const nombreProducto = (tipo: TipoProducto, datos: DatosProducto) => {
   const serie = getSerie(tipo.serieId);

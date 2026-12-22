@@ -9,9 +9,11 @@ interface Props {
   onEditar: (itemId: string) => void;
   /** Abre desglose y cortes de la cotización actual o de una obra guardada (id). */
   onDespiece: (obra: 'actual' | string) => void;
+  /** Abre la página de precios de venta e impresión. */
+  onVenta: () => void;
 }
 
-export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece }: Props) {
+export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece, onVenta }: Props) {
   const { actual } = api;
   const [verGuardadas, setVerGuardadas] = useState(false);
   const [faltaNombre, setFaltaNombre] = useState(false);
@@ -60,7 +62,7 @@ export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece }: Props)
           </label>
           <label>
             Notas
-            <input value={actual.notas} onChange={(e) => api.actualizar({ notas: e.target.value })} placeholder="Opcional: condiciones, vigencia…" />
+            <input value={actual.notas} onChange={(e) => api.actualizar({ notas: e.target.value })} placeholder="Opcional: sale en la cotización impresa" />
           </label>
         </div>
 
@@ -78,8 +80,8 @@ export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece }: Props)
           <button className="btn" onClick={() => onDespiece('actual')} disabled={actual.items.length === 0}>
             Desglose y cortes
           </button>
-          <button className="btn" onClick={() => window.print()} disabled={actual.items.length === 0}>
-            Imprimir / PDF
+          <button className="btn" onClick={onVenta} disabled={actual.items.length === 0}>
+            Precios e impresión
           </button>
           <button className="btn" onClick={nueva}>
             Nueva
@@ -148,7 +150,7 @@ export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece }: Props)
               )}
             </div>
             <div className="total">
-              Total <strong>{formatoMoneda(total)}</strong>
+              Costo <strong>{formatoMoneda(total)}</strong>
             </div>
           </div>
         )}
@@ -167,7 +169,7 @@ export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece }: Props)
                     <div>
                       <strong>{c.nombre}</strong>
                       <span className="muted">
-                        {new Date(c.fecha).toLocaleDateString('es-MX')} · {c.items.length} producto(s) ·{' '}
+                        {new Date(c.fecha).toLocaleDateString('es-MX')} · {c.items.length} producto(s) · costo{' '}
                         {formatoMoneda(c.items.reduce((s, i) => s + i.precioUnitario * i.cantidad, 0))}
                       </span>
                     </div>
@@ -202,61 +204,6 @@ export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece }: Props)
         </div>
       )}
 
-      <HojaImpresion api={api} total={total} />
     </>
-  );
-}
-
-/** Versión imprimible (solo visible al imprimir / guardar como PDF). */
-function HojaImpresion({ api, total }: { api: CotizacionApi; total: number }) {
-  const { actual } = api;
-  return (
-    <section className="print-only hoja">
-      <header>
-        <h1>Cotización</h1>
-        <div>
-          <div>Fecha: {new Date().toLocaleDateString('es-MX', { dateStyle: 'long' })}</div>
-          {actual.nombre && <div>Obra: {actual.nombre}</div>}
-          {actual.cliente && <div>Cliente: {actual.cliente}</div>}
-        </div>
-      </header>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Descripción</th>
-            <th>Medidas</th>
-            <th className="num">Cant.</th>
-            <th className="num">P. unitario</th>
-            <th className="num">Importe</th>
-          </tr>
-        </thead>
-        <tbody>
-          {actual.items.map((i, n) => (
-            <tr key={i.id}>
-              <td>{n + 1}</td>
-              <td>{i.nombre}</td>
-              <td>
-                {formatoMedida(i.width)} × {formatoMedida(i.height)}
-              </td>
-              <td className="num">{i.cantidad}</td>
-              <td className="num">{formatoMoneda(i.precioUnitario)}</td>
-              <td className="num">{formatoMoneda(i.precioUnitario * i.cantidad)}</td>
-            </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr>
-            <td colSpan={5} className="num">
-              Total
-            </td>
-            <td className="num">
-              <strong>{formatoMoneda(total)}</strong>
-            </td>
-          </tr>
-        </tfoot>
-      </table>
-      {actual.notas && <p>Notas: {actual.notas}</p>}
-    </section>
   );
 }

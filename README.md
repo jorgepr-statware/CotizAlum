@@ -17,6 +17,18 @@ npm run build     # genera dist/
 
 Mientras capturas, el formulario muestra el precio unitario y su desglose: cada perfil, el vidrio y cada aditamento con su cantidad e importe. Las piezas con precio **1** salen como *precio pendiente*. Las que no existen en los JSON salen como *falta*.
 
+## Precios de venta e impresión
+
+La cotización calcula el **costo** de cada ventana. **Precios e impresión** convierte ese costo en precio de venta:
+
+- **Utilidad general:** un % sobre el costo para toda la obra.
+- **Por ventana:** cada una puede usar la general, un % propio (que sigue al costo; negativo = descuento) o un precio fijo, que no cambia con la utilidad ni con el costo.
+- **Folio y vigencia:** el folio es consecutivo (COT-2026-001…) y se puede editar. La vigencia es de 15 días por defecto.
+- **IVA:** 16%, se puede quitar.
+- **Final de la cotización:** las condiciones y la firma se editan ahí mismo.
+
+**Imprimir / PDF** da la hoja con logo, marca de agua, dibujo de cada ventana, totales con letra y condiciones. Los datos de contacto están en `EMPRESA`, en `src/components/HojaCotizacion.tsx`.
+
 ## Obras, desglose y cortes
 
 Una obra es una cotización con nombre. Ponle nombre en **Obra** y usa **Guardar obra**; quedan en **Obras**.
