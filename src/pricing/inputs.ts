@@ -21,11 +21,15 @@ export const inputsVidrio = (): InputField[] => [
   },
 ];
 
+/** Con mosquitero el marco pasa a riel triple. Normalmente es 1, aunque haya varias hojas móviles. */
 export const inputMosquitero = (): InputField => ({
-  id: 'mosquitero',
-  label: 'Mosquitero',
-  type: 'toggle',
-  defaultValue: false,
+  id: 'mosquiteros',
+  label: 'Mosquiteros',
+  type: 'stepper',
+  defaultValue: 0,
+  min: 0,
+  max: 4,
+  ayuda: 'Con mosquitero el marco es riel triple. Hasta uno por hoja móvil.',
 });
 
 export const inputsHojasCorrediza = (fijas: { def: number; min: number; max: number }, moviles: { def: number; min: number; max: number }): InputField[] => [

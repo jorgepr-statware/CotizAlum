@@ -5,45 +5,41 @@
  *
  * Los descuentos son aproximados: ajústalos en ../descuentos.ts con tu despiece real.
  */
-import { batiente, corrediza, describirCorrediza, fijo, type ConfigCorrediza } from '../formulas';
+import { batiente, corrediza, describirCorrediza, fijo, puertaBatiente, type ConfigCorrediza } from '../formulas';
 import * as D from '../descuentos';
 import { inputColor, inputMosquitero, inputsHojasCorrediza, inputsVidrio } from '../inputs';
-import type { InputField, Serie } from '../types';
+import type { Serie } from '../types';
 
 const CORREDIZA_2500: ConfigCorrediza = {
   perfiles: {
-    marco: 1695, // Excel: "RIEL TRIPLE"; Indalum: 1695 = riel doble
+    marco: 1695, // Indalum: riel doble (el Excel lo llama "RIEL TRIPLE")
+    marcoMosquitero: 1694, // Indalum: riel triple (el Excel lo llama "RIEL DOBLE")
     hoja: 1699, // HOJA PERIMERAL
     traslape: 1619, // ADAPTADOR TRASLAPE
-    adaptadorOxxo: 'Adaptador OXXO 2500 (no viene en la lista)',
     adaptadorRiel: 'Adaptador riel 2500 (no viene en la lista)',
     mosquitero: 1612, // MOSQUITERO PERIMETRAL
   },
   descuentos: D.CORREDIZA_2500,
   herrajes: { carretilla: 'Carretilla', cierre: 'Jaladera de Embutir', pijas: 6 },
-  rielesBase: 2,
 };
 
 const PUERTA_CORREDIZA_2500: ConfigCorrediza = {
   perfiles: {
     marco: 1695,
+    marcoMosquitero: 1694,
     hoja: 1699, // Indalum usa la misma hoja en ventana y puerta corrediza
     traslape: 1619,
-    adaptadorOxxo: 'Adaptador OXXO 2500 (no viene en la lista)',
     adaptadorRiel: 'Adaptador riel 2500 (no viene en la lista)',
     mosquitero: 1612,
   },
   descuentos: D.PUERTA_CORREDIZA_2500,
   herrajes: { carretilla: 'Carretilla Puerta', cierre: 'Cerradura Puerta', pijas: 8 },
-  rielesBase: 2,
 };
-
-const inputHojas = (max: number): InputField => ({ id: 'hojas', label: 'Número de hojas', type: 'stepper', defaultValue: 1, min: 1, max });
 
 export const SERIE_2500: Serie = {
   id: '2500',
   nombre: 'Serie 2500',
-  descripcion: 'Línea ligera: corredizas, fijos, abatibles, proyección y puertas.',
+  descripcion: 'Línea ligera: corredizas, fijos, abatibles, proyección y puertas. Batientes de una hoja.',
   tipos: [
     {
       id: '2500-corrediza',
@@ -60,22 +56,6 @@ export const SERIE_2500: Serie = {
       ],
       calcular: corrediza(CORREDIZA_2500, false),
       describir: describirCorrediza(false),
-    },
-    {
-      id: '2500-oxxo',
-      serieId: '2500',
-      categoria: 'ventana',
-      nombre: 'Corrediza OXXO',
-      descripcion: '2 móviles al centro con adaptador OXXO y fijas a los lados.',
-      icono: 'oxxo',
-      inputs: [
-        inputColor(),
-        ...inputsHojasCorrediza({ def: 2, min: 0, max: 2 }, { def: 2, min: 2, max: 2 }),
-        inputMosquitero(),
-        ...inputsVidrio(),
-      ],
-      calcular: corrediza(CORREDIZA_2500, true),
-      describir: describirCorrediza(true),
     },
     {
       id: '2500-fijo',
@@ -100,7 +80,6 @@ export const SERIE_2500: Serie = {
       icono: 'abatible',
       inputs: [
         inputColor(),
-        inputHojas(2),
         {
           id: 'apertura',
           label: 'Dirección de apertura',
@@ -120,14 +99,14 @@ export const SERIE_2500: Serie = {
           junquillo: 1668, // JUNQUILLO REDONDO
         },
         descuentos: D.ABATIBLE_2500,
-        herrajesPorHoja: [
-          ['Bisagra', (d) => (d.height > 150 ? 3 : 2), '2 por hoja (3 si mide más de 1.50 m)'],
-          ['Brazo de Friccion', 1, '1 par por hoja'],
+        herrajes: [
+          ['Bisagra', (d) => (d.height > 150 ? 3 : 2), '2 (3 si mide más de 1.50 m)'],
+          ['Brazo de Friccion', 1, '1 par'],
           ['Jaladera Abatible', 1],
         ],
         pijas: 6,
       }),
-      describir: (d) => `${d.apertura === 'interior' ? 'Apertura interior' : 'Apertura exterior'}${Number(d.hojas) > 1 ? `, ${d.hojas} hojas` : ''}`,
+      describir: (d) => (d.apertura === 'interior' ? 'Apertura interior' : 'Apertura exterior'),
     },
     {
       id: '2500-proyeccion',
@@ -136,12 +115,12 @@ export const SERIE_2500: Serie = {
       nombre: 'Proyección',
       descripcion: 'Bisagra arriba, abre hacia afuera con brazos de proyección.',
       icono: 'proyeccion',
-      inputs: [inputColor(), inputHojas(3), ...inputsVidrio()],
+      inputs: [inputColor(), ...inputsVidrio()],
       calcular: batiente({
         perfiles: { marco: 1677, hoja: 1678, junquillo: 1668 },
         descuentos: D.PROYECCION_2500,
-        herrajesPorHoja: [
-          ['Brazo de Proyeccion', 1, '1 par por hoja'],
+        herrajes: [
+          ['Brazo de Proyeccion', 1, '1 par'],
           ['Jaladera Abatible', 1],
         ],
         pijas: 6,
@@ -152,28 +131,27 @@ export const SERIE_2500: Serie = {
       serieId: '2500',
       categoria: 'puerta',
       nombre: 'Puerta abatible',
-      descripcion: 'Puerta de 1 o 2 hojas con bisagras y cerradura.',
+      descripcion: 'Puerta de una hoja con travesaño, 2 vidrios, bisagras y cerradura.',
       icono: 'puerta-abatible',
-      inputs: [inputColor(), inputHojas(2), ...inputsVidrio()],
-      calcular: batiente({
-        perfiles: { marco: 1681, hoja: 1683, junquillo: 1684, zoclo: 1692 }, // MARCO BATIENTE PUERTA, HOJA PUERTA APERT, JUNQUILLO RECTO, ZOCLO
+      inputs: [inputColor(), ...inputsVidrio()],
+      calcular: puertaBatiente({
+        // Tabla Indalum de puerta batiente apertura interior
+        perfiles: { marco: 1681, hoja: 1683, travesano: 1682, zoclo: 1692, junquillo: 1684 },
         descuentos: D.PUERTA_ABATIBLE_2500,
-        marcoTresLados: true,
-        herrajesPorHoja: [
-          ['Bisagra', (d) => (d.height > 220 ? 4 : 3), '3 por hoja (4 si mide más de 2.20 m)'],
+        herrajes: [
+          ['Bisagra', (d) => (d.height > 220 ? 4 : 3), '3 (4 si mide más de 2.20 m)'],
           ['Jaladera Puerta', 1],
+          ['Cerradura Puerta', 1],
         ],
-        herrajesPorProducto: [['Cerradura Puerta', 1]],
         pijas: 8,
       }),
-      describir: (d) => (Number(d.hojas) > 1 ? `${d.hojas} hojas` : '1 hoja'),
     },
     {
       id: '2500-puerta-corrediza',
       serieId: '2500',
       categoria: 'puerta',
       nombre: 'Puerta corrediza',
-      descripcion: 'Puerta corrediza XO, XX, OXXO…',
+      descripcion: 'Puerta corrediza XO, XX, XOX…',
       icono: 'puerta-corrediza',
       inputs: [
         inputColor(),

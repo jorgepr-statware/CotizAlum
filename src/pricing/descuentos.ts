@@ -2,19 +2,22 @@
  * DESCUENTOS DE CORTE (cm). Único lugar para ajustarlos.
  * De aquí salen tanto el precio como las medidas del plan de cortes.
  *
- * Los comentarios "Indalum" son los valores del catálogo Euroalum, como referencia:
+ * Valores del catálogo Indalum Euroalum (sus tablas están en mm; aquí en cm):
  * https://indalum.com.mx/descargas/Indalum-Catalogo-Linea-Euroalum.pdf
+ * Las tablas de corrediza son de 2 hojas. Con más hojas se reparte igual entre todas (extrapolado).
  */
 
 export interface DescuentosCorrediza {
-  /** Se resta al ancho de cada hoja (ancho ÷ n.º de hojas). Negativo = se suma. */
-  hojaHorizontal: number;
-  /** Se resta al alto de cada hoja. */
-  hojaVertical: number;
-  /** Se resta a cada altura de traslape / adaptador OXXO. */
+  /** Se suma al ancho total antes de dividirlo entre las hojas: ancho de hoja = (ancho + esto) ÷ hojas. Negativo = se resta. */
+  hojaAncho: number;
+  /** Se resta al alto para obtener el alto de cada hoja (y del mosquitero). */
+  hojaAlto: number;
+  /** Se resta al alto para obtener cada traslape / adaptador OXXO. */
   traslape: number;
-  /** Se resta al ancho y alto de cada hoja para obtener el vidrio. */
-  vidrio: number;
+  /** Ancho de cada vidrio = (ancho − esto) ÷ hojas. */
+  vidrioAncho: number;
+  /** Alto de cada vidrio = alto − esto. */
+  vidrioAlto: number;
 }
 
 export interface DescuentosFijo {
@@ -25,26 +28,55 @@ export interface DescuentosFijo {
 }
 
 export interface DescuentosBatiente {
-  /** Se resta al ancho (por hoja) y al alto para obtener la hoja. */
+  /** Se resta al ancho y al alto para obtener la hoja. */
   hoja: number;
-  /** Se resta al ancho (por hoja) y al alto para junquillo y vidrio. */
+  /** Se resta al ancho y al alto para obtener el junquillo. */
+  junquillo: number;
+  /** Se resta al ancho y al alto para obtener el vidrio. */
   vidrio: number;
 }
 
-// Indalum 4000 (2 hojas): ancho hoja (H+0.2)/2, alto hoja −6.2, traslape −6.5
-export const CORREDIZA_4000: DescuentosCorrediza = { hojaHorizontal: 0, hojaVertical: 6.2, traslape: 6.5, vidrio: 5 };
+/** Puerta batiente con travesaño a media altura y 2 vidrios (Indalum 2500, apertura interior). */
+export interface DescuentosPuertaBatiente {
+  /** Cabezal de la hoja: ancho − esto. */
+  hojaAncho: number;
+  /** Verticales de la hoja: alto − esto. */
+  hojaAlto: number;
+  /** Travesaño y zoclo, entre los verticales: ancho − esto. */
+  travesano: number;
+  /** Junquillos horizontales: ancho − esto (4 piezas). */
+  junquilloAncho: number;
+  /** Junquillos verticales: (alto − esto) ÷ 2 (4 piezas). */
+  junquilloAlto: number;
+  /** Vidrio: ancho − esto. */
+  vidrioAncho: number;
+  /** Cada vidrio: (alto − esto) ÷ 2. */
+  vidrioAlto: number;
+}
 
-// Indalum no publica tabla de cortes para el fijo
+// Indalum 4000 ventana doble corrediza: hoja (H+2)/2 y V−62, traslape V−65, vidrio (H−206)/2 × V−166
+export const CORREDIZA_4000: DescuentosCorrediza = { hojaAncho: 0.2, hojaAlto: 6.2, traslape: 6.5, vidrioAncho: 20.6, vidrioAlto: 16.6 };
+
+// Indalum no publica tabla de cortes para el fijo: valores aproximados, por confirmar
 export const FIJO_4000: DescuentosFijo = { junquillo: 0, vidrio: 5 };
-
-// Indalum 2500 (2 hojas): ancho hoja (H−0.4)/2, alto hoja −6.3, traslape −6.5
-export const CORREDIZA_2500: DescuentosCorrediza = { hojaHorizontal: 0, hojaVertical: 5, traslape: 5, vidrio: 5 };
-export const PUERTA_CORREDIZA_2500: DescuentosCorrediza = { hojaHorizontal: 0, hojaVertical: 5, traslape: 5, vidrio: 12 };
 export const FIJO_2500: DescuentosFijo = { junquillo: 0, vidrio: 5 };
 
-// Indalum 2500: hoja −4.2, junquillo −11.4.  Indalum 4000: hoja −6.6, junquillo −15.6
-export const ABATIBLE_2500: DescuentosBatiente = { hoja: 6.2, vidrio: 15 };
-export const PROYECCION_2500: DescuentosBatiente = { hoja: 6.2, vidrio: 15 };
+// Indalum 2500 ventana y puerta doble corrediza: hoja (H−4)/2 y V−63, traslape V−65, vidrio (H−215)/2 × V−170
+export const CORREDIZA_2500: DescuentosCorrediza = { hojaAncho: -0.4, hojaAlto: 6.3, traslape: 6.5, vidrioAncho: 21.5, vidrioAlto: 17 };
+export const PUERTA_CORREDIZA_2500: DescuentosCorrediza = CORREDIZA_2500;
 
-// Indalum 2500 (apertura interior): hoja −7.5 de ancho y −4.7 de alto, zoclo −18.9
-export const PUERTA_ABATIBLE_2500: DescuentosBatiente = { hoja: 6, vidrio: 18 };
+// Indalum 2500 ventana batiente: hoja H−42 y V−42, junquillo 1668 H−114 y V−114, vidrio H−127 × V−127
+export const ABATIBLE_2500: DescuentosBatiente = { hoja: 4.2, junquillo: 11.4, vidrio: 12.7 };
+export const PROYECCION_2500: DescuentosBatiente = ABATIBLE_2500;
+
+// Indalum 2500 puerta batiente apertura interior: hoja 1683 H−75 y V−47, 1682 y zoclo H−189,
+// junquillo 1684 H−218 y (V−262)/2, 2 vidrios (H−194) × (V−272)/2
+export const PUERTA_ABATIBLE_2500: DescuentosPuertaBatiente = {
+  hojaAncho: 7.5,
+  hojaAlto: 4.7,
+  travesano: 18.9,
+  junquilloAncho: 21.8,
+  junquilloAlto: 26.2,
+  vidrioAncho: 19.4,
+  vidrioAlto: 27.2,
+};

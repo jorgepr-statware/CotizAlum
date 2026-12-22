@@ -5,7 +5,7 @@
  * Todas las medidas están en cm.
  */
 import type { Desglose, PiezaPerfil, TipoCorte } from './breakdown';
-import type { DescuentosBatiente, DescuentosCorrediza, DescuentosFijo } from './descuentos';
+import type { DescuentosBatiente, DescuentosCorrediza, DescuentosFijo, DescuentosPuertaBatiente } from './descuentos';
 import type { PerfilRef } from './prices';
 import type { DatosProducto } from './types';
 
@@ -38,10 +38,14 @@ const validarVidrio = (d: DatosProducto, out: Desglose) => {
 
 export interface ConfigCorrediza {
   perfiles: {
+    /** Riel doble: sin mosquitero. */
     marco: PerfilRef;
+    /** Riel triple: con mosquitero (el tercer carril es del mosquitero). */
+    marcoMosquitero: PerfilRef;
     hoja: PerfilRef;
     traslape: PerfilRef;
-    adaptadorOxxo: PerfilRef;
+    /** Solo si la serie tiene OXXO. */
+    adaptadorOxxo?: PerfilRef;
     adaptadorRiel: PerfilRef;
     mosquitero: PerfilRef;
   };
@@ -52,9 +56,13 @@ export interface ConfigCorrediza {
     cierre: string;
     pijas: number;
   };
-  /** Rieles que trae el marco sin adaptador. Hojas por encima de esto requieren ADAPTADOR RIEL. */
-  rielesBase: number;
 }
+
+/** Hojas móviles que caben en el riel sin adaptador. Con más, cada móvil extra lleva un adaptador riel (arriba y abajo). */
+const MOVILES_SIN_ADAPTADOR = 2;
+
+/** Mosquiteros pedidos. Las cotizaciones viejas guardaban solo `mosquitero: true` (= 1). */
+export const numMosquiteros = (d: DatosProducto) => (d.mosquiteros !== undefined ? num(d.mosquiteros) : bool(d.mosquitero) ? 1 : 0);
 
 /**
  * Corrediza con N hojas fijas y M móviles.
@@ -62,6 +70,9 @@ export interface ConfigCorrediza {
  * - OXXO: el cruce central (móvil-móvil) lleva ADAPTADOR OXXO en lugar de traslapes,
  *   los demás cruces llevan traslape -> 2·(n−2) alturas + 1 altura de adaptador OXXO.
  *   OXXO corre en 2 rieles, por eso no lleva adaptador riel.
+ * - El marco es riel doble; con mosquitero, riel triple.
+ * - Adaptador riel solo con 3 o más hojas móviles (no OXXO): XOX y OXO caben en 2 carriles.
+ * - Mosquiteros: los que se pidan (normalmente 1), hasta uno por hoja móvil.
  */
 export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProducto, out: Desglose) => {
   validarMedidas(d, out);
@@ -72,37 +83,39 @@ export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProdu
   if (moviles < 1) out.error('Debe haber al menos 1 hoja móvil.');
   if (n < 2) out.error('Una corrediza necesita al menos 2 hojas.');
   if (oxxo && moviles < 2) out.error('Una OXXO necesita 2 hojas móviles al centro.');
+  const mosquiteros = numMosquiteros(d);
+  if (mosquiteros > moviles) out.error('No puede haber más mosquiteros que hojas móviles.');
+  if (oxxo && !cfg.perfiles.adaptadorOxxo) out.error('Esta serie no tiene OXXO.');
   if (out.errores.length) return;
 
   const { perfiles: P, descuentos: D, herrajes: H } = cfg;
   const W = d.width;
   const A = d.height;
-  const anchoHoja = W / n;
   const perimetroMarco = 2 * (W + A);
-  const cortaAncho = anchoHoja - D.hojaHorizontal;
-  const cortaAlto = A - D.hojaVertical;
+  const cortaAncho = (W + D.hojaAncho) / n;
+  const cortaAlto = A - D.hojaAlto;
   const perimetroHoja = 2 * (cortaAncho + cortaAlto);
   const perimetroHojas = perimetroHoja * n;
 
   // Perfiles
-  out.perfil(P.marco, cuadro('Marco', W, A), 'Perímetro del marco');
+  if (mosquiteros > 0) out.perfil(P.marcoMosquitero, cuadro('Marco', W, A), 'Riel triple (con mosquitero)');
+  else out.perfil(P.marco, cuadro('Marco', W, A), 'Riel doble');
   out.perfil(P.hoja, cuadro('Hoja', cortaAncho, cortaAlto, n), `${n} hojas`);
   const alturasTraslape = oxxo ? 2 * (n - 2) : 2 * (n - 1);
   out.perfil(P.traslape, [pieza('Traslape', A - D.traslape, alturasTraslape, '90')], `${alturasTraslape} alturas`);
-  if (oxxo) out.perfil(P.adaptadorOxxo, [pieza('Adaptador OXXO', A - D.traslape, 1, '90')], 'Cruce central');
+  if (oxxo && P.adaptadorOxxo) out.perfil(P.adaptadorOxxo, [pieza('Adaptador OXXO', A - D.traslape, 1, '90')], 'Cruce central');
 
-  const rielesExtra = oxxo ? 0 : Math.max(0, n - cfg.rielesBase);
+  const rielesExtra = oxxo ? 0 : Math.max(0, moviles - MOVILES_SIN_ADAPTADOR);
   if (rielesExtra > 0) out.perfil(P.adaptadorRiel, [pieza('Riel extra', W, 2 * rielesExtra, '90')], `${rielesExtra} riel(es) extra`);
 
   // Vidrio (por hoja)
-  const areaVidrio = Math.max(0, anchoHoja - D.vidrio) * Math.max(0, A - D.vidrio) * n;
+  const areaVidrio = Math.max(0, (W - D.vidrioAncho) / n) * Math.max(0, A - D.vidrioAlto) * n;
   out.vidrio(String(d.vidrio), String(d.grosor), areaVidrio);
 
-  // Mosquitero: corrediza 1, OXXO 2 (uno por cada móvil central)
-  if (bool(d.mosquitero)) {
-    const mosquiteros = oxxo ? 2 : 1;
+  // Mosquitero: mismo tamaño que la hoja (Indalum 2199 y 1612)
+  if (mosquiteros > 0) {
     out.perfil(P.mosquitero, cuadro('Mosquitero', cortaAncho, cortaAlto, mosquiteros), `${mosquiteros} mosquitero(s)`);
-    out.area('Tela Mosquitera', anchoHoja * A * mosquiteros);
+    out.area('Tela Mosquitera', cortaAncho * cortaAlto * mosquiteros);
     out.pieza('Unero', mosquiteros);
   }
 
@@ -132,7 +145,7 @@ export const describirCorrediza = (oxxo: boolean) => (d: DatosProducto) => {
 // ───────────────────────────────── FIJO ─────────────────────────────────
 
 export interface ConfigFijo {
-  perfiles: { marco: PerfilRef; junquillo: PerfilRef };
+  perfiles: { marco: PerfilRef; junquillo: PerfilRef } | ((d: DatosProducto) => { marco: PerfilRef; junquillo: PerfilRef });
   descuentos: DescuentosFijo;
   pijas: number;
 }
@@ -144,9 +157,10 @@ export const fijo = (cfg: ConfigFijo) => (d: DatosProducto, out: Desglose) => {
   const W = d.width;
   const A = d.height;
   const perimetro = 2 * (W + A);
-  out.perfil(cfg.perfiles.marco, cuadro('Marco', W, A), 'Perímetro');
+  const P = typeof cfg.perfiles === 'function' ? cfg.perfiles(d) : cfg.perfiles;
+  out.perfil(P.marco, cuadro('Marco', W, A), 'Perímetro');
   const J = cfg.descuentos.junquillo;
-  out.perfil(cfg.perfiles.junquillo, cuadro('Junquillo', W - J, A - J), 'Perímetro');
+  out.perfil(P.junquillo, cuadro('Junquillo', W - J, A - J), 'Perímetro');
   out.vidrio(String(d.vidrio), String(d.grosor), Math.max(0, W - cfg.descuentos.vidrio) * Math.max(0, A - cfg.descuentos.vidrio));
   out.metros('Vinil', perimetro);
   out.pieza('Pija', cfg.pijas);
@@ -154,70 +168,88 @@ export const fijo = (cfg: ConfigFijo) => (d: DatosProducto, out: Desglose) => {
   out.pieza('Escuadra Universal', 8, 'Marco');
 };
 
-// ───────────────────── BATIENTE (abatible, proyección, puerta) ─────────────────────
+// ──────────────────────── BATIENTE (abatible y proyección) ────────────────────────
 
+/** Ventana de una sola hoja: marco, hoja y junquillo en cuadro a 45°, un vidrio. */
 export interface ConfigBatiente {
   perfiles: {
     marco: PerfilRef;
     /** Perfil de hoja. Si es función, se elige según los datos (ej. apertura interior/exterior). */
     hoja: PerfilRef | ((d: DatosProducto) => PerfilRef);
     junquillo: PerfilRef;
-    /** Travesaño inferior de la hoja (puertas). */
-    zoclo?: PerfilRef;
   };
   descuentos: DescuentosBatiente;
-  /** Puertas: el marco va en 3 lados (sin umbral). */
-  marcoTresLados?: boolean;
-  /** Herrajes por hoja: [nombre aditamento, cantidad por hoja | función]. */
-  herrajesPorHoja: [string, number | ((d: DatosProducto) => number), string?][];
-  /** Herrajes por producto. */
-  herrajesPorProducto?: [string, number, string?][];
+  /** Herrajes: [nombre aditamento, cantidad | función, nota]. */
+  herrajes: [string, number | ((d: DatosProducto) => number), string?][];
   pijas: number;
 }
+
+const ponerHerrajes = (d: DatosProducto, out: Desglose, herrajes: ConfigBatiente['herrajes']) => {
+  for (const [nombre, cant, nota] of herrajes) out.pieza(nombre, typeof cant === 'function' ? cant(d) : cant, nota);
+};
 
 export const batiente = (cfg: ConfigBatiente) => (d: DatosProducto, out: Desglose) => {
   validarMedidas(d, out);
   validarVidrio(d, out);
-  const hojas = num(d.hojas, 1);
-  if (hojas < 1) out.error('Debe haber al menos 1 hoja.');
   if (out.errores.length) return;
 
   const { perfiles: P, descuentos: D } = cfg;
   const W = d.width;
   const A = d.height;
-  const anchoHoja = W / hojas - D.hoja;
-  const altoHoja = A - D.hoja;
-  const anchoVidrio = Math.max(0, W / hojas - D.vidrio);
+  const anchoVidrio = Math.max(0, W - D.vidrio);
   const altoVidrio = Math.max(0, A - D.vidrio);
 
-  if (cfg.marcoTresLados) {
-    out.perfil(P.marco, [pieza('Marco superior', W, 1, '45'), pieza('Marco vertical', A, 2, '45-90')], '3 lados');
-  } else {
-    out.perfil(P.marco, cuadro('Marco', W, A), 'Perímetro');
-  }
-  const nombreHoja = typeof P.hoja === 'function' ? P.hoja(d) : P.hoja;
-  if (P.zoclo) {
-    // Puerta: zoclo abajo, perfil de hoja en los otros 3 lados
-    out.perfil(
-      nombreHoja,
-      [pieza('Hoja superior', anchoHoja, hojas, '45'), pieza('Hoja vertical', altoHoja, 2 * hojas, '45-90')],
-      `${hojas} hoja(s)`,
-    );
-    out.perfil(P.zoclo, [pieza('Zoclo', anchoHoja, hojas, '90')]);
-  } else {
-    out.perfil(nombreHoja, cuadro('Hoja', anchoHoja, altoHoja, hojas), `${hojas} hoja(s)`);
-  }
-  out.perfil(P.junquillo, cuadro('Junquillo', anchoVidrio, altoVidrio, hojas));
-  out.vidrio(String(d.vidrio), String(d.grosor), anchoVidrio * altoVidrio * hojas);
+  out.perfil(P.marco, cuadro('Marco', W, A), 'Perímetro');
+  out.perfil(typeof P.hoja === 'function' ? P.hoja(d) : P.hoja, cuadro('Hoja', W - D.hoja, A - D.hoja));
+  out.perfil(P.junquillo, cuadro('Junquillo', W - D.junquillo, A - D.junquillo));
+  out.vidrio(String(d.vidrio), String(d.grosor), anchoVidrio * altoVidrio);
+  ponerHerrajes(d, out, cfg.herrajes);
 
-  for (const [nombre, cant, nota] of cfg.herrajesPorHoja) {
-    const c = typeof cant === 'function' ? cant(d) : cant;
-    out.pieza(nombre, c * hojas, nota);
-  }
-  for (const [nombre, cant, nota] of cfg.herrajesPorProducto ?? []) out.pieza(nombre, cant, nota);
-
-  out.metros('Vinil', 2 * (anchoVidrio + altoVidrio) * hojas);
+  out.metros('Vinil', 2 * (anchoVidrio + altoVidrio));
   out.pieza('Pija', cfg.pijas);
   out.pieza('Taquete', cfg.pijas);
-  out.pieza('Escuadra Universal', hojas * 4 + 8, '4 por hoja + 8 marco');
+  out.pieza('Escuadra Universal', 12, '4 hoja + 8 marco');
+};
+
+// ─────────────────────────────── PUERTA BATIENTE ───────────────────────────────
+
+/**
+ * Puerta de una hoja con travesaño a media altura y 2 vidrios (tabla Indalum 2500, apertura interior):
+ * marco en 3 lados, hoja en 3 lados (cabezal a 45°, verticales 45°/90°), travesaño y zoclo a 90°
+ * entre los verticales, y junquillo recto a 90° alrededor de cada vidrio.
+ */
+export interface ConfigPuertaBatiente {
+  perfiles: { marco: PerfilRef; hoja: PerfilRef; travesano: PerfilRef; zoclo: PerfilRef; junquillo: PerfilRef };
+  descuentos: DescuentosPuertaBatiente;
+  herrajes: ConfigBatiente['herrajes'];
+  pijas: number;
+}
+
+export const puertaBatiente = (cfg: ConfigPuertaBatiente) => (d: DatosProducto, out: Desglose) => {
+  validarMedidas(d, out);
+  validarVidrio(d, out);
+  if (out.errores.length) return;
+
+  const { perfiles: P, descuentos: D } = cfg;
+  const W = d.width;
+  const A = d.height;
+  const anchoVidrio = Math.max(0, W - D.vidrioAncho);
+  const altoVidrio = Math.max(0, (A - D.vidrioAlto) / 2);
+
+  out.perfil(P.marco, [pieza('Marco superior', W, 1, '45'), pieza('Marco vertical', A, 2, '45-90')], '3 lados');
+  out.perfil(P.hoja, [pieza('Hoja superior', W - D.hojaAncho, 1, '45'), pieza('Hoja vertical', A - D.hojaAlto, 2, '45-90')], '3 lados');
+  out.perfil(P.travesano, [pieza('Travesaño', W - D.travesano, 1, '90')], 'A media hoja');
+  out.perfil(P.zoclo, [pieza('Zoclo', W - D.travesano, 1, '90')]);
+  out.perfil(
+    P.junquillo,
+    [pieza('Junquillo horizontal', W - D.junquilloAncho, 4, '90'), pieza('Junquillo vertical', (A - D.junquilloAlto) / 2, 4, '90')],
+    '2 vidrios',
+  );
+  out.vidrio(String(d.vidrio), String(d.grosor), anchoVidrio * altoVidrio * 2);
+  ponerHerrajes(d, out, cfg.herrajes);
+
+  out.metros('Vinil', 2 * (anchoVidrio + altoVidrio) * 2);
+  out.pieza('Pija', cfg.pijas);
+  out.pieza('Taquete', cfg.pijas);
+  out.pieza('Escuadra Universal', 12, '4 hoja + 8 marco');
 };

@@ -7,6 +7,8 @@
  *   3. Agrégala a SERIES abajo. La interfaz la muestra automáticamente.
  */
 import { Desglose, type ResultadoPrecio } from './breakdown';
+import { numMosquiteros } from './formulas';
+import { getColores } from './prices';
 import { SERIE_2500 } from './series/serie2500';
 import { SERIE_4000 } from './series/serie4000';
 import type { DatosProducto, InputField, Serie, TipoProducto } from './types';
@@ -53,8 +55,9 @@ export const nombreProducto = (tipo: TipoProducto, datos: DatosProducto) => {
   const config = tipo.describir?.(datos);
   const titulo = config && !base.toUpperCase().includes(config.toUpperCase()) ? `${base} ${config}` : base;
   const partes = [titulo, serie?.nombre];
-  if (datos.color) partes.push(`aluminio ${String(datos.color)}`);
+  if (datos.color) partes.push(`aluminio ${(getColores().find((c) => c.value === datos.color)?.label ?? String(datos.color)).toLowerCase()}`);
   if (datos.vidrio) partes.push(`cristal ${String(datos.vidrio)} ${String(datos.grosor ?? '')} mm`);
-  if (datos.mosquitero === true) partes.push('con mosquitero');
+  const mosquiteros = numMosquiteros(datos);
+  if (mosquiteros > 0) partes.push(mosquiteros > 1 ? `con ${mosquiteros} mosquiteros` : 'con mosquitero');
   return partes.filter(Boolean).join(', ');
 };

@@ -41,20 +41,32 @@ describe('catálogo', () => {
 });
 
 describe('Serie 4000 corrediza XO 120x100 negro, claro 6mm', () => {
-  const r = calcularPrecio(getTipo('4000-corrediza')!, { ...base, hojasFijas: 1, hojasMoviles: 1, mosquitero: false });
+  const r = calcularPrecio(getTipo('4000-corrediza')!, { ...base, hojasFijas: 1, hojasMoviles: 1, mosquiteros: 0 });
   const pTira = (clave: number) => findPerfil(clave)!.precios.negro / 610;
 
-  it('marco = perímetro 440 cm', () => {
-    expect(linea(r, '2346 MARCO PERIMETRAL TRIPLE 101.6mm')!.importe).toBeCloseTo(pTira(2346) * 440, 2);
+  it('sin mosquitero: marco de riel doble 2314, perímetro 440 cm', () => {
+    expect(linea(r, '2314 MARCO PERIMETRAL DOBLE')!.importe).toBeCloseTo(pTira(2314) * 440, 2);
+    expect(linea(r, '2346 MARCO PERIMETRAL TRIPLE 101.6mm')).toBeUndefined();
   });
-  it('hojas = 2 × 2·(60 + 100 − 6.2)', () => {
-    expect(linea(r, '2297 HOJA PERIMETRAL REDONDA')!.cantidad).toBeCloseTo(615.2, 2);
+  it('hojas Indalum: 4 de (120+0.2)/2 y 4 de 100−6.2', () => {
+    expect(linea(r, '2297 HOJA PERIMETRAL REDONDA')!.cantidad).toBeCloseTo(4 * 60.1 + 4 * 93.8, 2);
   });
   it('traslape = 2 alturas de (100 − 6.5)', () => {
     expect(linea(r, '2276 ADAPTADOR TRASLAPE REDONDO')!.cantidad).toBeCloseTo(187, 2);
   });
-  it('vidrio por hoja (60−5)·(100−5)·2 = 1.045 m²', () => {
-    expect(linea(r, 'Vidrio CLARO 6 mm')!.importe).toBeCloseTo(418, 2);
+  it('vidrio Indalum: 2 de (120−20.6)/2 × (100−16.6)', () => {
+    expect(linea(r, 'Vidrio CLARO 6 mm')!.cantidad).toBeCloseTo((2 * 49.7 * 83.4) / 10000, 2);
+  });
+  it('con mosquitero: riel triple 2346 y un mosquitero del tamaño de la hoja', () => {
+    const m = calcularPrecio(getTipo('4000-corrediza')!, { ...base, hojasFijas: 1, hojasMoviles: 1, mosquiteros: 1 });
+    expect(linea(m, '2346 MARCO PERIMETRAL TRIPLE 101.6mm')!.cantidad).toBeCloseTo(440, 2);
+    expect(linea(m, '2314 MARCO PERIMETRAL DOBLE')).toBeUndefined();
+    expect(linea(m, '2199 MOSQUITERO CORREDIZO VETANA')!.cantidad).toBeCloseTo(2 * 60.1 + 2 * 93.8, 2);
+  });
+  it('las cotizaciones viejas con mosquitero: true cuentan como 1', () => {
+    const m = calcularPrecio(getTipo('4000-corrediza')!, { ...base, hojasFijas: 1, hojasMoviles: 1, mosquitero: true });
+    expect(linea(m, 'Unero')!.cantidad).toBe(1);
+    expect(linea(m, '2346 MARCO PERIMETRAL TRIPLE 101.6mm')).toBeDefined();
   });
   it('1 jaladera, 2 carretillas, sin adaptador riel', () => {
     expect(linea(r, 'Jaladera de Embutir')!.cantidad).toBe(1);
@@ -64,14 +76,19 @@ describe('Serie 4000 corrediza XO 120x100 negro, claro 6mm', () => {
 });
 
 describe('OXXO', () => {
-  const r = calcularPrecio(getTipo('4000-oxxo')!, { ...base, width: 240, hojasFijas: 2, hojasMoviles: 2, mosquitero: true });
+  const r = calcularPrecio(getTipo('4000-oxxo')!, { ...base, width: 240, hojasFijas: 2, hojasMoviles: 2, mosquiteros: 1 });
   it('traslape = 4 alturas y 1 adaptador OXXO', () => {
     expect(linea(r, '2276 ADAPTADOR TRASLAPE REDONDO')!.cantidad).toBeCloseTo(93.5 * 4, 2);
     expect(linea(r, '2292 CERCO OXXO REDONDO')!.cantidad).toBeCloseTo(93.5, 2);
   });
-  it('2 mosquiteros, 2 uñeros, 2 jaladeras', () => {
-    expect(linea(r, 'Unero')!.cantidad).toBe(2);
+  it('1 mosquitero (lo normal), 1 uñero, 2 jaladeras, riel triple', () => {
+    expect(linea(r, 'Unero')!.cantidad).toBe(1);
     expect(linea(r, 'Jaladera de Embutir')!.cantidad).toBe(2);
+    expect(linea(r, '2346 MARCO PERIMETRAL TRIPLE 101.6mm')).toBeDefined();
+  });
+  it('no más mosquiteros que hojas móviles', () => {
+    const e = calcularPrecio(getTipo('4000-oxxo')!, { ...base, width: 240, hojasFijas: 2, hojasMoviles: 2, mosquiteros: 3 });
+    expect(e.errores).toContain('No puede haber más mosquiteros que hojas móviles.');
   });
   it('requiere 2 móviles', () => {
     const e = calcularPrecio(getTipo('4000-oxxo')!, { ...base, hojasFijas: 2, hojasMoviles: 1 });
@@ -80,13 +97,62 @@ describe('OXXO', () => {
   });
 });
 
-describe('validaciones', () => {
-  it('abatible ya no da NaN', () => {
-    const r = calcularPrecio(getTipo('2500-abatible')!, { ...base, hojas: 1, apertura: 'exterior' });
-    expect(Number.isFinite(r.total)).toBe(true);
-    // junquillo = 2·((120−15)+(100−15))
-    expect(linea(r, '1668 JUNQUILLO REDODNDO')!.cantidad).toBeCloseTo(380, 2);
+describe('adaptador riel', () => {
+  const riel = (fijas: number, moviles: number) =>
+    linea(calcularPrecio(getTipo('4000-corrediza')!, { ...base, width: 240, hojasFijas: fijas, hojasMoviles: moviles }), '2361 ADAPTADOR RIEL TRIPLE');
+  it('XOX y OXO no lo llevan', () => {
+    expect(riel(1, 2)).toBeUndefined();
+    expect(riel(2, 1)).toBeUndefined();
   });
+  it('con 3 hojas móviles sí: arriba y abajo', () => {
+    expect(riel(0, 3)!.cantidad).toBeCloseTo(480, 2);
+  });
+});
+
+describe('Serie 2500', () => {
+  it('ya no tiene OXXO', () => {
+    expect(getTipo('2500-oxxo')).toBeUndefined();
+  });
+  it('corrediza: riel doble 1695 sin mosquitero, riel triple 1694 con mosquitero', () => {
+    const sin = calcularPrecio(getTipo('2500-corrediza')!, { ...base, hojasFijas: 1, hojasMoviles: 1 });
+    const con = calcularPrecio(getTipo('2500-corrediza')!, { ...base, hojasFijas: 1, hojasMoviles: 1, mosquiteros: 1 });
+    expect(sin.lineas.some((l) => l.concepto.startsWith('1695 '))).toBe(true);
+    expect(con.lineas.some((l) => l.concepto.startsWith('1694 '))).toBe(true);
+    expect(con.lineas.some((l) => l.concepto.startsWith('1695 '))).toBe(false);
+  });
+  it('abatible de una hoja con descuentos Indalum', () => {
+    const r = calcularPrecio(getTipo('2500-abatible')!, { ...base, hojas: 2, apertura: 'exterior' });
+    expect(Number.isFinite(r.total)).toBe(true);
+    // hoja = 2·((120−4.2)+(100−4.2)); junquillo = 2·((120−11.4)+(100−11.4)); hojas: 2 se ignora
+    expect(linea(r, '1678 HOJA VENTANA APERT EXT')!.cantidad).toBeCloseTo(2 * (115.8 + 95.8), 2);
+    expect(linea(r, '1668 JUNQUILLO REDODNDO')!.cantidad).toBeCloseTo(2 * (108.6 + 88.6), 2);
+    expect(linea(r, 'Vidrio CLARO 6 mm')!.cantidad).toBeCloseTo((107.3 * 87.3) / 10000, 2);
+  });
+  it('puerta abatible como la tabla Indalum: travesaño 1682, 2 vidrios, junquillo a 90°', () => {
+    const r = calcularPrecio(getTipo('2500-puerta-abatible')!, { ...base, width: 90, height: 210 });
+    const l = (c: string) => r.lineas.find((x) => x.concepto.startsWith(c))!;
+    expect(l('1682 ').piezas).toEqual([{ uso: 'Travesaño', largo: 90 - 18.9, cantidad: 1, corte: '90' }]);
+    expect(l('1692 ').piezas![0]).toMatchObject({ largo: 90 - 18.9, corte: '90' });
+    expect(l('1683 ').piezas).toEqual([
+      { uso: 'Hoja superior', largo: 90 - 7.5, cantidad: 1, corte: '45' },
+      { uso: 'Hoja vertical', largo: 210 - 4.7, cantidad: 2, corte: '45-90' },
+    ]);
+    expect(l('1684 ').piezas!.every((p) => p.corte === '90' && p.cantidad === 4)).toBe(true);
+    expect(l('1684 ').piezas![1].largo).toBeCloseTo((210 - 26.2) / 2, 6);
+    expect(linea(r, 'Vidrio CLARO 6 mm')!.cantidad).toBeCloseTo((2 * 70.6 * ((210 - 27.2) / 2)) / 10000, 2);
+  });
+});
+
+describe('fijo 4000', () => {
+  it('fondo doble: 12009 + junquillo 12012; triple: 12013 + junquillo 12010', () => {
+    const t = getTipo('4000-fijo')!;
+    const c = (fondo: string) => calcularPrecio(t, { ...base, fondo }).lineas.filter((l) => l.tipo === 'perfil').map((l) => l.concepto.split(' ')[0]);
+    expect(c('doble')).toEqual(['12009', '12012']);
+    expect(c('triple')).toEqual(['12013', '12010']);
+  });
+});
+
+describe('validaciones', () => {
   it('sin vidrio marca error', () => {
     const r = calcularPrecio(getTipo('4000-fijo')!, { width: 100, height: 100, color: 'negro' });
     expect(r.errores).toContain('Selecciona el tipo de vidrio.');
@@ -97,9 +163,10 @@ describe('validaciones', () => {
     expect(findAditamento('Bisagra')!.precio).toBe(1);
   });
   it('un perfil sin clave sale sin precio, con aviso', () => {
-    const r = calcularPrecio(getTipo('2500-oxxo')!, { ...base, width: 240, hojasFijas: 2, hojasMoviles: 2 });
-    const l = r.lineas.find((x) => x.concepto.startsWith('Adaptador OXXO 2500'))!;
+    const r = calcularPrecio(getTipo('2500-corrediza')!, { ...base, width: 240, hojasFijas: 0, hojasMoviles: 3 });
+    const l = r.lineas.find((x) => x.concepto.startsWith('Adaptador riel 2500'))!;
     expect(l.estado).toBe('no-encontrado');
     expect(l.importe).toBe(0);
   });
+
 });

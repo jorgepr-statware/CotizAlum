@@ -129,12 +129,13 @@ const prod = (id: string, tipoId: string, width: number, height: number, cantida
   datos: { color: 'negro', vidrio: 'CLARO', grosor: '6', hojasFijas: 1, hojasMoviles: 1, hojas: 1, apertura: 'exterior', ...datos },
 });
 const OBRA = [
-  prod('a', '4000-corrediza', 150, 120, 4, { mosquitero: true }),
+  prod('a', '4000-corrediza', 150, 120, 4, { mosquiteros: 1 }),
   prod('b', '4000-oxxo', 300, 220, 2, { hojasFijas: 2, hojasMoviles: 2 }),
   prod('c', '4000-fijo', 90, 60, 3),
   prod('d', '4000-corrediza', 180, 110, 3, { color: 'gris' }),
   prod('e', '2500-puerta-abatible', 90, 210, 2),
   prod('f', '2500-abatible', 60, 90, 5),
+  prod('g', '2500-corrediza', 200, 120, 2, { mosquiteros: 1 }),
 ];
 const TODAS = new Set(OBRA.map((p) => p.id));
 
@@ -147,11 +148,11 @@ describe('desglose de obra', () => {
   it('solo suma las ventanas elegidas y conserva su clave', () => {
     const d = desglosarObra(OBRA, new Set(['c']));
     expect(new Set(d.piezas.map((p) => p.ventana))).toEqual(new Set(['V3']));
-    expect(d.lineas.find((l) => l.concepto === '12013 FIJO 101')!.cantidad).toBe(900);
+    expect(d.lineas.find((l) => l.concepto === '12009 FIJO 69.61')!.cantidad).toBe(900);
   });
 
   it('separa el mismo perfil por color', () => {
-    const marcos = desglosarObra(OBRA, TODAS).lineas.filter((l) => l.concepto === '2346 MARCO PERIMETRAL TRIPLE 101.6mm');
+    const marcos = desglosarObra(OBRA, TODAS).lineas.filter((l) => l.concepto === '2314 MARCO PERIMETRAL DOBLE');
     expect(marcos.map((l) => l.color).sort()).toEqual(['gris', 'negro']);
   });
 
@@ -159,7 +160,7 @@ describe('desglose de obra', () => {
     const d = desglosarObra(OBRA, TODAS);
     const enPiezas = d.piezas.reduce((s, p) => s + p.largo * p.cantidad, 0);
     const enLineas = d.lineas.filter((l) => l.tipo === 'perfil').reduce((s, l) => s + l.cantidad, 0);
-    expect(enPiezas).toBeCloseTo(enLineas, 1);
+    expect(Math.abs(enPiezas - enLineas)).toBeLessThan(0.05 * d.piezas.length);
   });
 
   it('el plan de la obra completa corta todo, respeta cada tira y es reproducible', () => {

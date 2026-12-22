@@ -32,7 +32,12 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
   const [height, setHeight] = useState(item ? String(item.height) : '');
   const [cantidad, setCantidad] = useState(item?.cantidad ?? 1);
   const [valores, setValores] = useState<Record<string, unknown>>(() =>
-    item ? { ...item.datos } : tipo ? valoresIniciales(tipo, recordados) : {},
+    item
+      ? // Cotizaciones anteriores guardaban el mosquitero como sí/no
+        { ...item.datos, ...(item.datos.mosquiteros === undefined && item.datos.mosquitero === true ? { mosquiteros: 1 } : {}) }
+      : tipo
+        ? valoresIniciales(tipo, recordados)
+        : {},
   );
   const [intentado, setIntentado] = useState(false);
 

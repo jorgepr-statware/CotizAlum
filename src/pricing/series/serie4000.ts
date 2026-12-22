@@ -10,7 +10,8 @@ import type { Serie } from '../types';
 
 const CORREDIZA_4000: ConfigCorrediza = {
   perfiles: {
-    marco: 2346, // MARCO PERIMETRAL TRIPLE 101.6mm
+    marco: 2314, // MARCO PERIMETRAL DOBLE (Indalum: riel doble)
+    marcoMosquitero: 2346, // MARCO PERIMETRAL TRIPLE 101.6mm (Indalum: riel triple)
     hoja: 2297, // HOJA PERIMETRAL REDONDA (Indalum: hoja de ventana; la 2316 es de puerta)
     traslape: 2276, // ADAPTADOR TRASLAPE REDONDO
     adaptadorOxxo: 2292, // CERCO OXXO REDONDO
@@ -19,13 +20,12 @@ const CORREDIZA_4000: ConfigCorrediza = {
   },
   descuentos: D.CORREDIZA_4000,
   herrajes: { carretilla: 'Carretilla', cierre: 'Jaladera de Embutir', pijas: 6 },
-  rielesBase: 2,
 };
 
 export const SERIE_4000: Serie = {
   id: '4000',
   nombre: 'Serie 4000',
-  descripcion: 'Línea pesada: corredizas de marco triple, OXXO y fijos.',
+  descripcion: 'Línea pesada: corredizas (riel doble, o triple con mosquitero), OXXO y fijos.',
   tipos: [
     {
       id: '4000-corrediza',
@@ -66,9 +66,24 @@ export const SERIE_4000: Serie = {
       nombre: 'Fijo',
       descripcion: 'Ventana fija sin apertura.',
       icono: 'fijo',
-      inputs: [inputColor(), ...inputsVidrio()],
+      describir: (d) => (d.fondo === 'triple' ? 'Fondo triple' : 'Fondo doble'),
+      inputs: [
+        inputColor(),
+        {
+          id: 'fondo',
+          label: 'Fondo del marco',
+          type: 'select',
+          defaultValue: 'doble',
+          options: [
+            { label: 'Como riel doble: fijo 12009 (69.6 mm)', value: 'doble' },
+            { label: 'Como riel triple: fijo 12013 (101.6 mm)', value: 'triple' },
+          ],
+        },
+        ...inputsVidrio(),
+      ],
+      // Indalum: el fijo 12009 va con el riel doble y junquillo 12012; el 12013 con el riel triple y junquillo 12010
       calcular: fijo({
-        perfiles: { marco: 12013, junquillo: 12012 }, // FIJO 101, JUNQUILLO REDONDO
+        perfiles: (d) => (d.fondo === 'triple' ? { marco: 12013, junquillo: 12010 } : { marco: 12009, junquillo: 12012 }),
         descuentos: D.FIJO_4000,
         pijas: 6,
       }),
