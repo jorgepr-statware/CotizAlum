@@ -24,6 +24,8 @@ La cotización calcula el **costo** de cada ventana. **Precios e impresión** co
 - **Utilidad general:** un % sobre el costo para toda la obra.
 - **Por ventana:** cada una puede usar la general, un % propio (que sigue al costo; negativo = descuento) o un precio fijo, que no cambia con la utilidad ni con el costo.
 - **Folio y vigencia:** el folio es consecutivo (COT-2026-001…) y se puede editar. La vigencia es de 15 días por defecto.
+- **Extra oculto** (mano de obra, operación…): un monto que se reparte por pieza entre las ventanas sin precio fijo y se suma después de la utilidad. En el PDF no aparece por separado, va dentro del precio unitario.
+- **Descuento a la obra:** en % o en $, sobre el subtotal y antes del IVA. Sale en el PDF como "Descuento especial".
 - **IVA:** 16%, se puede quitar.
 - **Final de la cotización:** las condiciones y la firma se editan ahí mismo.
 

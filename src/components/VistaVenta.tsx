@@ -87,6 +87,30 @@ export function VistaVenta({ api, onVolver }: Props) {
             <Numero etiqueta="Utilidad general" valor={venta.utilidad} min={-100} max={1000} onCambiar={(utilidad) => actualizarVenta({ utilidad })} />
           </label>
           <label>
+            Extra oculto: mano de obra, operación… ($)
+            <Numero etiqueta="Extra oculto" valor={venta.extra} min={0} onCambiar={(extra) => actualizarVenta({ extra })} />
+          </label>
+          <label>
+            Descuento a la obra
+            <span className="venta-descuento">
+              <select
+                aria-label="Tipo de descuento"
+                value={venta.descuento.modo}
+                onChange={(e) => actualizarVenta({ descuento: { modo: e.target.value as 'porcentaje' | 'monto', valor: 0 } })}
+              >
+                <option value="porcentaje">%</option>
+                <option value="monto">$</option>
+              </select>
+              <Numero
+                etiqueta="Valor del descuento"
+                valor={venta.descuento.valor}
+                min={0}
+                max={venta.descuento.modo === 'porcentaje' ? 100 : undefined}
+                onCambiar={(valor) => actualizarVenta({ descuento: { ...venta.descuento, valor } })}
+              />
+            </span>
+          </label>
+          <label>
             Folio
             <input value={venta.folio} onChange={(e) => actualizarVenta({ folio: e.target.value })} />
           </label>
@@ -99,6 +123,16 @@ export function VistaVenta({ api, onVolver }: Props) {
             Agregar IVA (16%)
           </label>
         </div>
+
+        {venta.extra > 0 && (
+          <p className={totales.piezasConExtra > 0 ? 'muted small venta-nota' : 'aviso'}>
+            {totales.piezasConExtra > 0
+              ? `El extra de ${formatoMoneda(venta.extra)} se reparte entre ${totales.piezasConExtra} pieza(s) sin precio fijo: ${formatoMoneda(venta.extra / totales.piezasConExtra)} por pieza, ya incluido en "Venta c/u". No se ve por separado en el PDF.${
+                  Math.abs(totales.extra - venta.extra) >= 0.01 ? ` Por el redondeo a centavos quedan ${formatoMoneda(totales.extra)}.` : ''
+                }`
+              : 'Todas las ventanas tienen precio fijo: el extra no se reparte en ninguna.'}
+          </p>
+        )}
 
         <div className="tabla-scroll">
           <table className="tabla venta-tabla">
@@ -164,6 +198,7 @@ export function VistaVenta({ api, onVolver }: Props) {
                     </td>
                     <td className="num">
                       <strong>{formatoMoneda(l.unitario)}</strong>
+                      {l.extra > 0 && <small className="muted venta-sub">incluye {formatoMoneda(l.extra)} extra</small>}
                     </td>
                     <td className={`num ${l.utilidadReal !== null && l.utilidadReal < 0 ? 'texto-rojo' : ''}`}>{pct(l.utilidadReal)}</td>
                     <td className="num">{formatoMoneda(l.importe)}</td>
@@ -177,22 +212,29 @@ export function VistaVenta({ api, onVolver }: Props) {
 
         <dl className="resumen-plan venta-resumen">
           <div>
-            <dt>Costo</dt>
+            <dt>Costo de material</dt>
             <dd>{formatoMoneda(totales.costo)}</dd>
+            {totales.extra > 0 && <small className="muted">+ {formatoMoneda(totales.extra)} de extra oculto</small>}
           </div>
           <div>
-            <dt>Utilidad</dt>
-            <dd>
-              {formatoMoneda(totales.subtotal - totales.costo)} <small>{pct(totales.utilidadReal)}</small>
+            <dt>Utilidad{totales.descuento > 0 ? ' (ya con descuento)' : ''}</dt>
+            <dd className={totales.utilidad < 0 ? 'texto-rojo' : undefined}>
+              {formatoMoneda(totales.utilidad)} <small>{pct(totales.utilidadReal)}</small>
             </dd>
           </div>
           <div>
-            <dt>Subtotal{venta.iva ? ` + IVA ${formatoMoneda(totales.iva)}` : ' (sin IVA)'}</dt>
+            <dt>Subtotal</dt>
             <dd>{formatoMoneda(totales.subtotal)}</dd>
+            {totales.descuento > 0 && (
+              <small className="texto-verde">
+                − {formatoMoneda(totales.descuento)} de descuento{venta.descuento.modo === 'porcentaje' ? ` (${venta.descuento.valor}%)` : ''}
+              </small>
+            )}
           </div>
           <div>
             <dt>Total a cotizar</dt>
             <dd>{formatoMoneda(totales.total)}</dd>
+            <small className="muted">{venta.iva ? `incluye IVA ${formatoMoneda(totales.iva)}` : 'sin IVA'}</small>
           </div>
         </dl>
 

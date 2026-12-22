@@ -142,6 +142,12 @@ export function HojaCotizacion({ obra, venta, totales }: Props) {
             <dt>Subtotal</dt>
             <dd>{formatoMoneda(totales.subtotal)}</dd>
           </div>
+          {totales.descuento > 0 && (
+            <div className="cot-descuento">
+              <dt>Descuento especial{venta.descuento.modo === 'porcentaje' ? ` (${venta.descuento.valor}%)` : ''}</dt>
+              <dd>−{formatoMoneda(totales.descuento)}</dd>
+            </div>
+          )}
           {venta.iva && (
             <div>
               <dt>IVA 16%</dt>

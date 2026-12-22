@@ -53,6 +53,53 @@ describe('totales', () => {
   });
 });
 
+describe('extra oculto y descuento', () => {
+  const items = [
+    { id: 'a', precioUnitario: 1000, cantidad: 6 },
+    { id: 'b', precioUnitario: 500, cantidad: 4 },
+    { id: 'c', precioUnitario: 800, cantidad: 2 },
+  ];
+  it('se reparte por pieza entre las que no tienen precio fijo, después de la utilidad', () => {
+    const t = calcularVenta(items, { ...ventaInicial(), utilidad: 30, extra: 10000, ajustes: { c: { modo: 'fijo', precio: 900 } } });
+    expect(t.piezasConExtra).toBe(10);
+    expect(t.lineas.map((l) => l.unitario)).toEqual([1300 + 1000, 650 + 1000, 900]);
+    expect(t.extra).toBe(10000);
+    expect(t.subtotal).toBe(6 * 2300 + 4 * 1650 + 2 * 900);
+    // la utilidad no cuenta el extra
+    expect(t.lineas[0].utilidadReal).toBeCloseTo(30, 6);
+  });
+  it('el % propio también recibe extra', () => {
+    const t = calcularVenta(items, { ...ventaInicial(), extra: 1200, ajustes: { b: { modo: 'porcentaje', valor: 10 } } });
+    expect(t.lineas[1].unitario).toBe(550 + 100);
+  });
+  it('si todo tiene precio fijo, no se reparte', () => {
+    const fijos = Object.fromEntries(items.map((i) => [i.id, { modo: 'fijo' as const, precio: 100 }]));
+    const t = calcularVenta(items, { ...ventaInicial(), extra: 5000, ajustes: fijos });
+    expect(t.extra).toBe(0);
+    expect(t.subtotal).toBe(1200);
+  });
+  it('descuento en % y en monto, antes del IVA', () => {
+    const pct = calcularVenta(items, { ...ventaInicial(), descuento: { modo: 'porcentaje', valor: 10 } });
+    expect(pct.subtotal).toBe(9600);
+    expect(pct.descuento).toBe(960);
+    expect(pct.iva).toBe(r(8640 * 0.16));
+    expect(pct.total).toBe(r(8640 * 1.16));
+    const monto = calcularVenta(items, { ...ventaInicial(), descuento: { modo: 'monto', valor: 600 } });
+    expect(monto.baseIva).toBe(9000);
+    expect(monto.total).toBe(10440);
+  });
+  it('el descuento no pasa del subtotal ni es negativo', () => {
+    expect(calcularVenta(items, { ...ventaInicial(), descuento: { modo: 'monto', valor: 99999 } }).total).toBe(0);
+    expect(calcularVenta(items, { ...ventaInicial(), descuento: { modo: 'porcentaje', valor: -5 } }).descuento).toBe(0);
+  });
+  it('utilidad de la obra descuenta costo, extra y descuento', () => {
+    const t = calcularVenta(items, { ...ventaInicial(), utilidad: 50, extra: 1000, descuento: { modo: 'monto', valor: 400 } });
+    expect(t.utilidad).toBe(9600 * 1.5 + 1000 - 400 - 9600 - 1000);
+  });
+});
+
+const r = (n: number) => Math.round(n * 100) / 100;
+
 describe('cantidad con letra', () => {
   it.each([
     [0, 'cero'],

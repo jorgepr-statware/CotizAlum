@@ -206,8 +206,12 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 @media (max-width: 640px) { .cortes { columns: 1; } }
 
 /* ── Precios de venta ── */
-.venta-config { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 1fr; gap: 12px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 2px; margin-bottom: 16px; }
+.venta-config { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 2px; margin-bottom: 16px; }
 .venta-iva { margin-bottom: 22px; }
+.venta-descuento { display: flex; gap: 6px; margin-top: 6px; }
+.venta-descuento select { width: 70px; flex: none; }
+.venta-nota { margin: -6px 0 10px; }
+.cot-descuento dt, .cot-descuento dd { color: #1e7a3c !important; font-weight: 700; }
 @media (max-width: 760px) { .venta-config { grid-template-columns: 1fr 1fr; } }
 .tabla-scroll { overflow-x: auto; }
 .venta-tabla td { vertical-align: middle; }
@@ -219,6 +223,8 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .venta-ajuste select, .venta-valor { width: 100%; padding: 6px 8px; }
 .venta-ajustada td { background: #f4f8fc; }
 .texto-rojo { color: var(--danger); }
+.texto-verde { color: #1e7a3c; }
+.venta-resumen small { display: block; font-size: 0.8rem; }
 .venta-resumen { margin: 16px 0; }
 .venta-condiciones { width: 100%; font: inherit; font-weight: 400; margin-top: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; resize: vertical; }
 
@@ -248,8 +254,8 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .cot-letra { color: #4a5059; font-size: 8.5pt; max-width: 58%; }
 .cot-letra span { font-weight: 700; }
 .cot-notas { margin: 8px 0 0; color: #1d2327; font-size: 9pt; }
-.cot-totales { margin: 0; min-width: 240px; }
-.cot-totales > div { display: flex; justify-content: space-between; padding: 3px 8px; }
+.cot-totales { margin: 0; min-width: 270px; }
+.cot-totales > div { display: flex; justify-content: space-between; gap: 18px; padding: 3px 8px; }
 .cot-totales dt { color: #5b6470; }
 .cot-totales dd { margin: 0; }
 .cot-total { background: #e3ebf7; border-radius: 6px; margin-top: 4px; padding: 7px 8px !important; color: var(--marca); font-weight: 700; font-size: 12pt; }

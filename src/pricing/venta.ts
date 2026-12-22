@@ -4,6 +4,9 @@
  * - Utilidad general: % sobre el costo (precio = costo × (1 + %/100)).
  * - Cada ventana puede usar la general, un % propio (sigue al costo) o un precio fijo
  *   (no cambia aunque cambien la utilidad general o el costo).
+ * - Extra (mano de obra, operación…): monto que se reparte por pieza entre las ventanas sin precio fijo
+ *   y se suma después de la utilidad. No aparece por separado en el PDF: va dentro del precio unitario.
+ * - Descuento a la obra: monto o % sobre el subtotal, antes del IVA. Sí aparece en el PDF.
  * - Sin redondeo: solo a centavos.
  */
 
@@ -20,6 +23,10 @@ export interface ConfigVenta {
   /** Texto del final de la cotización. Líneas en MAYÚSCULAS = título; líneas que empiezan con "-" o "•" = viñeta. */
   condiciones: string;
   firma: string;
+  /** Monto extra oculto que se reparte entre las piezas sin precio fijo. */
+  extra: number;
+  /** Descuento sobre el subtotal, antes del IVA. */
+  descuento: { modo: 'porcentaje' | 'monto'; valor: number };
 }
 
 export const TASA_IVA = 0.16;
@@ -55,6 +62,8 @@ export const ventaInicial = (): ConfigVenta => ({
   folio: '',
   condiciones: CONDICIONES_INICIALES,
   firma: 'Paulo Perez Riebeling',
+  extra: 0,
+  descuento: { modo: 'porcentaje', valor: 0 },
 });
 
 const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -71,38 +80,77 @@ export interface LineaVenta {
   id: string;
   costo: number;
   cantidad: number;
+  /** Precio de venta unitario, ya con su parte del extra. */
   unitario: number;
+  /** Parte del extra que lleva cada pieza (0 si tiene precio fijo). */
+  extra: number;
   importe: number;
-  /** Utilidad real sobre el costo, en % (null si el costo es 0). */
+  /** Utilidad sobre el costo sin contar el extra, en % (null si el costo es 0). */
   utilidadReal: number | null;
 }
 
 export interface TotalesVenta {
   lineas: LineaVenta[];
   costo: number;
+  /** Extra que realmente quedó repartido (puede diferir unos centavos por redondeo). */
+  extra: number;
+  /** Piezas que reciben extra (las que no tienen precio fijo). */
+  piezasConExtra: number;
+  /** Suma de importes, antes del descuento. */
   subtotal: number;
+  descuento: number;
+  /** Subtotal − descuento: la base del IVA. */
+  baseIva: number;
   iva: number;
   total: number;
-  /** Utilidad real de toda la obra sobre el costo, en %. */
+  /** Utilidad de la obra: lo que queda después de costo, extra y descuento. */
+  utilidad: number;
+  /** La misma utilidad, en % sobre el costo. */
   utilidadReal: number | null;
 }
 
 export const calcularVenta = (items: { id: string; precioUnitario: number; cantidad: number }[], cfg: ConfigVenta): TotalesVenta => {
+  const fijo = (id: string) => cfg.ajustes[id]?.modo === 'fijo';
+  const piezasConExtra = items.reduce((s, i) => s + (fijo(i.id) ? 0 : i.cantidad), 0);
+  const extraTotal = Math.max(0, finito(cfg.extra ?? 0));
+  const porPieza = piezasConExtra > 0 ? extraTotal / piezasConExtra : 0;
+
   const lineas = items.map((i) => {
-    const unitario = precioVenta(i.precioUnitario, cfg.ajustes[i.id], cfg.utilidad);
+    const base = precioVenta(i.precioUnitario, cfg.ajustes[i.id], cfg.utilidad);
+    const extra = fijo(i.id) ? 0 : porPieza;
+    const unitario = r2(base + extra);
     return {
       id: i.id,
       costo: i.precioUnitario,
       cantidad: i.cantidad,
       unitario,
+      extra,
       importe: r2(unitario * i.cantidad),
-      utilidadReal: i.precioUnitario > 0 ? (unitario / i.precioUnitario - 1) * 100 : null,
+      utilidadReal: i.precioUnitario > 0 ? (base / i.precioUnitario - 1) * 100 : null,
     };
   });
   const costo = r2(lineas.reduce((s, l) => s + l.costo * l.cantidad, 0));
   const subtotal = r2(lineas.reduce((s, l) => s + l.importe, 0));
-  const iva = cfg.iva ? r2(subtotal * TASA_IVA) : 0;
-  return { lineas, costo, subtotal, iva, total: r2(subtotal + iva), utilidadReal: costo > 0 ? (subtotal / costo - 1) * 100 : null };
+  const extra = r2(lineas.reduce((s, l) => s + (l.unitario - precioVenta(l.costo, cfg.ajustes[l.id], cfg.utilidad)) * l.cantidad, 0));
+  const d = cfg.descuento ?? { modo: 'porcentaje', valor: 0 };
+  const pedido = d.modo === 'porcentaje' ? (subtotal * finito(d.valor)) / 100 : finito(d.valor);
+  const descuento = r2(Math.min(subtotal, Math.max(0, pedido)));
+  const baseIva = r2(subtotal - descuento);
+  const iva = cfg.iva ? r2(baseIva * TASA_IVA) : 0;
+  const utilidad = r2(baseIva - costo - extra);
+  return {
+    lineas,
+    costo,
+    extra,
+    piezasConExtra,
+    subtotal,
+    descuento,
+    baseIva,
+    iva,
+    total: r2(baseIva + iva),
+    utilidad,
+    utilidadReal: costo > 0 ? (utilidad / costo) * 100 : null,
+  };
 };
 
 // ── Cantidad con letra ──
