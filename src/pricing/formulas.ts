@@ -58,6 +58,52 @@ export interface ConfigCorrediza {
   };
 }
 
+/** Orden de hojas por defecto (X = móvil, O = fija): XO, XOX, OXO, XX… */
+export const secuenciaHojas = (fijas: number, moviles: number, oxxo: boolean): string => {
+  if (oxxo) {
+    const izq = Math.ceil(fijas / 2);
+    return 'O'.repeat(izq) + 'X'.repeat(moviles) + 'O'.repeat(fijas - izq);
+  }
+  if (fijas === 0) return 'X'.repeat(moviles);
+  if (fijas === 1) return 'X'.repeat(Math.ceil(moviles / 2)) + 'O' + 'X'.repeat(Math.floor(moviles / 2));
+  if (fijas === 2 && moviles >= 1) return 'O' + 'X'.repeat(moviles) + 'O';
+  // Más fijas: se alternan empezando por una fija
+  let f = fijas;
+  let m = moviles;
+  let s = '';
+  for (let turnoFija = true; f + m > 0; turnoFija = !turnoFija) {
+    if ((turnoFija && f > 0) || m === 0) {
+      s += 'O';
+      f--;
+    } else {
+      s += 'X';
+      m--;
+    }
+  }
+  return s;
+};
+
+/** Todos los órdenes posibles con esas hojas; el de por defecto va primero. */
+export const ordenesPosibles = (fijas: number, moviles: number): string[] => {
+  const salida = new Set<string>([secuenciaHojas(fijas, moviles, false)]);
+  const armar = (s: string, f: number, m: number) => {
+    if (f === 0 && m === 0) return void salida.add(s);
+    if (f > 0) armar(s + 'O', f - 1, m);
+    if (m > 0) armar(s + 'X', f, m - 1);
+  };
+  if (fijas + moviles <= 8) armar('', fijas, moviles);
+  return [...salida];
+};
+
+/** Orden elegido por el usuario si corresponde a las hojas actuales; si no, el de por defecto. */
+export const ordenHojas = (d: DatosProducto, oxxo: boolean): string => {
+  const f = num(d.hojasFijas);
+  const m = num(d.hojasMoviles);
+  const o = String(d.orden ?? '');
+  const valido = !oxxo && o.length === f + m && [...o].filter((c) => c === 'O').length === f && /^[OX]+$/.test(o);
+  return valido ? o : secuenciaHojas(f, m, oxxo);
+};
+
 /** Hojas móviles que caben en el riel sin adaptador. Con más, cada móvil extra lleva un adaptador riel (arriba y abajo). */
 const MOVILES_SIN_ADAPTADOR = 2;
 
@@ -66,7 +112,8 @@ export const numMosquiteros = (d: DatosProducto) => (d.mosquiteros !== undefined
 
 /**
  * Corrediza con N hojas fijas y M móviles.
- * - Corrediza normal: entre cada par de hojas hay un cruce con 2 traslapes -> 2·(n−1) alturas.
+ * - Corrediza normal: cada cruce entre hojas lleva 2 traslapes, salvo entre dos fijas juntas (OO), que no lleva.
+ *   El orden de las hojas (XXO, OOX…) se elige en el formulario.
  * - OXXO: el cruce central (móvil-móvil) lleva ADAPTADOR OXXO en lugar de traslapes,
  *   los demás cruces llevan traslape -> 2·(n−2) alturas + 1 altura de adaptador OXXO.
  *   OXXO corre en 2 rieles, por eso no lleva adaptador riel.
@@ -101,7 +148,9 @@ export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProdu
   if (mosquiteros > 0) out.perfil(P.marcoMosquitero, cuadro('Marco', W, A), 'Riel triple (con mosquitero)');
   else out.perfil(P.marco, cuadro('Marco', W, A), 'Riel doble');
   out.perfil(P.hoja, cuadro('Hoja', cortaAncho, cortaAlto, n), `${n} hojas`);
-  const alturasTraslape = oxxo ? 2 * (n - 2) : 2 * (n - 1);
+  const orden = ordenHojas(d, oxxo);
+  const cruces = [...orden].slice(1).filter((c, i) => !(c === 'O' && orden[i] === 'O')).length;
+  const alturasTraslape = oxxo ? 2 * (n - 2) : 2 * cruces;
   out.perfil(P.traslape, [pieza('Traslape', A - D.traslape, alturasTraslape, '90')], `${alturasTraslape} alturas`);
   if (oxxo && P.adaptadorOxxo) out.perfil(P.adaptadorOxxo, [pieza('Adaptador OXXO', A - D.traslape, 1, '90')], 'Cruce central');
 
@@ -135,11 +184,7 @@ export const describirCorrediza = (oxxo: boolean) => (d: DatosProducto) => {
   const f = num(d.hojasFijas);
   const m = num(d.hojasMoviles);
   if (oxxo) return f === 2 && m === 2 ? 'OXXO' : `OXXO ${f} fijas + ${m} móviles`;
-  if (f === 1 && m === 1) return 'XO';
-  if (f === 0) return 'X'.repeat(m);
-  if (f === 1 && m === 2) return 'XOX';
-  if (f === 2 && m === 1) return 'OXO';
-  return `${f} fijas + ${m} móviles`;
+  return ordenHojas(d, false);
 };
 
 // ───────────────────────────────── FIJO ─────────────────────────────────

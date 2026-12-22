@@ -20,6 +20,8 @@ export interface ItemCotizacion {
   height: number;
   cantidad: number;
   datos: Record<string, unknown>;
+  /** Dónde va: "Cocina", "Sala 3"… Opcional. */
+  ubicacion?: string;
   precioUnitario: number;
   /** Cantidad de piezas con precio pendiente (=1) usadas en el cálculo. */
   pendientes: number;
@@ -80,6 +82,7 @@ export const construirItem = (
   cantidad: number,
   datos: Record<string, unknown>,
   id = nuevoId(),
+  ubicacion = '',
 ): { item?: ItemCotizacion; errores: string[] } => {
   const tipo = getTipo(tipoId);
   if (!tipo) return { errores: ['Tipo de producto no encontrado.'] };
@@ -97,6 +100,7 @@ export const construirItem = (
       height,
       cantidad,
       datos,
+      ...(ubicacion ? { ubicacion } : {}),
       precioUnitario: r.total,
       pendientes: r.lineas.filter((l) => l.estado !== 'ok').length,
     },
@@ -126,7 +130,12 @@ export function useCotizacion() {
       if (existe) return { ...c, items: c.items.map((i) => (i.id === item.id ? item : i)) };
       // Si ya hay uno idéntico, se suma la cantidad
       const igual = c.items.find(
-        (i) => i.tipoId === item.tipoId && i.width === item.width && i.height === item.height && JSON.stringify(i.datos) === JSON.stringify(item.datos),
+        (i) =>
+          i.tipoId === item.tipoId &&
+          i.width === item.width &&
+          i.height === item.height &&
+          (i.ubicacion ?? '') === (item.ubicacion ?? '') &&
+          JSON.stringify(i.datos) === JSON.stringify(item.datos),
       );
       if (igual) return { ...c, items: c.items.map((i) => (i === igual ? { ...i, cantidad: i.cantidad + item.cantidad } : i)) };
       return { ...c, items: [...c.items, item] };
@@ -157,7 +166,7 @@ export function useCotizacion() {
   const recalcular = useCallback(() => {
     setActual((c) => ({
       ...c,
-      items: c.items.map((i) => construirItem(i.tipoId, i.width, i.height, i.cantidad, i.datos, i.id).item ?? i),
+      items: c.items.map((i) => construirItem(i.tipoId, i.width, i.height, i.cantidad, i.datos, i.id, i.ubicacion).item ?? i),
     }));
   }, []);
 

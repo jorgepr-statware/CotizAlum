@@ -242,7 +242,8 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .cot-tabla .num { text-align: right; white-space: nowrap; }
 .cot-tabla .cot-clave { width: 34px; font-weight: 700; }
 .cot-tabla .cot-dibujo { width: 112px; }
-.cot-detalle { display: block; color: #5b6470; font-size: 8.5pt; margin-top: 2px; }
+.cot-tabla .cot-ubicacion { width: 92px; font-size: 8.5pt; }
+.cot-detalle { display: block; color: #3a414a; font-size: 8.5pt; margin-top: 2px; }
 .cot-cierre { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-top: 12px; break-inside: avoid; }
 .cot-letra { color: #4a5059; font-size: 8.5pt; max-width: 58%; }
 .cot-letra span { font-weight: 700; }
@@ -257,7 +258,9 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .cot-condiciones h3 { color: var(--marca); font-size: 9.5pt; margin: 10px 0 2px; letter-spacing: 0.03em; }
 .cot-condiciones p { margin: 4px 0; }
 .cot-condiciones ul { margin: 4px 0; padding-left: 18px; }
-.cot-firma { margin: 28px auto 0; width: 260px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.cot-firmas { display: flex; justify-content: space-around; gap: 40px; margin-top: 30px; break-inside: avoid; }
+.cot-firma { width: 250px; text-align: center; display: flex; flex-direction: column; gap: 3px; }
+.cot-firma small { color: #3a414a; font-size: 8pt; }
 .cot-firma span { text-transform: uppercase; letter-spacing: 0.08em; font-size: 8.5pt; color: #4a5059; }
 .cot-firma-linea { border-bottom: 1px solid #1d2327; height: 42px; }
 .cot-pie { margin-top: 18px; text-align: center; color: #8a9099; font-size: 8pt; }

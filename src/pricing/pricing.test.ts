@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SERIES, calcularPrecio, getTipo } from './catalog';
 import { PERFILES, findAditamento, findPerfil, getColores } from './prices';
+import { describirCorrediza, ordenHojas, ordenesPosibles } from './formulas';
 
 const base = { width: 120, height: 100, color: 'negro', vidrio: 'CLARO', grosor: '6' };
 
@@ -94,6 +95,28 @@ describe('OXXO', () => {
     const e = calcularPrecio(getTipo('4000-oxxo')!, { ...base, hojasFijas: 2, hojasMoviles: 1 });
     expect(e.errores.length).toBeGreaterThan(0);
     expect(e.total).toBe(0);
+  });
+});
+
+describe('orden de las hojas', () => {
+  const t = () => getTipo('4000-corrediza')!;
+  const traslape = (d: Record<string, unknown>) => linea(calcularPrecio(t(), { ...base, width: 240, ...d }), '2276 ADAPTADOR TRASLAPE REDONDO')!.piezas![0].cantidad;
+  it('por defecto: XO, XOX, OXO', () => {
+    expect(describirCorrediza(false)({ width: 1, height: 1, hojasFijas: 1, hojasMoviles: 1 })).toBe('XO');
+    expect(describirCorrediza(false)({ width: 1, height: 1, hojasFijas: 1, hojasMoviles: 2 })).toBe('XOX');
+    expect(describirCorrediza(false)({ width: 1, height: 1, hojasFijas: 2, hojasMoviles: 1 })).toBe('OXO');
+  });
+  it('se puede elegir XXO u OOX', () => {
+    expect(ordenesPosibles(1, 2)).toEqual(['XOX', 'OXX', 'XXO']);
+    expect(describirCorrediza(false)({ width: 1, height: 1, hojasFijas: 1, hojasMoviles: 2, orden: 'XXO' })).toBe('XXO');
+  });
+  it('un orden que ya no corresponde a las hojas se ignora', () => {
+    expect(ordenHojas({ width: 1, height: 1, hojasFijas: 2, hojasMoviles: 1, orden: 'XXO' }, false)).toBe('OXO');
+  });
+  it('entre dos fijas juntas no hay traslape', () => {
+    expect(traslape({ hojasFijas: 2, hojasMoviles: 1, orden: 'OXO' })).toBe(4);
+    expect(traslape({ hojasFijas: 2, hojasMoviles: 1, orden: 'OOX' })).toBe(2);
+    expect(traslape({ hojasFijas: 1, hojasMoviles: 2, orden: 'XXO' })).toBe(4);
   });
 });
 

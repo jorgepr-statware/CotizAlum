@@ -1,4 +1,5 @@
 /** Inputs reutilizables entre tipos de producto. */
+import { ordenesPosibles } from './formulas';
 import { getColores, getGrosoresVidrio, getTiposVidrio } from './prices';
 import type { InputField } from './types';
 
@@ -30,6 +31,17 @@ export const inputMosquitero = (): InputField => ({
   min: 0,
   max: 4,
   ayuda: 'Con mosquitero el marco es riel triple. Hasta uno por hoja móvil.',
+});
+
+const n = (v: unknown) => Number(v ?? 0) || 0;
+
+/** Orden de hojas de una corrediza (no OXXO): XXO, OXX, OOX… */
+export const inputOrdenHojas = (): InputField => ({
+  id: 'orden',
+  label: 'Orden de las hojas (X = móvil, O = fija)',
+  type: 'select',
+  primeraPorDefecto: true,
+  options: (v) => ordenesPosibles(n(v.hojasFijas), n(v.hojasMoviles)).map((o) => ({ label: o, value: o })),
 });
 
 export const inputsHojasCorrediza = (fijas: { def: number; min: number; max: number }, moviles: { def: number; min: number; max: number }): InputField[] => [

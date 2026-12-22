@@ -94,6 +94,7 @@ export function VistaDespiece({ obra, onConfig, onVolver }: Props) {
                 <span>
                   {i.nombre}
                   <small className="muted">
+                    {i.ubicacion && ` ${i.ubicacion} ·`}
                     {' '}
                     {formatoMedida(i.width)} × {formatoMedida(i.height)} · {i.cantidad} pza
                   </small>

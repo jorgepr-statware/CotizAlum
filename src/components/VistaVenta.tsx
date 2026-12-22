@@ -133,6 +133,7 @@ export function VistaVenta({ api, onVolver }: Props) {
                           <small className="muted venta-sub">{[p?.color, p?.cristal, p?.mosquitero].filter(Boolean).join(' · ')}</small>
                           <small className="muted venta-sub">
                             {formatoMedida(i.width)} × {formatoMedida(i.height)}
+                            {i.ubicacion && ` · ${i.ubicacion}`}
                           </small>
                         </span>
                       </div>

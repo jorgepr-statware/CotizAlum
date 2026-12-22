@@ -39,6 +39,7 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
         ? valoresIniciales(tipo, recordados)
         : {},
   );
+  const [ubicacion, setUbicacion] = useState(item?.ubicacion ?? '');
   const [intentado, setIntentado] = useState(false);
 
   const w = parseFloat(width);
@@ -55,13 +56,11 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
   const cambiar = (input: InputField, v: unknown) => {
     setValores((prev) => {
       const next = { ...prev, [input.id]: v };
-      // Si cambia el vidrio y el grosor ya no existe, se limpia
-      if (input.id === 'vidrio') {
-        const g = tipo.inputs.find((i) => i.id === 'grosor');
-        if (g) {
-          const ops = resolverOpciones(g, next);
-          if (!ops.some((o) => o.value === next.grosor)) next.grosor = ops.length === 1 ? ops[0].value : undefined;
-        }
+      // Las listas que dependen de otros campos (grosor, orden de hojas) se limpian si su valor ya no existe
+      for (const otro of tipo.inputs) {
+        if (otro === input || otro.type !== 'select' || typeof otro.options !== 'function' || next[otro.id] === undefined) continue;
+        const ops = resolverOpciones(otro, next);
+        if (!ops.some((o) => o.value === next[otro.id])) next[otro.id] = !otro.primeraPorDefecto && ops.length === 1 ? ops[0].value : undefined;
       }
       return next;
     });
@@ -69,7 +68,7 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
 
   const guardar = () => {
     setIntentado(true);
-    const { item: nuevo } = construirItem(tipo.id, w, h, cantidad, valores, item?.id);
+    const { item: nuevo } = construirItem(tipo.id, w, h, cantidad, valores, item?.id, ubicacion.trim());
     if (!nuevo) return;
     const aRecordar: Record<string, unknown> = {};
     tipo.inputs.filter((i) => i.recordar).forEach((i) => (aRecordar[i.id] = valores[i.id]));
@@ -102,6 +101,10 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
                 <input type="number" inputMode="decimal" min={1} value={height} onChange={(e) => setHeight(e.target.value)} placeholder="ej. 100" />
               </label>
             </div>
+            <label>
+              Ubicación
+              <input value={ubicacion} onChange={(e) => setUbicacion(e.target.value)} placeholder="ej. Cocina, Sala 3, Cuarto principal del 4to piso" maxLength={80} />
+            </label>
             <label className="label-inline">
               Cantidad
               <Stepper value={cantidad} min={1} max={999} onChange={setCantidad} label="cantidad" />
@@ -117,8 +120,11 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
                 return (
                   <label key={input.id}>
                     {input.label}
-                    <select value={v === undefined ? '' : String(v)} onChange={(e) => cambiar(input, e.target.value || undefined)}>
-                      <option value="">Selecciona…</option>
+                    <select
+                      value={v === undefined ? (input.primeraPorDefecto ? (ops[0]?.value ?? '') : '') : String(v)}
+                      onChange={(e) => cambiar(input, e.target.value || undefined)}
+                    >
+                      {!input.primeraPorDefecto && <option value="">Selecciona…</option>}
                       {ops.map((o) => (
                         <option key={o.value} value={o.value}>
                           {o.label}

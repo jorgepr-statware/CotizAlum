@@ -7,7 +7,7 @@
  */
 import { batiente, corrediza, describirCorrediza, fijo, puertaBatiente, type ConfigCorrediza } from '../formulas';
 import * as D from '../descuentos';
-import { inputColor, inputMosquitero, inputsHojasCorrediza, inputsVidrio } from '../inputs';
+import { inputColor, inputMosquitero, inputOrdenHojas, inputsHojasCorrediza, inputsVidrio } from '../inputs';
 import type { Serie } from '../types';
 
 const CORREDIZA_2500: ConfigCorrediza = {
@@ -51,6 +51,7 @@ export const SERIE_2500: Serie = {
       inputs: [
         inputColor(),
         ...inputsHojasCorrediza({ def: 1, min: 0, max: 3 }, { def: 1, min: 1, max: 4 }),
+        inputOrdenHojas(),
         inputMosquitero(),
         ...inputsVidrio(),
       ],
@@ -156,6 +157,7 @@ export const SERIE_2500: Serie = {
       inputs: [
         inputColor(),
         ...inputsHojasCorrediza({ def: 1, min: 0, max: 3 }, { def: 1, min: 1, max: 4 }),
+        inputOrdenHojas(),
         inputMosquitero(),
         ...inputsVidrio(),
       ],

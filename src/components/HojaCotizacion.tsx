@@ -55,6 +55,7 @@ export function HojaCotizacion({ obra, venta, totales }: Props) {
   const color = comun(partes.map((p) => p?.color ?? ''));
   const cristal = comun(partes.map((p) => p?.cristal ?? ''));
   const porId = new Map(totales.lineas.map((l) => [l.id, l]));
+  const conUbicacion = obra.items.some((i) => i.ubicacion);
 
   return (
     <section className="print-only cot-pdf">
@@ -93,6 +94,7 @@ export function HojaCotizacion({ obra, venta, totales }: Props) {
         <thead>
           <tr>
             <th className="cot-clave">Clave</th>
+            {conUbicacion && <th className="cot-ubicacion">Ubicación</th>}
             <th className="cot-dibujo">Ventana</th>
             <th>Descripción</th>
             <th className="num">Pzas</th>
@@ -113,6 +115,7 @@ export function HojaCotizacion({ obra, venta, totales }: Props) {
             return (
               <tr key={i.id}>
                 <td className="cot-clave">V{n + 1}</td>
+                {conUbicacion && <td className="cot-ubicacion">{i.ubicacion}</td>}
                 <td className="cot-dibujo">
                   <DibujoVentana tipoId={i.tipoId} width={i.width} height={i.height} datos={i.datos} />
                 </td>
@@ -154,10 +157,19 @@ export function HojaCotizacion({ obra, venta, totales }: Props) {
 
       <div className="cot-condiciones">
         <Condiciones texto={venta.condiciones} />
-        <div className="cot-firma">
-          <span>Atentamente</span>
-          <div className="cot-firma-linea" />
-          <strong>{venta.firma}</strong>
+        <div className="cot-firmas">
+          <div className="cot-firma">
+            <span>Atentamente</span>
+            <div className="cot-firma-linea" />
+            <strong>{venta.firma}</strong>
+            <small>Aluman Ventanas</small>
+          </div>
+          <div className="cot-firma">
+            <span>Acepto la cotización</span>
+            <div className="cot-firma-linea" />
+            <strong>{obra.cliente || '\u00a0'}</strong>
+            <small>Nombre, firma y fecha del cliente</small>
+          </div>
         </div>
       </div>
 

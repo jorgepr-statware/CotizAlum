@@ -16,6 +16,8 @@ export interface InputField {
   /** Si es true, el último valor elegido se reutiliza al agregar el siguiente producto (color, vidrio...). */
   recordar?: boolean;
   ayuda?: string;
+  /** Select: sin valor elegido se muestra la primera opción (y el cálculo usa esa). */
+  primeraPorDefecto?: boolean;
 }
 
 /** Datos que recibe el cálculo: medidas en cm + valores de los inputs. */

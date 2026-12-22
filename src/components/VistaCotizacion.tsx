@@ -105,6 +105,7 @@ export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece, onVenta 
                   <div className="item-info">
                     <strong>{i.nombre}</strong>
                     <span className="muted">
+                      {i.ubicacion && <>{i.ubicacion} · </>}
                       {formatoMedida(i.width)} × {formatoMedida(i.height)} · {formatoMoneda(i.precioUnitario)} c/u
                     </span>
                     {i.pendientes > 0 && <span className="badge">{i.pendientes} precio(s) pendiente(s)</span>}
