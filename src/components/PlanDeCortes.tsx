@@ -1,12 +1,14 @@
+import type { CostoCompra } from '../pricing/compra';
 import { perdidaPorCorte, type ConfigCortes, type CorteTira, type GrupoCortes, type PlanCortes, type Tira } from '../pricing/cortes';
-import { formatoMedida } from '../state/useCotizacion';
+import { formatoMedida, formatoMoneda } from '../state/useCotizacion';
 
 const cm = (n: number) => n.toFixed(1);
 const pct = (parte: number, total: number) => (total > 0 ? `${((parte / total) * 100).toFixed(1)}%` : '0%');
 const ANGULO = { '45': '45° / 45°', '90': '90° / 90°', '45-90': '45° / 90°' };
 
 /** Resultado del plan. Se usa igual en pantalla y en el PDF. */
-export function PlanDeCortes({ plan, config }: { plan: PlanCortes; config: ConfigCortes }) {
+export function PlanDeCortes({ plan, config, compra }: { plan: PlanCortes; config: ConfigCortes; compra?: CostoCompra | null }) {
+  const costoDe = (g: GrupoCortes) => compra?.perfiles.find((p) => p.perfil === g.perfil && p.color === g.color)?.comprado;
   const compras = plan.grupos.filter((g) => g.comprar.length > 0);
   const noCaben = plan.grupos.flatMap((g) => g.noCaben.map((p) => ({ ...p, perfil: g.perfil })));
   return (
@@ -54,6 +56,7 @@ export function PlanDeCortes({ plan, config }: { plan: PlanCortes; config: Confi
                 <th>Perfil</th>
                 <th>Color</th>
                 <th className="num">Tiras</th>
+                {compra && <th className="num">Costo</th>}
               </tr>
             </thead>
             <tbody>
@@ -62,9 +65,22 @@ export function PlanDeCortes({ plan, config }: { plan: PlanCortes; config: Confi
                   <td>{g.perfil}</td>
                   <td>{g.color}</td>
                   <td className="num">{g.comprar.map((c) => `${c.cantidad} de ${formatoMedida(c.largo)}`).join(' + ')}</td>
+                  {compra && <td className="num">{formatoMoneda(costoDe(g) ?? 0)}</td>}
                 </tr>
               ))}
             </tbody>
+            {compra && (
+              <tfoot>
+                <tr>
+                  <td colSpan={3} className="num">
+                    Total de perfiles por comprar
+                  </td>
+                  <td className="num">
+                    <strong>{formatoMoneda(compra.comprado)}</strong>
+                  </td>
+                </tr>
+              </tfoot>
+            )}
           </table>
         </>
       )}

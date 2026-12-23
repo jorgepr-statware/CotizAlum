@@ -7,6 +7,12 @@
  * Las tablas de corrediza son de 2 hojas. Con más hojas se reparte igual entre todas (extrapolado).
  */
 
+/**
+ * Lo que se pierde en la punta de la tira (cm). Un riel de corrediza más ancho que
+ * (largo de la tira − esto) se parte en tramos iguales que se unen a 90°.
+ */
+export const MARGEN_TIRA = 1;
+
 export interface DescuentosCorrediza {
   /** Se suma al ancho total antes de dividirlo entre las hojas: ancho de hoja = (ancho + esto) ÷ hojas. Negativo = se resta. */
   hojaAncho: number;
@@ -56,6 +62,10 @@ export interface DescuentosPuertaBatiente {
 
 // Indalum 4000 ventana doble corrediza: hoja (H+2)/2 y V−62, traslape V−65, vidrio (H−206)/2 × V−166
 export const CORREDIZA_4000: DescuentosCorrediza = { hojaAncho: 0.2, hojaAlto: 6.2, traslape: 6.5, vidrioAncho: 20.6, vidrioAlto: 16.6 };
+
+// Indalum 4000 puerta doble corrediza (tabla de la hoja 2319): hoja (H+22)/2 y V−62, traslape 2344 V−65,
+// vidrio (H−266)/2 × V−205. Se usa igual para la hoja 2316, que no tiene tabla propia.
+export const PUERTA_CORREDIZA_4000: DescuentosCorrediza = { hojaAncho: 2.2, hojaAlto: 6.2, traslape: 6.5, vidrioAncho: 26.6, vidrioAlto: 20.5 };
 
 // Indalum no publica tabla de cortes para el fijo: valores aproximados, por confirmar
 export const FIJO_4000: DescuentosFijo = { junquillo: 0, vidrio: 5 };

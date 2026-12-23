@@ -22,6 +22,14 @@ export const inputsVidrio = (): InputField[] => [
   },
 ];
 
+/** Hoja duo: perfil de doble vidrio (y se cobra el vidrio dos veces). */
+export const inputDuo = (): InputField => ({
+  id: 'duo',
+  label: 'Hoja duo (doble vidrio)',
+  type: 'toggle',
+  defaultValue: false,
+});
+
 /** Con mosquitero el marco pasa a riel triple. Normalmente es 1, aunque haya varias hojas móviles. */
 export const inputMosquitero = (): InputField => ({
   id: 'mosquiteros',

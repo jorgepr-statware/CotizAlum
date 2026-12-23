@@ -228,6 +228,14 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .venta-resumen { margin: 16px 0; }
 .venta-condiciones { width: 100%; font: inherit; font-weight: 400; margin-top: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; resize: vertical; }
 
+/* ── Costo con tiras enteras ── */
+.costo-compra { margin-top: 20px; break-inside: avoid; }
+.costo-compra h3 { margin: 0 0 4px; }
+.costo-compra-total td { color: var(--primary); font-size: 1.05rem; }
+.venta-compra { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; }
+.venta-compra summary { cursor: pointer; }
+.venta-compra .costo-compra { margin-top: 12px; }
+
 /* ── Cotización impresa ── */
 .cot-pdf { --marca: #1e4c9a; position: relative; color: #1d2327; font-size: 9.5pt; }
 .cot-marca-agua { position: fixed; top: 50%; left: 50%; width: 82%; transform: translate(-50%, -50%); opacity: 0.06; z-index: -1; pointer-events: none; }

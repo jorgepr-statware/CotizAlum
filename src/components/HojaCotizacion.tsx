@@ -111,6 +111,7 @@ export function HojaCotizacion({ obra, venta, totales }: Props) {
               p?.cristal && cristal === 'Varios' ? `cristal ${p.cristal}` : '',
               p?.color && color === 'Varios' ? `aluminio ${p.color.toLowerCase()}` : '',
               p?.mosquitero ?? '',
+              p?.duo ?? '',
             ].filter(Boolean);
             return (
               <tr key={i.id}>

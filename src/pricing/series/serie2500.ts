@@ -13,7 +13,7 @@ import type { Serie } from '../types';
 const CORREDIZA_2500: ConfigCorrediza = {
   perfiles: {
     marco: 1695, // Indalum: riel doble (el Excel lo llama "RIEL TRIPLE")
-    marcoMosquitero: 1694, // Indalum: riel triple (el Excel lo llama "RIEL DOBLE")
+    marcoTriple: 1694, // Indalum: riel triple (el Excel lo llama "RIEL DOBLE")
     hoja: 1699, // HOJA PERIMERAL
     traslape: 1619, // ADAPTADOR TRASLAPE
     adaptadorRiel: 'Adaptador riel 2500 (no viene en la lista)',
@@ -26,7 +26,7 @@ const CORREDIZA_2500: ConfigCorrediza = {
 const PUERTA_CORREDIZA_2500: ConfigCorrediza = {
   perfiles: {
     marco: 1695,
-    marcoMosquitero: 1694,
+    marcoTriple: 1694,
     hoja: 1699, // Indalum usa la misma hoja en ventana y puerta corrediza
     traslape: 1619,
     adaptadorRiel: 'Adaptador riel 2500 (no viene en la lista)',
@@ -34,6 +34,7 @@ const PUERTA_CORREDIZA_2500: ConfigCorrediza = {
   },
   descuentos: D.PUERTA_CORREDIZA_2500,
   herrajes: { carretilla: 'Carretilla Puerta', cierre: 'Cerradura Puerta', pijas: 8 },
+  partirRiel: false, // solo corredizas de ventana y OXXO
 };
 
 export const SERIE_2500: Serie = {

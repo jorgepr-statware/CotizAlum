@@ -1,9 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { costoCompra } from '../pricing/compra';
+import { CONFIG_CORTES } from '../pricing/cortes';
+import { desglosarObra } from '../pricing/obra';
 import { getTipo, partesProducto } from '../pricing/catalog';
 import { calcularVenta, CONDICIONES_INICIALES, ventaInicial, type AjusteVenta } from '../pricing/venta';
 import { formatoMedida, formatoMoneda, type CotizacionApi } from '../state/useCotizacion';
 import { DibujoVentana } from './DibujoVentana';
+import { CostoCompraResumen } from './CostoCompra';
 import { HojaCotizacion } from './HojaCotizacion';
+import { usePlan } from './usePlan';
 
 interface Props {
   api: CotizacionApi;
@@ -47,6 +52,10 @@ export function VistaVenta({ api, onVolver }: Props) {
   const { actual, asegurarFolio, actualizarVenta, ajustarVenta } = api;
   useEffect(() => asegurarFolio(), [asegurarFolio]);
   const venta = { ...ventaInicial(), ...actual.venta };
+  const todas = useMemo(() => new Set(actual.items.map((i) => i.id)), [actual.items]);
+  const desglose = useMemo(() => desglosarObra(actual.items, todas), [actual.items, todas]);
+  const plan = usePlan(desglose.piezas, actual.cortes ?? CONFIG_CORTES);
+  const compra = useMemo(() => (plan ? costoCompra(desglose, plan) : null), [desglose, plan]);
   const totales = calcularVenta(actual.items, venta);
   const conPendientes = actual.items.filter((i) => i.pendientes > 0).length;
   const ajustados = Object.keys(venta.ajustes).filter((id) => actual.items.some((i) => i.id === id)).length;
@@ -164,7 +173,7 @@ export function VistaVenta({ api, onVolver }: Props) {
                         <DibujoVentana tipoId={i.tipoId} width={i.width} height={i.height} datos={i.datos} ancho={64} alto={48} />
                         <span title={i.nombre}>
                           {p ? `${p.titulo} · ${p.serie}` : i.nombre}
-                          <small className="muted venta-sub">{[p?.color, p?.cristal, p?.mosquitero].filter(Boolean).join(' · ')}</small>
+                          <small className="muted venta-sub">{[p?.color, p?.cristal, p?.mosquitero, p?.duo].filter(Boolean).join(' · ')}</small>
                           <small className="muted venta-sub">
                             {formatoMedida(i.width)} × {formatoMedida(i.height)}
                             {i.ubicacion && ` · ${i.ubicacion}`}
@@ -237,6 +246,20 @@ export function VistaVenta({ api, onVolver }: Props) {
             <small className="muted">{venta.iva ? `incluye IVA ${formatoMoneda(totales.iva)}` : 'sin IVA'}</small>
           </div>
         </dl>
+
+        <details className="venta-compra">
+          <summary>
+            Costo comprando tiras enteras: <strong>{compra ? formatoMoneda(compra.totalCompra) : 'calculando…'}</strong>
+            {compra && compra.merma > 0 && <span className="muted"> ({formatoMoneda(compra.merma)} de merma en perfiles)</span>}
+            <span className="muted small"> · solo informativo, no sale en el PDF</span>
+          </summary>
+          <CostoCompraResumen c={compra} titulo="Detalle" />
+          {compra && Math.abs(compra.totalLineal - totales.costo) >= 1 && (
+            <p className="aviso">
+              Este detalle usa los precios actuales y la cotización se calculó con otros ({formatoMoneda(totales.costo)}). Usa «Recalcular precios» para igualarlos.
+            </p>
+          )}
+        </details>
 
         <fieldset>
           <legend>Final de la cotización</legend>

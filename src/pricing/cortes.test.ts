@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CONFIG_CORTES, perdidaPorCorte, planearCortes, type ConfigCortes, type PlanCortes } from './cortes';
 import { desglosarObra, type PiezaCorte, type ProductoObra } from './obra';
 import { calcularPrecio, getTipo } from './catalog';
+import { costoCompra } from './compra';
 
 const pz = (largo: number, cantidad: number, extra: Partial<PiezaCorte> = {}): PiezaCorte => ({
   perfil: 'P', color: 'negro', ventana: 'V1', uso: 'x', corte: '90', largo, cantidad, ...extra,
@@ -170,5 +171,35 @@ describe('desglose de obra', () => {
     verificar(piezas, c, plan);
     expect(plan.grupos.every((g) => g.noCaben.length === 0)).toBe(true);
     expect(planearCortes(piezas, c)).toEqual(plan);
+  });
+});
+
+describe('costo con perfiles comprados', () => {
+  it('cuesta lo mismo o más que el lineal, y suma vidrio y aditamentos igual', () => {
+    const d = desglosarObra(OBRA, TODAS);
+    const c = costoCompra(d, planearCortes(d.piezas, cfg()));
+    expect(c.totalLineal).toBeCloseTo(d.total, 1);
+    expect(c.perfilesCompra).toBeGreaterThanOrEqual(c.perfilesLineal);
+    expect(c.totalCompra - c.totalLineal).toBeCloseTo(c.merma, 2);
+    expect(c.sobrantes).toBe(0);
+  });
+
+  it('cada tira se cobra a su largo; 4.60 proporcional a 6.10', () => {
+    const d = desglosarObra([prod('x', '4000-fijo', 200, 100, 1)], new Set(['x']));
+    const marco = d.lineas.find((l) => l.concepto.startsWith('12009'))!;
+    const precioCm = marco.importe / marco.cantidad;
+    const con610 = costoCompra(d, planearCortes(d.piezas, cfg())).perfiles.find((p) => p.perfil === marco.concepto)!;
+    expect(con610.comprado).toBeCloseTo(610 * precioCm, 6); // 2·200 + 2·100 cabe en una tira
+    const con460 = costoCompra(d, planearCortes(d.piezas, cfg({ largos: [460] }))).perfiles.find((p) => p.perfil === marco.concepto)!;
+    expect(con460.comprado).toBeCloseTo(2 * 460 * precioCm, 6);
+  });
+
+  it('el sobrante usado se reporta aparte y no se compra', () => {
+    const d = desglosarObra([prod('x', '4000-fijo', 200, 100, 1)], new Set(['x']));
+    const marco = d.lineas.find((l) => l.concepto.startsWith('12009'))!;
+    const s = { id: 's', perfil: marco.concepto, color: 'negro', largo: 650, cantidad: 1 };
+    const c = costoCompra(d, planearCortes(d.piezas, cfg({ sobrantes: [s] }))).perfiles.find((p) => p.perfil === marco.concepto)!;
+    expect(c.comprado).toBe(0);
+    expect(c.sobrantes).toBeCloseTo(650 * (marco.importe / marco.cantidad), 6);
   });
 });

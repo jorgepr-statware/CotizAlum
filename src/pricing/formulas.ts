@@ -6,7 +6,8 @@
  */
 import type { Desglose, PiezaPerfil, TipoCorte } from './breakdown';
 import type { DescuentosBatiente, DescuentosCorrediza, DescuentosFijo, DescuentosPuertaBatiente } from './descuentos';
-import type { PerfilRef } from './prices';
+import { MARGEN_TIRA } from './descuentos';
+import { findPerfil, type PerfilRef } from './prices';
 import type { DatosProducto } from './types';
 
 const num = (v: unknown, def = 0) => {
@@ -38,17 +39,21 @@ const validarVidrio = (d: DatosProducto, out: Desglose) => {
 
 export interface ConfigCorrediza {
   perfiles: {
-    /** Riel doble: sin mosquitero. */
+    /** Riel doble: hasta 2 carriles. */
     marco: PerfilRef;
-    /** Riel triple: con mosquitero (el tercer carril es del mosquitero). */
-    marcoMosquitero: PerfilRef;
+    /** Riel triple: 3 carriles o más (con adaptador riel desde el 4º). */
+    marcoTriple: PerfilRef;
     hoja: PerfilRef;
+    /** Hoja duo (doble vidrio). Si existe, el formulario deja elegirla. */
+    hojaDuo?: PerfilRef;
     traslape: PerfilRef;
     /** Solo si la serie tiene OXXO. */
     adaptadorOxxo?: PerfilRef;
     adaptadorRiel: PerfilRef;
     mosquitero: PerfilRef;
   };
+  /** Partir rieles y adaptador riel en tramos si no caben en la tira (default: sí). */
+  partirRiel?: boolean;
   descuentos: DescuentosCorrediza;
   herrajes: {
     carretilla: string;
@@ -104,8 +109,37 @@ export const ordenHojas = (d: DatosProducto, oxxo: boolean): string => {
   return valido ? o : secuenciaHojas(f, m, oxxo);
 };
 
-/** Hojas móviles que caben en el riel sin adaptador. Con más, cada móvil extra lleva un adaptador riel (arriba y abajo). */
-const MOVILES_SIN_ADAPTADOR = 2;
+/** En cuántos tramos iguales hay que partir una pieza de largo `largo` para que quepa en la tira del perfil. */
+export const tramosPara = (ref: PerfilRef, largo: number) => {
+  const util = (findPerfil(ref)?.medida ?? 610) - MARGEN_TIRA;
+  return util > 0 ? Math.max(1, Math.ceil(largo / util)) : 1;
+};
+
+/** Cuadro (arriba, abajo y lados) con los horizontales partidos: esquinas a 45° y uniones a 90°. `n` cuadros. */
+const marcoPartido = (uso: string, ancho: number, alto: number, tramos: number, n = 1): PiezaPerfil[] => {
+  if (tramos <= 1) return cuadro(uso, ancho, alto, n);
+  const largo = ancho / tramos;
+  return [
+    pieza(`${uso} horizontal (tramo de esquina)`, largo, 4 * n, '45-90'),
+    pieza(`${uso} horizontal (tramo central)`, largo, 2 * (tramos - 2) * n, '90'),
+    pieza(`${uso} vertical`, alto, 2 * n, '45'),
+  ];
+};
+
+/**
+ * Carriles que necesita una corrediza:
+ * - Las móviles juntas (XX) van cada una en su carril; las fijas ocupan uno más.
+ *   XO, XOX, OXO, XX → 2 · OXX, XXO, XXX → 3 · OXXX → 4.
+ * - En OXXO las móviles del centro se unen con el adaptador OXXO, así que cuenta cada lado:
+ *   OXXO → 2 · OXXXXO → 3 · OXXXXXXO → 4.
+ * - El mosquitero ocupa un carril más.
+ */
+export const carrilesCorrediza = (orden: string, oxxo: boolean, mosquiteros: number) => {
+  const fijas = orden.includes('O') ? 1 : 0;
+  const moviles = [...orden].filter((c) => c === 'X').length;
+  const corrida = oxxo ? Math.ceil(moviles / 2) : Math.max(0, ...(orden.match(/X+/g) ?? []).map((r) => r.length));
+  return Math.max(2, corrida + fijas) + (mosquiteros > 0 ? 1 : 0);
+};
 
 /** Mosquiteros pedidos. Las cotizaciones viejas guardaban solo `mosquitero: true` (= 1). */
 export const numMosquiteros = (d: DatosProducto) => (d.mosquiteros !== undefined ? num(d.mosquiteros) : bool(d.mosquitero) ? 1 : 0);
@@ -117,9 +151,11 @@ export const numMosquiteros = (d: DatosProducto) => (d.mosquiteros !== undefined
  * - OXXO: el cruce central (móvil-móvil) lleva ADAPTADOR OXXO en lugar de traslapes,
  *   los demás cruces llevan traslape -> 2·(n−2) alturas + 1 altura de adaptador OXXO.
  *   OXXO corre en 2 rieles, por eso no lleva adaptador riel.
- * - El marco es riel doble; con mosquitero, riel triple.
- * - Adaptador riel solo con 3 o más hojas móviles (no OXXO): XOX y OXO caben en 2 carriles.
+ * - Carriles (carrilesCorrediza): 2 → riel doble; 3 → riel triple; cada carril de más → un adaptador riel
+ *   completo (arriba, abajo y lados), ensamblado al riel triple.
  * - Mosquiteros: los que se pidan (normalmente 1), hasta uno por hoja móvil.
+ * - Si el ancho no cabe en la tira del riel (ej. 7.00 m con tira de 6.10), el riel de arriba y el de abajo
+ *   y el adaptador riel se parten en tramos iguales (2 de 3.50) que se unen a 90° al centro.
  */
 export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProducto, out: Desglose) => {
   validarMedidas(d, out);
@@ -130,6 +166,7 @@ export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProdu
   if (moviles < 1) out.error('Debe haber al menos 1 hoja móvil.');
   if (n < 2) out.error('Una corrediza necesita al menos 2 hojas.');
   if (oxxo && moviles < 2) out.error('Una OXXO necesita 2 hojas móviles al centro.');
+  if (oxxo && moviles % 2 !== 0) out.error('Una OXXO lleva el mismo número de hojas móviles de cada lado (2, 4 o 6).');
   const mosquiteros = numMosquiteros(d);
   if (mosquiteros > moviles) out.error('No puede haber más mosquiteros que hojas móviles.');
   if (oxxo && !cfg.perfiles.adaptadorOxxo) out.error('Esta serie no tiene OXXO.');
@@ -145,20 +182,27 @@ export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProdu
   const perimetroHojas = perimetroHoja * n;
 
   // Perfiles
-  if (mosquiteros > 0) out.perfil(P.marcoMosquitero, cuadro('Marco', W, A), 'Riel triple (con mosquitero)');
-  else out.perfil(P.marco, cuadro('Marco', W, A), 'Riel doble');
-  out.perfil(P.hoja, cuadro('Hoja', cortaAncho, cortaAlto, n), `${n} hojas`);
   const orden = ordenHojas(d, oxxo);
+  const carriles = carrilesCorrediza(orden, oxxo, mosquiteros);
+  const riel = carriles <= 2 ? P.marco : P.marcoTriple;
+  const tramos = cfg.partirRiel === false ? 1 : tramosPara(riel, W);
+  const nota = `${carriles <= 2 ? 'Riel doble' : 'Riel triple'} (${carriles} carriles)`;
+  out.perfil(riel, marcoPartido('Marco', W, A, tramos), tramos > 1 ? `${nota}, partido en ${tramos} tramos` : nota);
+  const duo = bool(d.duo) && P.hojaDuo !== undefined;
+  out.perfil(duo && P.hojaDuo !== undefined ? P.hojaDuo : P.hoja, cuadro('Hoja', cortaAncho, cortaAlto, n), duo ? `${n} hojas duo` : `${n} hojas`);
   const cruces = [...orden].slice(1).filter((c, i) => !(c === 'O' && orden[i] === 'O')).length;
   const alturasTraslape = oxxo ? 2 * (n - 2) : 2 * cruces;
   out.perfil(P.traslape, [pieza('Traslape', A - D.traslape, alturasTraslape, '90')], `${alturasTraslape} alturas`);
   if (oxxo && P.adaptadorOxxo) out.perfil(P.adaptadorOxxo, [pieza('Adaptador OXXO', A - D.traslape, 1, '90')], 'Cruce central');
 
-  const rielesExtra = oxxo ? 0 : Math.max(0, moviles - MOVILES_SIN_ADAPTADOR);
-  if (rielesExtra > 0) out.perfil(P.adaptadorRiel, [pieza('Riel extra', W, 2 * rielesExtra, '90')], `${rielesExtra} riel(es) extra`);
+  const rielesExtra = Math.max(0, carriles - 3);
+  if (rielesExtra > 0) {
+    const t = cfg.partirRiel === false ? 1 : tramosPara(P.adaptadorRiel, W);
+    out.perfil(P.adaptadorRiel, marcoPartido('Adaptador riel', W, A, t, rielesExtra), `${rielesExtra} carril(es) extra`);
+  }
 
-  // Vidrio (por hoja)
-  const areaVidrio = Math.max(0, (W - D.vidrioAncho) / n) * Math.max(0, A - D.vidrioAlto) * n;
+  // Vidrio (por hoja); la hoja duo lleva doble vidrio
+  const areaVidrio = Math.max(0, (W - D.vidrioAncho) / n) * Math.max(0, A - D.vidrioAlto) * n * (duo ? 2 : 1);
   out.vidrio(String(d.vidrio), String(d.grosor), areaVidrio);
 
   // Mosquitero: mismo tamaño que la hoja (Indalum 2199 y 1612)
@@ -183,7 +227,7 @@ export const corrediza = (cfg: ConfigCorrediza, oxxo: boolean) => (d: DatosProdu
 export const describirCorrediza = (oxxo: boolean) => (d: DatosProducto) => {
   const f = num(d.hojasFijas);
   const m = num(d.hojasMoviles);
-  if (oxxo) return f === 2 && m === 2 ? 'OXXO' : `OXXO ${f} fijas + ${m} móviles`;
+  if (oxxo) return secuenciaHojas(f, m, true);
   return ordenHojas(d, false);
 };
 

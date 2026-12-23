@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
-import { CONFIG_CORTES, planearCortes, type ConfigCortes, type PlanCortes } from '../pricing/cortes';
+import { useMemo, useState } from 'react';
+import { costoCompra } from '../pricing/compra';
+import { CONFIG_CORTES, type ConfigCortes } from '../pricing/cortes';
 import { clavesVentana, desglosarObra, type DesgloseObra, type LineaTotal } from '../pricing/obra';
 import { formatoMedida, formatoMoneda, type Cotizacion } from '../state/useCotizacion';
 import { ConfigurarCortes } from './ConfigurarCortes';
+import { CostoCompraResumen } from './CostoCompra';
 import { PlanDeCortes } from './PlanDeCortes';
+import { usePlan } from './usePlan';
 
 interface Props {
   obra: Cotizacion;
@@ -21,18 +24,6 @@ const imprimir = (titulo: string) => {
   window.print();
 };
 
-/** Calcula el plan fuera del render: en obras grandes puede tardar un par de segundos. */
-function usePlan(piezas: DesgloseObra['piezas'], config: ConfigCortes, activo: boolean) {
-  const [plan, setPlan] = useState<PlanCortes | null>(null);
-  useEffect(() => {
-    setPlan(null);
-    if (!activo) return;
-    const t = setTimeout(() => setPlan(planearCortes(piezas, config)), 200);
-    return () => clearTimeout(t);
-  }, [piezas, config, activo]);
-  return plan;
-}
-
 export function VistaDespiece({ obra, onConfig, onVolver }: Props) {
   const [pestana, setPestana] = useState<Pestana>('desglose');
   const [seleccion, setSeleccion] = useState<ReadonlySet<string>>(() => new Set(obra.items.map((i) => i.id)));
@@ -40,7 +31,8 @@ export function VistaDespiece({ obra, onConfig, onVolver }: Props) {
 
   const claves = useMemo(() => clavesVentana(obra.items), [obra.items]);
   const desglose = useMemo(() => desglosarObra(obra.items, seleccion), [obra.items, seleccion]);
-  const plan = usePlan(desglose.piezas, config, pestana === 'cortes');
+  const plan = usePlan(desglose.piezas, config);
+  const compra = useMemo(() => (plan ? costoCompra(desglose, plan) : null), [desglose, plan]);
 
   const elegidas = obra.items.filter((i) => seleccion.has(i.id));
   const cotizado = elegidas.reduce((s, i) => s + i.precioUnitario * i.cantidad, 0);
@@ -156,9 +148,12 @@ export function VistaDespiece({ obra, onConfig, onVolver }: Props) {
         {elegidas.length === 0 ? (
           <p className="vacio">Elige al menos una ventana.</p>
         ) : pestana === 'desglose' ? (
-          <TablaDesglose desglose={desglose} cotizado={cotizado} />
+          <>
+            <TablaDesglose desglose={desglose} cotizado={cotizado} />
+            <CostoCompraResumen c={compra} />
+          </>
         ) : plan ? (
-          <PlanDeCortes plan={plan} config={config} />
+          <PlanDeCortes plan={plan} config={config} compra={compra} />
         ) : (
           <p className="vacio" role="status">
             Calculando cortes…

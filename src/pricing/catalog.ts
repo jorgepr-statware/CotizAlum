@@ -48,13 +48,26 @@ export const valoresIniciales = (tipo: TipoProducto, recordados: Record<string, 
   return v;
 };
 
+/** "Corrediza" + "XO" = "Corrediza XO"; "Corrediza OXXO" + "OXXXXO" = "Corrediza OXXXXO"; "Abatible" + "Apertura exterior" = "Abatible apertura exterior". */
+const titulo = (nombre: string, config?: string) => {
+  if (!config) return nombre;
+  if (/^[OX]+$/.test(config)) return `${nombre.replace(/\s+[OX]{2,}$/, '')} ${config}`;
+  if (nombre.toUpperCase().includes(config.toUpperCase())) return nombre;
+  return `${nombre} ${/[a-z]/.test(config) ? config.charAt(0).toLowerCase() + config.slice(1) : config}`;
+};
+
 /** Partes del nombre, por separado, para la cotización impresa. */
 export const partesProducto = (tipo: TipoProducto, datos: DatosProducto) => {
   const config = tipo.describir?.(datos);
   const mosquiteros = numMosquiteros(datos);
   return {
     // "Corrediza XO", "Abatible apertura exterior": las siglas se quedan en mayúsculas
-    titulo: config && !tipo.nombre.toUpperCase().includes(config.toUpperCase()) ? `${tipo.nombre} ${/[a-z]/.test(config) ? config.charAt(0).toLowerCase() + config.slice(1) : config}` : tipo.nombre,
+    // Las corredizas dicen si son ventana o puerta: "Ventana corrediza XO", "Puerta OXXO"
+    titulo: titulo(
+      tipo.categoria === 'ventana' && (tipo.icono === 'corrediza' || tipo.icono === 'oxxo') ? `Ventana ${tipo.nombre.charAt(0).toLowerCase()}${tipo.nombre.slice(1)}` : tipo.nombre,
+      config,
+    ),
+    duo: datos.duo === true ? 'hoja duo, doble vidrio' : '',
     serie: getSerie(tipo.serieId)?.nombre ?? '',
     color: datos.color ? (getColores().find((c) => c.value === datos.color)?.label ?? String(datos.color)) : '',
     cristal: datos.vidrio ? `${String(datos.vidrio)} ${String(datos.grosor ?? '')} mm`.trim() : '',
@@ -65,13 +78,13 @@ export const partesProducto = (tipo: TipoProducto, datos: DatosProducto) => {
 /** Nombre descriptivo para la cotización. */
 export const nombreProducto = (tipo: TipoProducto, datos: DatosProducto) => {
   const serie = getSerie(tipo.serieId);
-  const base = tipo.categoria === 'puerta' || tipo.nombre.toLowerCase().startsWith('puerta') ? tipo.nombre : `Ventana ${tipo.nombre}`;
+  const base = tipo.categoria === 'puerta' || tipo.nombre.toLowerCase().startsWith('puerta') ? tipo.nombre : `Ventana ${tipo.nombre.charAt(0).toLowerCase()}${tipo.nombre.slice(1)}`;
   const config = tipo.describir?.(datos);
-  const titulo = config && !base.toUpperCase().includes(config.toUpperCase()) ? `${base} ${config}` : base;
-  const partes = [titulo, serie?.nombre];
+  const partes = [titulo(base, config), serie?.nombre];
   if (datos.color) partes.push(`aluminio ${(getColores().find((c) => c.value === datos.color)?.label ?? String(datos.color)).toLowerCase()}`);
   if (datos.vidrio) partes.push(`cristal ${String(datos.vidrio)} ${String(datos.grosor ?? '')} mm`);
   const mosquiteros = numMosquiteros(datos);
   if (mosquiteros > 0) partes.push(mosquiteros > 1 ? `con ${mosquiteros} mosquiteros` : 'con mosquitero');
+  if (datos.duo === true) partes.push('hoja duo, doble vidrio');
   return partes.filter(Boolean).join(', ');
 };

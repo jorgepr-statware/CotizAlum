@@ -29,6 +29,8 @@ La cotización calcula el **costo** de cada ventana. **Precios e impresión** co
 - **IVA:** 16%, se puede quitar.
 - **Final de la cotización:** las condiciones y la firma se editan ahí mismo.
 
+La página también muestra, solo como información, el **costo comprando tiras enteras**: los perfiles según la lista de compra del plan de cortes, en vez de por centímetro usado, con la merma y el valor de los sobrantes de inventario. Ese mismo cálculo sale en **Desglose y cortes**.
+
 **Imprimir / PDF** da la hoja con logo, marca de agua, dibujo de cada ventana, totales con letra y condiciones. Los datos de contacto están en `EMPRESA`, en `src/components/HojaCotizacion.tsx`.
 
 ## Obras, desglose y cortes
