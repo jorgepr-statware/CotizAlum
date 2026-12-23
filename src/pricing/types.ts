@@ -53,6 +53,8 @@ export type IconoProducto =
   | 'puerta-corrediza';
 
 export interface Serie {
+  /** Número grande de la tarjeta; si falta, se toman los dígitos del nombre. */
+  numero?: string;
   id: string;
   nombre: string;
   descripcion: string;

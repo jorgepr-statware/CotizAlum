@@ -10,10 +10,11 @@ import { Desglose, type ResultadoPrecio } from './breakdown';
 import { numMosquiteros } from './formulas';
 import { getColores } from './prices';
 import { SERIE_2500 } from './series/serie2500';
+import { SERIE_3 } from './series/serie3';
 import { SERIE_4000 } from './series/serie4000';
 import type { DatosProducto, InputField, Serie, TipoProducto } from './types';
 
-export const SERIES: Serie[] = [SERIE_4000, SERIE_2500];
+export const SERIES: Serie[] = [SERIE_4000, SERIE_2500, SERIE_3];
 
 export const getSerie = (id: string) => SERIES.find((s) => s.id === id);
 
@@ -78,7 +79,7 @@ export const partesProducto = (tipo: TipoProducto, datos: DatosProducto) => {
 /** Nombre descriptivo para la cotización. */
 export const nombreProducto = (tipo: TipoProducto, datos: DatosProducto) => {
   const serie = getSerie(tipo.serieId);
-  const base = tipo.categoria === 'puerta' || tipo.nombre.toLowerCase().startsWith('puerta') ? tipo.nombre : `Ventana ${tipo.nombre.charAt(0).toLowerCase()}${tipo.nombre.slice(1)}`;
+  const base = tipo.categoria === 'puerta' || tipo.nombre.toLowerCase().startsWith('puerta') ? tipo.nombre : tipo.nombre === 'Fijo' ? 'Ventana fija' : `Ventana ${tipo.nombre.charAt(0).toLowerCase()}${tipo.nombre.slice(1)}`;
   const config = tipo.describir?.(datos);
   const partes = [titulo(base, config), serie?.nombre];
   if (datos.color) partes.push(`aluminio ${(getColores().find((c) => c.value === datos.color)?.label ?? String(datos.color)).toLowerCase()}`);

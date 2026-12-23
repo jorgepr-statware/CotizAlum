@@ -12,7 +12,7 @@ describe('catálogo', () => {
   it('todos los perfiles y aditamentos usados existen en los JSON', () => {
     for (const serie of SERIES) {
       for (const tipo of serie.tipos) {
-        const datos = { ...base, hojasFijas: 2, hojasMoviles: 2, hojas: 2, mosquitero: true, apertura: 'interior' };
+        const datos = { ...base, hojasFijas: 2, hojasMoviles: 2, orden: 'OXOX', hojas: 2, mosquitero: true, apertura: 'interior' };
         const r = calcularPrecio(tipo, datos);
         expect(r.errores, tipo.id).toEqual([]);
         // Solo pueden faltar los perfiles que la serie declara sin clave (texto), nunca una clave
@@ -250,6 +250,54 @@ describe('perfil de puerta y hoja duo (Serie 4000)', () => {
     expect(claves('4000-puerta-oxxo', { width: 360, hojasFijas: 2, hojasMoviles: 2 })).toEqual(['2314', '2316', '2344', '2292']);
     expect(nombreProducto(getTipo('4000-puerta-oxxo')!, { ...d, hojasFijas: 2, hojasMoviles: 4 })).toContain('Puerta OXXXXO');
     expect(nombreProducto(getTipo('4000-corrediza')!, d)).toContain('Ventana corrediza XO');
+  });
+});
+
+describe('línea de 3"', () => {
+  const d = { ...base, width: 150, height: 120, hojasFijas: 1, hojasMoviles: 1 };
+  const piezas = (tipoId: string, extra: Record<string, unknown> = {}) =>
+    Object.fromEntries(
+      calcularPrecio(getTipo(tipoId)!, { ...d, ...extra })
+        .lineas.filter((l) => l.tipo === 'perfil')
+        .map((l) => [l.concepto.split(' ')[0], l.piezas!.map((p) => [p.uso, p.largo, p.cantidad, p.corte])]),
+    );
+  it('ventana XO: marco, hojas (fija y móvil), cercos y 2 traslapes, todo a 90°', () => {
+    expect(piezas('3-corrediza')).toEqual({
+      '7826': [['Jamba superior', 150, 1, '90'], ['Jamba lateral', 120, 2, '90']],
+      '9957': [['Riel', 150, 1, '90']],
+      '7836': [['Cabezal hoja fija', 71, 1, '90'], ['Cabezal hoja móvil', 65.8, 1, '90']],
+      '7835': [['Zoclo hoja fija', 71, 1, '90'], ['Zoclo hoja móvil', 65.8, 1, '90']],
+      '8681': [['Cerco fijo', 116.4, 1, '90']],
+      '7843': [['Cerco', 116.4, 1, '90']],
+      '7844': [['Traslape', 116.4, 2, '90']],
+    });
+  });
+  it('puerta: zoclo de puerta arriba y abajo, cerco y traslape de puerta', () => {
+    const p = piezas('3-puerta-corrediza');
+    expect(p['7842']).toEqual([
+      ['Cabezal hoja fija', 62.8, 1, '90'],
+      ['Cabezal hoja móvil', 61, 1, '90'],
+      ['Zoclo hoja fija', 62.8, 1, '90'],
+      ['Zoclo hoja móvil', 61, 1, '90'],
+    ]);
+    expect(Object.keys(p)).toEqual(expect.arrayContaining(['7847', '7848']));
+  });
+  it('con mosquitero: jamba 7862, riel 9272 y mosquitero 6533/6534', () => {
+    expect(Object.keys(piezas('3-corrediza', { mosquiteros: 1 }))).toEqual(expect.arrayContaining(['7862', '9272', '6533', '6534']));
+  });
+  it('OXXO: cercos al centro y adaptador OXXO; sin traslape entre las móviles', () => {
+    const p = piezas('3-oxxo', { width: 300, hojasFijas: 2, hojasMoviles: 2 });
+    expect(p['7828']).toEqual([['Adaptador OXXO', 116.4, 1, '90']]);
+    expect(p['7844']).toEqual([['Traslape', 116.4, 4, '90']]);
+    expect(p['7843']).toEqual([['Cerco', 116.4, 2, '90']]);
+    expect(p['8681']).toEqual([['Cerco fijo', 116.4, 2, '90']]);
+  });
+  it('el riel de 3" no admite OXX ni XXX', () => {
+    expect(calcularPrecio(getTipo('3-corrediza')!, { ...d, hojasMoviles: 2, orden: 'OXX' }).errores[0]).toMatch(/2 carriles/);
+    expect(calcularPrecio(getTipo('3-corrediza')!, { ...d, hojasMoviles: 2, orden: 'XOX' }).errores).toEqual([]);
+  });
+  it('fijo de 3": bolsas, escalonado, canal y junquillo', () => {
+    expect(Object.keys(piezas('3-fijo')).sort()).toEqual(['9112', '9114', '9135', '9136']);
   });
 });
 

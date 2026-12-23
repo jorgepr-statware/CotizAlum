@@ -90,3 +90,35 @@ export const PUERTA_ABATIBLE_2500: DescuentosPuertaBatiente = {
   vidrioAncho: 19.4,
   vidrioAlto: 27.2,
 };
+
+// ─────────────────────────── LÍNEA DE 3" (TRADICIONAL) ───────────────────────────
+// POR CONFIRMAR. Tomados de fragmentos del catálogo Perfiletto "Línea de 3"" (mismas claves que la lista):
+// la tabla completa no se pudo leer y los fragmentos no coinciden del todo. Ajústalos con tu tabla de taller.
+// La tabla es de 2 hojas (ancho/2); con más hojas se usa ancho ÷ hojas. Todo se corta a 90°.
+
+export interface DescuentosTradicional {
+  /** Cabezal y zoclo de una hoja fija: ancho ÷ hojas − esto. */
+  horizontalFija: number;
+  /** Cabezal y zoclo de una hoja móvil: ancho ÷ hojas − esto. */
+  horizontalMovil: number;
+  /** Cercos, traslapes y adaptador OXXO: alto − esto. */
+  vertical: number;
+  /** Vidrio de cada hoja: ancho ÷ hojas − esto. (Sin dato en el catálogo: aproximado.) */
+  vidrioAncho: number;
+  /** Vidrio: alto − esto. (Sin dato en el catálogo: aproximado.) */
+  vidrioAlto: number;
+}
+
+// Perfiletto, ventana: zoclo y cabezal hoja fija ancho/2 − 4.0, hoja móvil ancho/2 − 9.2; cerco y traslape altura − 3.6
+export const CORREDIZA_3: DescuentosTradicional = { horizontalFija: 4.0, horizontalMovil: 9.2, vertical: 3.6, vidrioAncho: 7, vidrioAlto: 11 };
+// Perfiletto, puerta: zoclo y cabezal hoja fija ancho/2 − 12.2, hoja móvil ancho/2 − 14.0; cerco y traslape altura − 3.6
+export const PUERTA_CORREDIZA_3: DescuentosTradicional = { horizontalFija: 12.2, horizontalMovil: 14.0, vertical: 3.6, vidrioAncho: 15, vidrioAlto: 20 };
+
+/** Fijo de 3": bolsas a la altura; escalonado y canal al ancho − esto; junquillo y vidrio. */
+export interface DescuentosFijoTradicional {
+  horizontal: number;
+  junquillo: number;
+  vidrio: number;
+}
+// Perfiletto: bolsa 9135 altura real, escalonado 9136 ancho − 9.0. Junquillo y vidrio aproximados.
+export const FIJO_3: DescuentosFijoTradicional = { horizontal: 9.0, junquillo: 9.0, vidrio: 8.0 };

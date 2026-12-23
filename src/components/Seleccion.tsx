@@ -10,7 +10,7 @@ export function SeleccionSerie({ onElegir }: { onElegir: (serieId: string) => vo
       <div className="grid-cards">
         {SERIES.map((s) => (
           <button key={s.id} className="card card-serie" onClick={() => onElegir(s.id)}>
-            <span className="serie-num">{s.nombre.replace(/\D/g, '')}</span>
+            <span className="serie-num">{s.numero ?? s.nombre.replace(/\D/g, '')}</span>
             <span className="card-titulo">{s.nombre}</span>
             <span className="card-desc">{s.descripcion}</span>
             <span className="card-meta">{s.tipos.length} tipos de producto</span>

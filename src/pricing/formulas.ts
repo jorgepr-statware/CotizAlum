@@ -342,3 +342,159 @@ export const puertaBatiente = (cfg: ConfigPuertaBatiente) => (d: DatosProducto, 
   out.pieza('Taquete', cfg.pijas);
   out.pieza('Escuadra Universal', 12, '4 hoja + 8 marco');
 };
+
+// ─────────────────────────── CORREDIZA TRADICIONAL (línea de 3") ───────────────────────────
+
+/**
+ * Corrediza de línea tradicional, armada con pija y todo cortado a 90°:
+ * - Marco: jamba arriba (ancho), riel abajo (ancho) y jambas a los lados (alto). Con mosquitero: jamba y riel con mosquitero.
+ * - Cada hoja: cabezal y zoclo (ancho ÷ hojas − descuento de fija o de móvil) y dos verticales (alto − descuento):
+ *   traslape donde se cruza con otra hoja, cerco del lado de la jamba (cerco fijo en las fijas,
+ *   cerco de ventana o de puerta en las móviles). Entre dos fijas juntas no hay traslape.
+ * - OXXO: las dos móviles del centro llevan cerco y un adaptador OXXO entre ellas.
+ * - El riel tiene 2 carriles (+1 para el mosquitero): no admite móviles juntas que necesiten un 3º (OXX, XXX).
+ */
+export interface ConfigTradicional {
+  perfiles: {
+    jamba: PerfilRef;
+    jambaMosquitero: PerfilRef;
+    riel: PerfilRef;
+    rielMosquitero: PerfilRef;
+    cabezal: PerfilRef;
+    zoclo: PerfilRef;
+    cercoFijo: PerfilRef;
+    cerco: PerfilRef;
+    traslape: PerfilRef;
+    adaptadorOxxo: PerfilRef;
+    mosquiteroHorizontal: PerfilRef;
+    mosquiteroVertical: PerfilRef;
+  };
+  descuentos: import('./descuentos').DescuentosTradicional;
+  herrajes: ConfigCorrediza['herrajes'];
+  partirRiel?: boolean;
+}
+
+export const corredizaTradicional = (cfg: ConfigTradicional, oxxo: boolean) => (d: DatosProducto, out: Desglose) => {
+  validarMedidas(d, out);
+  validarVidrio(d, out);
+  const fijas = num(d.hojasFijas);
+  const moviles = num(d.hojasMoviles);
+  const n = fijas + moviles;
+  if (moviles < 1) out.error('Debe haber al menos 1 hoja móvil.');
+  if (n < 2) out.error('Una corrediza necesita al menos 2 hojas.');
+  if (oxxo && moviles !== 2) out.error('La OXXO de 3" lleva 2 hojas móviles al centro.');
+  const mosquiteros = numMosquiteros(d);
+  if (mosquiteros > moviles) out.error('No puede haber más mosquiteros que hojas móviles.');
+  const orden = ordenHojas(d, oxxo);
+  if (!out.errores.length && carrilesCorrediza(orden, oxxo, 0) > 2)
+    out.error(`El riel de 3" tiene 2 carriles: ${orden} necesita ${carrilesCorrediza(orden, oxxo, 0)}. Separa las móviles con una fija (ej. XOX).`);
+  if (out.errores.length) return;
+
+  const { perfiles: P, descuentos: D, herrajes: H } = cfg;
+  const W = d.width;
+  const A = d.height;
+  const conMosq = mosquiteros > 0;
+
+  // Marco
+  const jamba = conMosq ? P.jambaMosquitero : P.jamba;
+  const riel = conMosq ? P.rielMosquitero : P.riel;
+  const tramos = (ref: PerfilRef) => (cfg.partirRiel === false ? 1 : tramosPara(ref, W));
+  const horizontal = (uso: string, ref: PerfilRef) => {
+    const t = tramos(ref);
+    return pieza(t > 1 ? `${uso} (tramo)` : uso, W / t, t, '90');
+  };
+  out.perfil(jamba, [horizontal('Jamba superior', jamba), pieza('Jamba lateral', A, 2, '90')], conMosq ? 'Jamba con mosquitero' : 'Marco');
+  out.perfil(riel, [horizontal('Riel', riel)], conMosq ? 'Riel con mosquitero' : undefined);
+
+  // Hojas
+  const base = W / n;
+  const anchoFija = base - D.horizontalFija;
+  const anchoMovil = base - D.horizontalMovil;
+  const alto = A - D.vertical;
+  const nf = [...orden].filter((c) => c === 'O').length;
+  const nm = n - nf;
+  const horizontales: PiezaPerfil[] = [];
+  if (nf) horizontales.push(pieza('Hoja fija', anchoFija, nf, '90'));
+  if (nm) horizontales.push(pieza('Hoja móvil', anchoMovil, nm, '90'));
+  const cabezales = horizontales.map((p) => ({ ...p, uso: `Cabezal ${p.uso.toLowerCase()}` }));
+  const zoclos = horizontales.map((p) => ({ ...p, uso: `Zoclo ${p.uso.toLowerCase()}` }));
+  // En la puerta el mismo perfil va arriba y abajo: un solo renglón
+  if (P.cabezal === P.zoclo) out.perfil(P.zoclo, [...cabezales, ...zoclos], 'Cabezal y zoclo');
+  else {
+    out.perfil(P.cabezal, cabezales);
+    out.perfil(P.zoclo, zoclos);
+  }
+
+  // Verticales de cada hoja: lado izquierdo y derecho
+  let cercosFijos = 0;
+  let cercos = 0;
+  let traslapes = 0;
+  const centro = oxxo ? orden.indexOf('XX') : -1;
+  for (let i = 0; i < n; i++) {
+    for (const lado of [-1, 1]) {
+      const j = i + lado;
+      const esFija = orden[i] === 'O';
+      if (j < 0 || j >= n) {
+        if (esFija) cercosFijos++;
+        else cercos++;
+      } else if (oxxo && Math.min(i, j) === centro) {
+        cercos++; // cruce central de la OXXO
+      } else if (esFija && orden[j] === 'O') {
+        cercosFijos++;
+      } else {
+        traslapes++;
+      }
+    }
+  }
+  if (cercosFijos) out.perfil(P.cercoFijo, [pieza('Cerco fijo', alto, cercosFijos, '90')]);
+  if (cercos) out.perfil(P.cerco, [pieza('Cerco', alto, cercos, '90')]);
+  if (traslapes) out.perfil(P.traslape, [pieza('Traslape', alto, traslapes, '90')]);
+  if (oxxo) out.perfil(P.adaptadorOxxo, [pieza('Adaptador OXXO', alto, 1, '90')], 'Cruce central');
+
+  // Vidrio
+  const vAncho = Math.max(0, base - D.vidrioAncho);
+  const vAlto = Math.max(0, A - D.vidrioAlto);
+  out.vidrio(String(d.vidrio), String(d.grosor), vAncho * vAlto * n);
+
+  // Mosquitero: del tamaño de la hoja móvil
+  if (conMosq) {
+    out.perfil(P.mosquiteroHorizontal, [pieza('Mosquitero horizontal', anchoMovil, 2 * mosquiteros, '90')], `${mosquiteros} mosquitero(s)`);
+    out.perfil(P.mosquiteroVertical, [pieza('Mosquitero vertical', alto, 2 * mosquiteros, '90')]);
+    out.area('Tela Mosquitera', anchoMovil * alto * mosquiteros);
+    out.pieza('Unero', mosquiteros);
+  }
+
+  // Aditamentos
+  out.pieza(H.carretilla, moviles * 2, '2 por hoja móvil');
+  out.metros('Vinil', 2 * (vAncho + vAlto) * n);
+  out.metros('Felpa', 2 * ((nf * anchoFija + nm * anchoMovil) + 2 * n * alto) + 2 * (W + A));
+  out.pieza('Pija', H.pijas);
+  out.pieza('Taquete', H.pijas);
+  out.pieza(H.cierre, moviles, '1 por hoja móvil');
+};
+
+/** Fijo de línea tradicional: bolsas a los lados, escalonado abajo y canal arriba; junquillo alrededor del vidrio. Todo a 90°. */
+export interface ConfigFijoTradicional {
+  perfiles: { bolsa: PerfilRef; escalonado: PerfilRef; canal: PerfilRef; junquillo: PerfilRef };
+  descuentos: import('./descuentos').DescuentosFijoTradicional;
+  pijas: number;
+}
+
+export const fijoTradicional = (cfg: ConfigFijoTradicional) => (d: DatosProducto, out: Desglose) => {
+  validarMedidas(d, out);
+  validarVidrio(d, out);
+  if (out.errores.length) return;
+  const { perfiles: P, descuentos: D } = cfg;
+  const W = d.width;
+  const A = d.height;
+  out.perfil(P.bolsa, [pieza('Bolsa lateral', A, 2, '90')]);
+  out.perfil(P.escalonado, [pieza('Escalonado inferior', W - D.horizontal, 1, '90')]);
+  out.perfil(P.canal, [pieza('Canal superior', W - D.horizontal, 1, '90')]);
+  out.perfil(P.junquillo, [pieza('Junquillo horizontal', W - D.junquillo, 2, '90'), pieza('Junquillo vertical', A - D.junquillo, 2, '90')]);
+  const vA = Math.max(0, W - D.vidrio);
+  const vH = Math.max(0, A - D.vidrio);
+  out.vidrio(String(d.vidrio), String(d.grosor), vA * vH);
+  out.metros('Vinil', 2 * (vA + vH));
+  out.pieza('Pija', cfg.pijas);
+  out.pieza('Taquete', cfg.pijas);
+};
