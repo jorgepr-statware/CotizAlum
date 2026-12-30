@@ -62,7 +62,7 @@
   {
     "id": "13",
     "nombre": "Bisagra",
-    "precio": 1
+    "precio": 25
   },
   {
     "id": "14",
@@ -87,6 +87,31 @@
   {
     "id": "18",
     "nombre": "Carretilla Puerta",
+    "precio": 110
+  },
+  {
+    "id": "19",
+    "nombre": "Chapa Doble Manija",
+    "precio": 328
+  },
+  {
+    "id": "20",
+    "nombre": "Operador de Brazo Largo",
+    "precio": 180
+  },
+  {
+    "id": "21",
+    "nombre": "Bisagra Eurovent",
+    "precio": 25
+  },
+  {
+    "id": "22",
+    "nombre": "Cierre Final",
+    "precio": 150
+  },
+  {
+    "id": "23",
+    "nombre": "Vinil Cola de Rata",
     "precio": 1
   }
 ]

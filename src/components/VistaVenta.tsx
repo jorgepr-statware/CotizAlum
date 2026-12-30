@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { costoCompra } from '../pricing/compra';
+import { costoCompra, costosConTiras } from '../pricing/compra';
 import { CONFIG_CORTES } from '../pricing/cortes';
 import { desglosarObra } from '../pricing/obra';
 import { getTipo, partesProducto } from '../pricing/catalog';
@@ -56,7 +56,21 @@ export function VistaVenta({ api, onVolver }: Props) {
   const desglose = useMemo(() => desglosarObra(actual.items, todas), [actual.items, todas]);
   const plan = usePlan(desglose.piezas, actual.cortes ?? CONFIG_CORTES);
   const compra = useMemo(() => (plan ? costoCompra(desglose, plan) : null), [desglose, plan]);
-  const totales = calcularVenta(actual.items, venta);
+  // Cobrar en tiras enteras: plan sin sobrantes de inventario (todo el aluminio como nuevo)
+  const cortes = actual.cortes ?? CONFIG_CORTES;
+  const conInventario = cortes.sobrantes.length > 0;
+  const tiras = venta.costoBase === 'tiras';
+  const cortesNuevos = useMemo(() => ({ ...cortes, sobrantes: [] }), [cortes]);
+  const planNuevo = usePlan(desglose.piezas, cortesNuevos, tiras && conInventario);
+  const compraNueva = useMemo(() => {
+    if (!tiras) return null;
+    if (!conInventario) return compra;
+    return planNuevo ? costoCompra(desglose, planNuevo) : null;
+  }, [tiras, conInventario, compra, planNuevo, desglose]);
+  const calculando = tiras && !compraNueva;
+  const items = useMemo(() => (compraNueva ? costosConTiras(actual.items, compraNueva) : actual.items), [compraNueva, actual.items]);
+  const totales = calcularVenta(items, venta);
+  const costoUsado = actual.items.reduce((s, i) => s + i.precioUnitario * i.cantidad, 0);
   const conPendientes = actual.items.filter((i) => i.pendientes > 0).length;
   const ajustados = Object.keys(venta.ajustes).filter((id) => actual.items.some((i) => i.id === id)).length;
 
@@ -76,7 +90,7 @@ export function VistaVenta({ api, onVolver }: Props) {
           <button className="btn" onClick={onVolver}>
             Volver
           </button>
-          <button className="btn btn-primario" onClick={() => imprimir(`Cotización ${venta.folio}${actual.nombre ? ` - ${actual.nombre}` : ''}`)}>
+          <button className="btn btn-primario" disabled={calculando} title={calculando ? 'Calculando el costo con tiras enteras…' : undefined} onClick={() => imprimir(`Cotización ${venta.folio}${actual.nombre ? ` - ${actual.nombre}` : ''}`)}>
             Imprimir / PDF
           </button>
         </div>
@@ -91,6 +105,13 @@ export function VistaVenta({ api, onVolver }: Props) {
         )}
 
         <div className="venta-config">
+          <label>
+            Costo sobre el que se cobra
+            <select aria-label="Costo sobre el que se cobra" value={venta.costoBase} onChange={(e) => actualizarVenta({ costoBase: e.target.value as 'usado' | 'tiras' })}>
+              <option value="usado">Material usado (por centímetro)</option>
+              <option value="tiras">Tiras enteras, todo nuevo</option>
+            </select>
+          </label>
           <label>
             Utilidad general sobre el costo (%)
             <Numero etiqueta="Utilidad general" valor={venta.utilidad} min={-100} max={1000} onCambiar={(utilidad) => actualizarVenta({ utilidad })} />
@@ -133,12 +154,19 @@ export function VistaVenta({ api, onVolver }: Props) {
           </label>
         </div>
 
+        {tiras && (
+          <p className="muted small venta-nota">
+            {compraNueva
+              ? `Costo con todo el aluminio en tiras enteras nuevas${conInventario ? ' (sin usar sobrantes del inventario)' : ''}: ${formatoMoneda(compraNueva.merma)} de merma repartida según el aluminio de cada ventana. Las de precio fijo no cambian.`
+              : 'Calculando el costo con tiras enteras…'}
+            {compraNueva?.incompleto && ' Hay perfiles sin precio: el costo está incompleto.'}
+          </p>
+        )}
+
         {venta.extra > 0 && (
           <p className={totales.piezasConExtra > 0 ? 'muted small venta-nota' : 'aviso'}>
             {totales.piezasConExtra > 0
-              ? `El extra de ${formatoMoneda(venta.extra)} se reparte entre ${totales.piezasConExtra} pieza(s) sin precio fijo: ${formatoMoneda(venta.extra / totales.piezasConExtra)} por pieza, ya incluido en "Venta c/u". No se ve por separado en el PDF.${
-                  Math.abs(totales.extra - venta.extra) >= 0.01 ? ` Por el redondeo a centavos quedan ${formatoMoneda(totales.extra)}.` : ''
-                }`
+              ? `El extra de ${formatoMoneda(venta.extra)} se reparte entre ${totales.piezasConExtra} pieza(s) sin precio fijo: ${formatoMoneda(venta.extra / totales.piezasConExtra)} por pieza, sumado al costo antes de la utilidad. No se ve por separado en el PDF.`
               : 'Todas las ventanas tienen precio fijo: el extra no se reparte en ninguna.'}
           </p>
         )}
@@ -183,7 +211,8 @@ export function VistaVenta({ api, onVolver }: Props) {
                     </td>
                     <td className="num">{i.cantidad}</td>
                     <td className="num">
-                      {formatoMoneda(i.precioUnitario)}
+                      {formatoMoneda(l.costo + l.extra)}
+                      {l.extra > 0 && <small className="muted venta-sub">incluye {formatoMoneda(l.extra)} de mano de obra</small>}
                       {i.pendientes > 0 && <span className="badge">pendiente</span>}
                     </td>
                     <td>
@@ -191,7 +220,7 @@ export function VistaVenta({ api, onVolver }: Props) {
                         <select
                           aria-label={`Cómo se calcula el precio de V${n + 1}`}
                           value={ajuste.modo}
-                          onChange={(e) => cambiarModo(i.id, e.target.value as AjusteVenta['modo'], i.precioUnitario, l.unitario)}
+                          onChange={(e) => cambiarModo(i.id, e.target.value as AjusteVenta['modo'], l.costo + l.extra, l.unitario)}
                         >
                           <option value="general">Utilidad general</option>
                           <option value="porcentaje">% propio</option>
@@ -207,7 +236,6 @@ export function VistaVenta({ api, onVolver }: Props) {
                     </td>
                     <td className="num">
                       <strong>{formatoMoneda(l.unitario)}</strong>
-                      {l.extra > 0 && <small className="muted venta-sub">incluye {formatoMoneda(l.extra)} extra</small>}
                     </td>
                     <td className={`num ${l.utilidadReal !== null && l.utilidadReal < 0 ? 'texto-rojo' : ''}`}>{pct(l.utilidadReal)}</td>
                     <td className="num">{formatoMoneda(l.importe)}</td>
@@ -221,9 +249,9 @@ export function VistaVenta({ api, onVolver }: Props) {
 
         <dl className="resumen-plan venta-resumen">
           <div>
-            <dt>Costo de material</dt>
+            <dt>Costo de material{tiras ? ' (tiras enteras)' : ''}</dt>
             <dd>{formatoMoneda(totales.costo)}</dd>
-            {totales.extra > 0 && <small className="muted">+ {formatoMoneda(totales.extra)} de extra oculto</small>}
+            {totales.extra > 0 && <small className="muted">+ {formatoMoneda(totales.extra)} de mano de obra (extra oculto)</small>}
           </div>
           <div>
             <dt>Utilidad{totales.descuento > 0 ? ' (ya con descuento)' : ''}</dt>
@@ -251,12 +279,12 @@ export function VistaVenta({ api, onVolver }: Props) {
           <summary>
             Costo comprando tiras enteras: <strong>{compra ? formatoMoneda(compra.totalCompra) : 'calculando…'}</strong>
             {compra && compra.merma > 0 && <span className="muted"> ({formatoMoneda(compra.merma)} de merma en perfiles)</span>}
-            <span className="muted small"> · solo informativo, no sale en el PDF</span>
+            <span className="muted small"> · {tiras && conInventario ? 'usando los sobrantes del inventario' : 'solo informativo'}, no sale en el PDF</span>
           </summary>
           <CostoCompraResumen c={compra} titulo="Detalle" />
-          {compra && Math.abs(compra.totalLineal - totales.costo) >= 1 && (
+          {compra && Math.abs(compra.totalLineal - costoUsado) >= 1 && (
             <p className="aviso">
-              Este detalle usa los precios actuales y la cotización se calculó con otros ({formatoMoneda(totales.costo)}). Usa «Recalcular precios» para igualarlos.
+              Este detalle usa los precios actuales y la cotización se calculó con otros ({formatoMoneda(costoUsado)}). Usa «Recalcular precios» para igualarlos.
             </p>
           )}
         </details>

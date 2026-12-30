@@ -96,29 +96,126 @@ export const PUERTA_ABATIBLE_2500: DescuentosPuertaBatiente = {
 // la tabla completa no se pudo leer y los fragmentos no coinciden del todo. Ajústalos con tu tabla de taller.
 // La tabla es de 2 hojas (ancho/2); con más hojas se usa ancho ÷ hojas. Todo se corta a 90°.
 
+/**
+ * Corredizas de 3" (del taller, 30 dic 2026). Ventana y puerta usan los mismos perfiles (de puerta).
+ * Marco: jamba c/mosq arriba y riel s/mosq abajo sin descuento; jambas s/mosq a los lados: alto − jambaLateral.
+ * Hoja: cabezal y zoclo ancho ÷ hojas − horizontal; cerco y traslape alto − verticalFija / verticalMovil.
+ * Mosquitero: horizontal ancho ÷ hojas + mosquiteroHorizontalMas; vertical alto − mosquiteroVertical.
+ */
 export interface DescuentosTradicional {
-  /** Cabezal y zoclo de una hoja fija: ancho ÷ hojas − esto. */
-  horizontalFija: number;
-  /** Cabezal y zoclo de una hoja móvil: ancho ÷ hojas − esto. */
-  horizontalMovil: number;
-  /** Cercos, traslapes y adaptador OXXO: alto − esto. */
-  vertical: number;
-  /** Vidrio de cada hoja: ancho ÷ hojas − esto. (Sin dato en el catálogo: aproximado.) */
+  jambaLateral: number;
+  horizontal: number;
+  verticalFija: number;
+  verticalMovil: number;
+  mosquiteroHorizontalMas: number;
+  mosquiteroVertical: number;
+  /** Vidrio aproximado (por confirmar): ancho ÷ hojas − esto, alto − esto. */
   vidrioAncho: number;
-  /** Vidrio: alto − esto. (Sin dato en el catálogo: aproximado.) */
   vidrioAlto: number;
 }
+const CORREDIZA_3_TALLER = { jambaLateral: 2.6, horizontal: 9.2, verticalFija: 3, verticalMovil: 4, mosquiteroHorizontalMas: 1, mosquiteroVertical: 1.8 };
+export const CORREDIZA_3: DescuentosTradicional = { ...CORREDIZA_3_TALLER, vidrioAncho: 7, vidrioAlto: 11 };
+export const PUERTA_CORREDIZA_3: DescuentosTradicional = { ...CORREDIZA_3_TALLER, vidrioAncho: 15, vidrioAlto: 20 };
 
-// Perfiletto, ventana: zoclo y cabezal hoja fija ancho/2 − 4.0, hoja móvil ancho/2 − 9.2; cerco y traslape altura − 3.6
-export const CORREDIZA_3: DescuentosTradicional = { horizontalFija: 4.0, horizontalMovil: 9.2, vertical: 3.6, vidrioAncho: 7, vidrioAlto: 11 };
-// Perfiletto, puerta: zoclo y cabezal hoja fija ancho/2 − 12.2, hoja móvil ancho/2 − 14.0; cerco y traslape altura − 3.6
-export const PUERTA_CORREDIZA_3: DescuentosTradicional = { horizontalFija: 12.2, horizontalMovil: 14.0, vertical: 3.6, vidrioAncho: 15, vidrioAlto: 20 };
-
-/** Fijo de 3": bolsas a la altura; escalonado y canal al ancho − esto; junquillo y vidrio. */
+/** Fijo de 3": escalonado en los 4 lados a la medida completa, junquillo y vidrio. */
 export interface DescuentosFijoTradicional {
-  horizontal: number;
-  junquillo: number;
+  /** Junquillos horizontales: ancho − esto. */
+  junquilloHorizontal: number;
+  /** Junquillos verticales: alto − esto. */
+  junquilloVertical: number;
+  /** Vidrio: ancho y alto − esto. (Aproximado, por confirmar.) */
   vidrio: number;
 }
-// Perfiletto: bolsa 9135 altura real, escalonado 9136 ancho − 9.0. Junquillo y vidrio aproximados.
-export const FIJO_3: DescuentosFijoTradicional = { horizontal: 9.0, junquillo: 9.0, vidrio: 8.0 };
+// Del taller: escalonado 9136 sin descuento; junquillo 9112 horizontales − 5.8 y verticales − 9.0
+export const FIJO_3: DescuentosFijoTradicional = { junquilloHorizontal: 5.8, junquilloVertical: 9.0, vidrio: 8.0 };
+
+// ─────────────────────── PUERTAS BATIENTES TRADICIONALES Y PROYECCIÓN S-35 ───────────────────────
+// Del taller (30 dic 2026): todo a 90° en las puertas, 45° en la S-35. DESCUENTOS PENDIENTES: todos en 0 por ahora.
+
+/** Puerta batiente tradicional (1750 y abatible de 3"), de una hoja. */
+export interface DescuentosPuertaTradicional {
+  /** Marco a los lados: alto − esto (el de arriba va al ancho completo). */
+  marcoLateral: number;
+  /** Cercos de la hoja: alto − esto. */
+  cerco: number;
+  /** Cabezal y zoclo: ancho − esto. */
+  horizontal: number;
+  /** Intermedio horizontal: ancho − esto. */
+  intermedioHorizontal: number;
+  /** Intermedio vertical: alto − esto. */
+  intermedioVertical: number;
+  /** Junquillos (si lleva): horizontales ancho del vidrio − esto, verticales alto del vidrio − esto. */
+  junquilloHorizontal: number;
+  junquilloVertical: number;
+  /** Vidrio: ancho − esto, alto − esto (total de la hoja, antes de partirlo por el intermedio). */
+  vidrioAncho: number;
+  vidrioAlto: number;
+  /** Altura del intermedio horizontal desde el piso (cm). */
+  alturaIntermedio: number;
+}
+const PUERTA_PENDIENTE: DescuentosPuertaTradicional = {
+  marcoLateral: 0,
+  cerco: 0,
+  horizontal: 0,
+  intermedioHorizontal: 0,
+  intermedioVertical: 0,
+  junquilloHorizontal: 0,
+  junquilloVertical: 0,
+  vidrioAncho: 0,
+  vidrioAlto: 0,
+  alturaIntermedio: 100,
+};
+export const PUERTA_1750: DescuentosPuertaTradicional = { ...PUERTA_PENDIENTE };
+export const PUERTA_ABATIBLE_3: DescuentosPuertaTradicional = { ...PUERTA_PENDIENTE };
+
+/** Proyección S-35: contramarco y marco colonial en los 4 lados, a 45°. */
+export interface DescuentosProyeccionS35 {
+  /** Contramarco: ancho y alto − esto. */
+  contramarco: number;
+  /** Marco colonial (la hoja): ancho y alto − esto. */
+  marco: number;
+  vidrioAncho: number;
+  vidrioAlto: number;
+  /** Mosquitero: solera 5173 y tela, ancho y alto − esto. */
+  mosquitero: number;
+}
+export const PROYECCION_S35: DescuentosProyeccionS35 = { contramarco: 0, marco: 5, vidrioAncho: 4.5, vidrioAlto: 4.5, mosquitero: 4 };
+
+// ─────────────────────────────── SERIE 3800 (Euroalum) ───────────────────────────────
+// Indalum, Línea Euroalum, Serie 3800 (págs. 35-38), en cm. H = ancho, V = alto. Todo a 90°, salvo mosquitero.
+//   Ventana doble: riel H−2.5 (2), jamba V (2), zoclo y cabezal (H−10.2)/2 (4), cerco V−6.8, traslape V−6.8,
+//   vidrio (H−19.8)/2 × V−19.1. Puerta doble: zoclo y cabezal (H−9.3)/2, cerco y traslape V−6.8, vidrio (H−25.4)/2 × V−22.8.
+//   Puerta triple: riel triple H−2.5, jamba triple V, vidrio (H−31.6)/3 × V−22.8.
+//   Mosquitero (ventana doble): cabezal mosquitero H, guía H (45°) y V−5.5 (45°-90°), hoja mosquitero (H+3.5)/2 y V−5.2 (45°).
+// Con otras cantidades de hojas se extrapola: el vidrio pierde 6.2 cm más por cada hoja (25.4 → 31.6 de 2 a 3 hojas)
+// y la hoja guarda con el vidrio la misma diferencia que en la de 2 hojas.
+export interface DescuentosCorrediza3800 {
+  /** Rieles de arriba y abajo: ancho − esto. */
+  riel: number;
+  /** Zoclo y cabezal con 2 hojas: (ancho − esto) / 2. */
+  horizontal2: number;
+  /** Cercos, traslapes y adaptador OXXO: alto − esto. */
+  vertical: number;
+  /** Vidrio con 2 hojas: (ancho − esto) / 2. */
+  vidrioAncho2: number;
+  /** Lo que el vidrio pierde de más por cada hoja después de 2. */
+  vidrioPorHoja: number;
+  vidrioAlto: number;
+  /** Guía de mosquitero (verticales): alto − esto. */
+  guiaMosquitero: number;
+  /** Hoja mosquitero: ancho ÷ hojas + esto; alto − mosquiteroAlto. */
+  mosquiteroAnchoMas: number;
+  mosquiteroAlto: number;
+}
+export const CORREDIZA_3800: DescuentosCorrediza3800 = {
+  riel: 2.5,
+  horizontal2: 10.2,
+  vertical: 6.8,
+  vidrioAncho2: 19.8,
+  vidrioPorHoja: 6.2,
+  vidrioAlto: 19.1,
+  guiaMosquitero: 5.5,
+  mosquiteroAnchoMas: 1.75,
+  mosquiteroAlto: 5.2,
+};
+export const PUERTA_CORREDIZA_3800: DescuentosCorrediza3800 = { ...CORREDIZA_3800, horizontal2: 9.3, vidrioAncho2: 25.4, vidrioAlto: 22.8 };

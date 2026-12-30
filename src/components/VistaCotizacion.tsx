@@ -109,6 +109,11 @@ export function VistaCotizacion({ api, onAgregar, onEditar, onDespiece, onVenta 
                       {formatoMedida(i.width)} × {formatoMedida(i.height)} · {formatoMoneda(i.precioUnitario)} c/u
                     </span>
                     {i.pendientes > 0 && <span className="badge">{i.pendientes} precio(s) pendiente(s)</span>}
+                    {i.avisos?.length ? (
+                      <span className="badge" title={i.avisos.join('\n')}>
+                        fórmula pendiente
+                      </span>
+                    ) : null}
                   </div>
                   <div className="item-cant">
                     <button onClick={() => api.cambiarCantidad(i.id, i.cantidad - 1)} disabled={i.cantidad <= 1} aria-label="Menos">

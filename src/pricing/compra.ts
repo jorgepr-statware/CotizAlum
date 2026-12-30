@@ -9,7 +9,8 @@
  * - Piezas que no caben en ninguna tira se cobran a su largo, como en el cálculo lineal.
  */
 import type { PlanCortes } from './cortes';
-import type { DesgloseObra } from './obra';
+import { calcularPrecio, getTipo } from './catalog';
+import type { DesgloseObra, ProductoObra } from './obra';
 
 export interface CostoPerfil {
   perfil: string;
@@ -76,4 +77,27 @@ export const costoCompra = (desglose: DesgloseObra, plan: PlanCortes): CostoComp
     totalCompra: r2(perfilesCompra + otros),
     incompleto,
   };
+};
+
+/**
+ * Costo unitario de cada producto si se cobra el aluminio en tiras enteras.
+ * La merma de la obra (perfilesCompra − perfilesLineal) se reparte según el aluminio
+ * que usa cada producto (costo de perfiles × cantidad). Vidrio y aditamentos no cambian.
+ * `compra` debe venir de un plan sin sobrantes de inventario: todo el aluminio como nuevo.
+ * Productos que ya no se pueden calcular se quedan con su costo.
+ */
+export const costosConTiras = <T extends ProductoObra & { precioUnitario: number }>(items: T[], compra: CostoCompra): T[] => {
+  const perfiles = items.map((p) => {
+    const tipo = getTipo(p.tipoId);
+    const r = tipo && calcularPrecio(tipo, { ...p.datos, width: p.width, height: p.height });
+    if (!r || r.errores.length) return 0;
+    return r.lineas.filter((l) => l.tipo === 'perfil').reduce((s, l) => s + l.importe, 0) * p.cantidad;
+  });
+  const total = perfiles.reduce((s, x) => s + x, 0);
+  const merma = Math.max(0, compra.merma);
+  return items.map((p, i) => {
+    if (!total || !perfiles[i] || p.cantidad <= 0) return p;
+    const parte = (merma * perfiles[i]) / total / p.cantidad;
+    return { ...p, precioUnitario: r2(p.precioUnitario + parte) };
+  });
 };

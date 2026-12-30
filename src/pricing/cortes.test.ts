@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CONFIG_CORTES, perdidaPorCorte, planearCortes, type ConfigCortes, type PlanCortes } from './cortes';
 import { desglosarObra, type PiezaCorte, type ProductoObra } from './obra';
 import { calcularPrecio, getTipo } from './catalog';
-import { costoCompra } from './compra';
+import { costoCompra, costosConTiras } from './compra';
 
 const pz = (largo: number, cantidad: number, extra: Partial<PiezaCorte> = {}): PiezaCorte => ({
   perfil: 'P', color: 'negro', ventana: 'V1', uso: 'x', corte: '90', largo, cantidad, ...extra,
@@ -201,5 +201,23 @@ describe('costo con perfiles comprados', () => {
     const c = costoCompra(d, planearCortes(d.piezas, cfg({ sobrantes: [s] }))).perfiles.find((p) => p.perfil === marco.concepto)!;
     expect(c.comprado).toBe(0);
     expect(c.sobrantes).toBeCloseTo(650 * (marco.importe / marco.cantidad), 6);
+  });
+
+  it('cobrar en tiras enteras: la merma se reparte según el aluminio de cada ventana', () => {
+    const items = OBRA.map((p) => {
+      const r = calcularPrecio(getTipo(p.tipoId)!, { ...p.datos, width: p.width, height: p.height });
+      return { ...p, precioUnitario: r.total };
+    });
+    const d = desglosarObra(items, TODAS);
+    const c = costoCompra(d, planearCortes(d.piezas, cfg()));
+    const con = costosConTiras(items, c);
+    const suma = (xs: typeof items) => xs.reduce((s, i) => s + i.precioUnitario * i.cantidad, 0);
+    expect(suma(con) - suma(items)).toBeCloseTo(c.merma, 0);
+    con.forEach((x, i) => expect(x.precioUnitario).toBeGreaterThanOrEqual(items[i].precioUnitario));
+    // proporcional al aluminio de cada una
+    const alu = (p: (typeof items)[number]) =>
+      calcularPrecio(getTipo(p.tipoId)!, { ...p.datos, width: p.width, height: p.height }).lineas.filter((l) => l.tipo === 'perfil').reduce((s, l) => s + l.importe, 0);
+    const [a, b] = [0, 1].map((i) => (con[i].precioUnitario - items[i].precioUnitario) / alu(items[i]));
+    expect(a).toBeCloseTo(b, 2);
   });
 });

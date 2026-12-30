@@ -306,3 +306,19 @@ input[aria-invalid='true'] { border-color: var(--danger); }
   .resumen-plan > div { padding: 6px 10px; }
   .resumen-plan dd { font-size: 13pt; }
 }
+
+/* Ventana compuesta: módulos */
+.modulos .modulo { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px 2px; margin-bottom: 12px; background: var(--bg); }
+.modulo-cabeza { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.btn-chico { padding: 2px 9px; min-height: 0; font-size: 0.9rem; }
+.modulos > .btn { margin-bottom: 10px; }
+.modulo-alto { display: flex; align-items: flex-end; gap: 16px; }
+.modulo-alto > label:first-child { flex: 0 0 160px; }
+.modulo-alto .label-check { padding-bottom: 12px; white-space: nowrap; }
+.modulo-alto .label-check input { width: auto; }
+.tableros { margin-bottom: 12px; }
+.tableros-titulo { display: block; font-weight: 600; margin-bottom: 6px; }
+.tablero { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.tablero select { width: auto; }
+.tablero input { width: 90px; }
+.tablero .label-inline { margin: 0; }
