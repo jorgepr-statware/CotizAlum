@@ -65,7 +65,7 @@ export const desglosarObra = (productos: ProductoObra[], seleccion: ReadonlySet<
     }
     total += r.total * p.cantidad;
     for (const l of r.lineas) {
-      const color = l.tipo === 'perfil' ? colorDe(p) : undefined;
+      const color = l.tipo === 'perfil' ? (l.color ?? colorDe(p)) : undefined;
       const k = [l.tipo, l.concepto, l.unidad, color ?? ''].join('|');
       const previa = lineas.get(k);
       if (previa) {

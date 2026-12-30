@@ -59,18 +59,18 @@ describe('extra oculto y descuento', () => {
     { id: 'b', precioUnitario: 500, cantidad: 4 },
     { id: 'c', precioUnitario: 800, cantidad: 2 },
   ];
-  it('se reparte por pieza entre las que no tienen precio fijo, después de la utilidad', () => {
+  it('se reparte por pieza entre las que no tienen precio fijo y se suma al costo antes de la utilidad', () => {
     const t = calcularVenta(items, { ...ventaInicial(), utilidad: 30, extra: 10000, ajustes: { c: { modo: 'fijo', precio: 900 } } });
     expect(t.piezasConExtra).toBe(10);
-    expect(t.lineas.map((l) => l.unitario)).toEqual([1300 + 1000, 650 + 1000, 900]);
+    expect(t.lineas.map((l) => l.unitario)).toEqual([(1000 + 1000) * 1.3, (500 + 1000) * 1.3, 900]);
     expect(t.extra).toBe(10000);
-    expect(t.subtotal).toBe(6 * 2300 + 4 * 1650 + 2 * 900);
-    // la utilidad no cuenta el extra
+    expect(t.subtotal).toBe(6 * 2600 + 4 * 1950 + 2 * 900);
+    // la utilidad es sobre costo + extra
     expect(t.lineas[0].utilidadReal).toBeCloseTo(30, 6);
   });
-  it('el % propio también recibe extra', () => {
+  it('el % propio también recibe extra antes de su %', () => {
     const t = calcularVenta(items, { ...ventaInicial(), extra: 1200, ajustes: { b: { modo: 'porcentaje', valor: 10 } } });
-    expect(t.lineas[1].unitario).toBe(550 + 100);
+    expect(t.lineas[1].unitario).toBe(660);
   });
   it('si todo tiene precio fijo, no se reparte', () => {
     const fijos = Object.fromEntries(items.map((i) => [i.id, { modo: 'fijo' as const, precio: 100 }]));
@@ -94,7 +94,7 @@ describe('extra oculto y descuento', () => {
   });
   it('utilidad de la obra descuenta costo, extra y descuento', () => {
     const t = calcularVenta(items, { ...ventaInicial(), utilidad: 50, extra: 1000, descuento: { modo: 'monto', valor: 400 } });
-    expect(t.utilidad).toBe(9600 * 1.5 + 1000 - 400 - 9600 - 1000);
+    expect(t.utilidad).toBe((9600 + 1000) * 1.5 - 400 - 9600 - 1000);
   });
 });
 

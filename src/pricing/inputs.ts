@@ -1,5 +1,5 @@
 /** Inputs reutilizables entre tipos de producto. */
-import { ordenesPosibles } from './formulas';
+import { conDuela, conVidrio, ordenesPosibles } from './formulas';
 import { getColores, getGrosoresVidrio, getTiposVidrio } from './prices';
 import type { InputField } from './types';
 
@@ -55,4 +55,51 @@ export const inputOrdenHojas = (): InputField => ({
 export const inputsHojasCorrediza = (fijas: { def: number; min: number; max: number }, moviles: { def: number; min: number; max: number }): InputField[] => [
   { id: 'hojasFijas', label: 'Hojas fijas', type: 'stepper', defaultValue: fijas.def, min: fijas.min, max: fijas.max },
   { id: 'hojasMoviles', label: 'Hojas móviles', type: 'stepper', defaultValue: moviles.def, min: moviles.min, max: moviles.max },
+];
+
+const sinMedidas = (v: Record<string, unknown>) => ({ ...v, width: 0, height: 0 });
+
+/** Puerta por tableros (1750 y abatible de 3"): tipo, tableros especiales, duela, lado de la chapa y vidrio. */
+export const inputsPuerta = (): InputField[] => [
+  {
+    id: 'tipoPuerta',
+    label: 'Tipo de puerta',
+    type: 'select',
+    primeraPorDefecto: true,
+    options: [
+      { label: 'Puerta de vidrio', value: 'vidrio' },
+      { label: 'Puerta de duela', value: 'duela' },
+      { label: 'Puerta vidrio/duela (duela abajo hasta 1 m)', value: 'vidrio-duela' },
+      { label: 'Puerta vidrio/vidrio (intermedio a 1 m)', value: 'vidrio-vidrio' },
+      { label: 'Especial: tableros a mano', value: 'especial' },
+    ],
+  },
+  {
+    id: 'tableros',
+    label: 'Tableros, de abajo hacia arriba',
+    type: 'tableros',
+    visible: (v) => v.tipoPuerta === 'especial',
+  },
+  {
+    id: 'duelaCaras',
+    label: 'Duela',
+    type: 'select',
+    primeraPorDefecto: true,
+    options: [
+      { label: 'A 1 cara (duela lisa)', value: '1' },
+      { label: 'A 2 caras (duela doble vista)', value: '2' },
+    ],
+    visible: (v) => conDuela(sinMedidas(v)),
+  },
+  {
+    id: 'ladoChapa',
+    label: 'Lado de la chapa (visto de frente)',
+    type: 'select',
+    primeraPorDefecto: true,
+    options: [
+      { label: 'Derecha', value: 'derecha' },
+      { label: 'Izquierda', value: 'izquierda' },
+    ],
+  },
+  ...inputsVidrio().map((i) => ({ ...i, visible: (v: Record<string, unknown>) => conVidrio(sinMedidas(v)) })),
 ];

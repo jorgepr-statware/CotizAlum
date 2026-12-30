@@ -13,7 +13,7 @@ export function SeleccionSerie({ onElegir }: { onElegir: (serieId: string) => vo
             <span className="serie-num">{s.numero ?? s.nombre.replace(/\D/g, '')}</span>
             <span className="card-titulo">{s.nombre}</span>
             <span className="card-desc">{s.descripcion}</span>
-            <span className="card-meta">{s.tipos.length} tipos de producto</span>
+            <span className="card-meta">{s.tipos.length} {s.tipos.length === 1 ? 'tipo' : 'tipos'} de producto</span>
           </button>
         ))}
       </div>

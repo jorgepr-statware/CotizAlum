@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
 import { calcularPrecio, getSerie, getTipo, resolverOpciones, valoresIniciales } from '../pricing/catalog';
-import type { InputField } from '../pricing/types';
+import { lateralDe } from '../pricing/bandera';
+import { altosModulos, modulosDe } from '../pricing/compuesta';
+import { TABLEROS_ESPECIAL, type Tablero } from '../pricing/formulas';
+import type { InputField, Lateral, Modulo, TipoProducto } from '../pricing/types';
 import { construirItem, formatoMoneda, type ItemCotizacion } from '../state/useCotizacion';
 import { IconoProducto } from './IconoProducto';
 
@@ -23,6 +26,214 @@ function Stepper({ value, min = 0, max = 99, onChange, label }: { value: number;
         +
       </button>
     </div>
+  );
+}
+
+/** Aplica un cambio y limpia las listas que dependen de otros campos (grosor, orden de hojas) si su valor ya no existe. */
+const aplicarCambio = (inputs: InputField[], prev: Record<string, unknown>, input: InputField, v: unknown) => {
+  const next = { ...prev, [input.id]: v };
+  for (const otro of inputs) {
+    if (otro === input || otro.type !== 'select' || typeof otro.options !== 'function' || next[otro.id] === undefined) continue;
+    const ops = resolverOpciones(otro, next);
+    if (!ops.some((o) => o.value === next[otro.id])) next[otro.id] = !otro.primeraPorDefecto && ops.length === 1 ? ops[0].value : undefined;
+  }
+  return next;
+};
+
+/** Un campo de opciones: select, stepper o casilla. */
+function Campo({ input, valores, onCambiar }: { input: InputField; valores: Record<string, unknown>; onCambiar: (v: unknown) => void }) {
+  const v = valores[input.id];
+  if (input.visible && !input.visible(valores)) return null;
+  if (input.type === 'modulos' || input.type === 'lateral') return null;
+  if (input.type === 'tableros') return <EditorTableros input={input} tableros={Array.isArray(v) ? (v as Tablero[]) : []} onCambiar={onCambiar} />;
+  if (input.type === 'select') {
+    const ops = resolverOpciones(input, valores);
+    return (
+      <label>
+        {input.label}
+        <select value={v === undefined ? (input.primeraPorDefecto ? (ops[0]?.value ?? '') : '') : String(v)} onChange={(e) => onCambiar(e.target.value || undefined)}>
+          {!input.primeraPorDefecto && <option value="">Selecciona…</option>}
+          {ops.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  }
+  if (input.type === 'stepper') {
+    return (
+      <label className="label-inline">
+        {input.label}
+        <Stepper value={Number(v ?? input.defaultValue ?? 0)} min={input.min} max={input.max} onChange={(n) => onCambiar(n)} label={input.label} />
+      </label>
+    );
+  }
+  return (
+    <label className="label-check">
+      <input type="checkbox" checked={v === true} onChange={(e) => onCambiar(e.target.checked)} />
+      {input.label}
+    </label>
+  );
+}
+
+/** Tableros de una puerta especial, de abajo hacia arriba. El de arriba toma lo que sobra. */
+function EditorTableros({ input, tableros, onCambiar }: { input: InputField; tableros: Tablero[]; onCambiar: (t: Tablero[]) => void }) {
+  const lista: Tablero[] = tableros.length ? tableros : TABLEROS_ESPECIAL;
+  const cambiar = (i: number, t: Tablero) => onCambiar(lista.map((x, j) => (j === i ? t : x)));
+  return (
+    <div className="tableros">
+      <span className="tableros-titulo">{input.label}</span>
+      {lista.map((t, i) => (
+        <div key={i} className="tablero">
+          <strong>{i + 1}</strong>
+          <select aria-label={`Tablero ${i + 1}`} value={t.tipo} onChange={(e) => cambiar(i, { ...t, tipo: e.target.value as Tablero['tipo'] })}>
+            <option value="vidrio">Vidrio</option>
+            <option value="duela">Duela</option>
+          </select>
+          {i < lista.length - 1 ? (
+            <label className="label-inline">
+              Alto (cm)
+              <input type="number" inputMode="decimal" min={1} value={t.alto || ''} onChange={(e) => cambiar(i, { ...t, alto: parseFloat(e.target.value) || 0 })} />
+            </label>
+          ) : (
+            <span className="muted">el alto restante</span>
+          )}
+          <button type="button" className="btn btn-chico" onClick={() => onCambiar(lista.filter((_, j) => j !== i))} disabled={lista.length <= 1} aria-label={`Quitar tablero ${i + 1}`}>
+            ✕
+          </button>
+        </div>
+      ))}
+      <button type="button" className="btn btn-chico" onClick={() => onCambiar([...lista.slice(0, -1), { ...lista[lista.length - 1], alto: lista[lista.length - 1].alto || 50 }, { tipo: 'vidrio', alto: 0 }])}>
+        + Agregar tablero arriba
+      </button>
+    </div>
+  );
+}
+
+/** Fijo o ventana al lado de una puerta bandera. */
+function EditorLateral({ input, lateral, recordados, onCambiar }: { input: InputField; lateral?: Lateral; recordados: Record<string, unknown>; onCambiar: (l: Lateral) => void }) {
+  const tipos: TipoProducto[] = input.tiposModulo?.() ?? [];
+  const t = tipos.find((x) => x.id === lateral?.tipoId);
+  const elegir = (tipoId: string) => {
+    const nuevo = tipos.find((x) => x.id === tipoId)!;
+    const datos = valoresIniciales(nuevo, { ...recordados, ...(lateral ? { vidrio: lateral.datos.vidrio, grosor: lateral.datos.grosor } : {}) });
+    delete datos.color;
+    onCambiar({ tipoId, ancho: lateral?.ancho ?? 60, datos });
+  };
+  return (
+    <fieldset className="modulos">
+      <legend>{input.label}</legend>
+      <div className="modulo">
+        <label>
+          Tipo
+          <select value={lateral?.tipoId ?? ''} onChange={(e) => elegir(e.target.value)}>
+            {!lateral && <option value="">Selecciona…</option>}
+            {tipos.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.nombre} · {getSerie(x.serieId)?.nombre}
+              </option>
+            ))}
+          </select>
+        </label>
+        {lateral && (
+          <>
+            <label>
+              Ancho (cm); la puerta toma el resto
+              <input type="number" inputMode="decimal" min={1} value={lateral.ancho || ''} onChange={(e) => onCambiar({ ...lateral, ancho: parseFloat(e.target.value) || 0 })} />
+            </label>
+            {t?.inputs
+              .filter((x) => x.id !== 'color')
+              .map((x) => (
+                <Campo key={x.id} input={x} valores={lateral.datos} onCambiar={(v) => onCambiar({ ...lateral, datos: aplicarCambio(t.inputs, lateral.datos, x, v) })} />
+              ))}
+          </>
+        )}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Módulos de una ventana compuesta, de abajo hacia arriba. */
+function EditorModulos({ input, modulos, alto, recordados, onCambiar }: { input: InputField; modulos: Modulo[]; alto: number; recordados: Record<string, unknown>; onCambiar: (m: Modulo[]) => void }) {
+  const tipos: TipoProducto[] = input.tiposModulo?.() ?? [];
+  const altos = altosModulos({ width: 0, height: alto, modulos });
+  const cambiar = (i: number, m: Modulo) => onCambiar(modulos.map((x, j) => (j === i ? m : x)));
+  const nuevoModulo = (tipoId: string, previo?: Modulo): Modulo => {
+    const t = tipos.find((x) => x.id === tipoId)!;
+    // El vidrio del módulo anterior se conserva como punto de partida
+    const datos = valoresIniciales(t, { ...recordados, ...(previo ? { vidrio: previo.datos.vidrio, grosor: previo.datos.grosor } : {}) });
+    delete datos.color;
+    return { tipoId, alto: previo?.alto ?? 100, ...(previo?.restante ? { restante: true } : {}), datos };
+  };
+  const mover = (i: number, d: number) => {
+    const m = [...modulos];
+    [m[i], m[i + d]] = [m[i + d], m[i]];
+    onCambiar(m);
+  };
+  return (
+    <fieldset className="modulos">
+      <legend>{input.label}</legend>
+      {modulos.map((m, i) => {
+        const t = tipos.find((x) => x.id === m.tipoId);
+        const lugar = i === 0 ? 'abajo' : i === modulos.length - 1 ? 'arriba' : 'en medio';
+        return (
+          <div key={i} className="modulo">
+            <div className="modulo-cabeza">
+              <strong>
+                Módulo {i + 1} <span className="muted">({lugar})</span>
+              </strong>
+              <span className="espacio" />
+              <button type="button" className="btn btn-chico" onClick={() => mover(i, 1)} disabled={i === modulos.length - 1} aria-label={`Subir módulo ${i + 1}`}>
+                ↑
+              </button>
+              <button type="button" className="btn btn-chico" onClick={() => mover(i, -1)} disabled={i === 0} aria-label={`Bajar módulo ${i + 1}`}>
+                ↓
+              </button>
+              <button type="button" className="btn btn-chico" onClick={() => onCambiar(modulos.filter((_, j) => j !== i))} disabled={modulos.length <= 2} aria-label={`Quitar módulo ${i + 1}`}>
+                ✕
+              </button>
+            </div>
+            <label>
+              Tipo
+              <select value={m.tipoId} onChange={(e) => cambiar(i, nuevoModulo(e.target.value, m))}>
+                {tipos.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.nombre}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="modulo-alto">
+              <label>
+                Alto (cm)
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={1}
+                  value={m.restante ? (Number.isFinite(altos[i]) ? Math.round(altos[i] * 10) / 10 : '') : m.alto || ''}
+                  disabled={m.restante}
+                  onChange={(e) => cambiar(i, { ...m, alto: parseFloat(e.target.value) || 0 })}
+                />
+              </label>
+              <label className="label-check">
+                <input type="radio" name="modulo-restante" checked={m.restante === true} onChange={() => onCambiar(modulos.map((x, j) => ({ ...x, restante: j === i, alto: j === i ? x.alto : x.alto || Math.round(altos[j]) })))} />
+                Toma el alto restante
+              </label>
+            </div>
+            {t?.inputs
+              .filter((x) => x.id !== 'color')
+              .map((x) => (
+                <Campo key={x.id} input={x} valores={m.datos} onCambiar={(v) => cambiar(i, { ...m, datos: aplicarCambio(t.inputs, m.datos, x, v) })} />
+              ))}
+          </div>
+        );
+      })}
+      <button type="button" className="btn" onClick={() => onCambiar([...modulos, { ...nuevoModulo(tipos.find((x) => x.icono === 'fijo')?.id ?? tipos[0].id, modulos[modulos.length - 1]), restante: false, alto: 100 }])}>
+        + Agregar módulo arriba
+      </button>
+    </fieldset>
   );
 }
 
@@ -53,18 +264,7 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
   if (!tipo || !resultado) return <p>Tipo de producto no encontrado.</p>;
   const serie = getSerie(tipo.serieId);
 
-  const cambiar = (input: InputField, v: unknown) => {
-    setValores((prev) => {
-      const next = { ...prev, [input.id]: v };
-      // Las listas que dependen de otros campos (grosor, orden de hojas) se limpian si su valor ya no existe
-      for (const otro of tipo.inputs) {
-        if (otro === input || otro.type !== 'select' || typeof otro.options !== 'function' || next[otro.id] === undefined) continue;
-        const ops = resolverOpciones(otro, next);
-        if (!ops.some((o) => o.value === next[otro.id])) next[otro.id] = !otro.primeraPorDefecto && ops.length === 1 ? ops[0].value : undefined;
-      }
-      return next;
-    });
-  };
+  const cambiar = (input: InputField, v: unknown) => setValores((prev) => aplicarCambio(tipo.inputs, prev, input, v));
 
   const guardar = () => {
     setIntentado(true);
@@ -113,43 +313,20 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
 
           <fieldset>
             <legend>Opciones</legend>
-            {tipo.inputs.map((input) => {
-              const v = valores[input.id];
-              if (input.type === 'select') {
-                const ops = resolverOpciones(input, valores);
-                return (
-                  <label key={input.id}>
-                    {input.label}
-                    <select
-                      value={v === undefined ? (input.primeraPorDefecto ? (ops[0]?.value ?? '') : '') : String(v)}
-                      onChange={(e) => cambiar(input, e.target.value || undefined)}
-                    >
-                      {!input.primeraPorDefecto && <option value="">Selecciona…</option>}
-                      {ops.map((o) => (
-                        <option key={o.value} value={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                );
-              }
-              if (input.type === 'stepper') {
-                return (
-                  <label key={input.id} className="label-inline">
-                    {input.label}
-                    <Stepper value={Number(v ?? input.defaultValue ?? 0)} min={input.min} max={input.max} onChange={(n) => cambiar(input, n)} label={input.label} />
-                  </label>
-                );
-              }
-              return (
-                <label key={input.id} className="label-check">
-                  <input type="checkbox" checked={v === true} onChange={(e) => cambiar(input, e.target.checked)} />
-                  {input.label}
-                </label>
-              );
-            })}
+            {tipo.inputs.map((input) => (
+              <Campo key={input.id} input={input} valores={valores} onCambiar={(v) => cambiar(input, v)} />
+            ))}
           </fieldset>
+          {tipo.inputs
+            .filter((input) => input.type === 'modulos')
+            .map((input) => (
+              <EditorModulos key={input.id} input={input} modulos={modulosDe(valores)} alto={h} recordados={recordados} onCambiar={(m) => cambiar(input, m)} />
+            ))}
+          {tipo.inputs
+            .filter((input) => input.type === 'lateral')
+            .map((input) => (
+              <EditorLateral key={input.id} input={input} lateral={lateralDe(valores)} recordados={recordados} onCambiar={(l) => cambiar(input, l)} />
+            ))}
         </div>
 
         <aside className="form-resumen">
@@ -170,6 +347,11 @@ export function FormularioProducto({ tipoId, item, recordados, onGuardar, onCanc
                 <strong>{formatoMoneda(resultado.total)}</strong>
                 {cantidad > 1 && <small>× {cantidad} = {formatoMoneda(resultado.total * cantidad)}</small>}
               </div>
+              {resultado.avisos?.map((a) => (
+                <p key={a} className="aviso">
+                  {a}
+                </p>
+              ))}
               {(pendientes.length > 0 || faltantes.length > 0) && (
                 <p className="aviso">
                   {pendientes.length > 0 && `${pendientes.length} pieza(s) con precio pendiente (=1). `}

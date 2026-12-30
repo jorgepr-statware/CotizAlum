@@ -31,6 +31,8 @@ export interface LineaDesglose {
   medida?: number;
   /** Solo perfiles: piezas a cortar. Su suma es `cantidad`. */
   piezas?: PiezaPerfil[];
+  /** Solo perfiles con un color distinto al del producto (ej. moldura unión siempre natural). */
+  color?: string;
 }
 
 export interface ResultadoPrecio {
@@ -38,6 +40,8 @@ export interface ResultadoPrecio {
   lineas: LineaDesglose[];
   /** Mensajes de validación (medidas inválidas, etc.). Si hay errores el total es 0. */
   errores: string[];
+  /** Avisos que no impiden cotizar (ej. fórmula pendiente de confirmar). */
+  avisos?: string[];
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -45,6 +49,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 export class Desglose {
   lineas: LineaDesglose[] = [];
   errores: string[] = [];
+  avisos: string[] = [];
 
   constructor(private color: string) {}
 
@@ -52,8 +57,15 @@ export class Desglose {
     this.errores.push(msg);
   }
 
+  /** Aviso que se muestra pero deja cotizar. */
+  aviso(msg: string) {
+    if (!this.avisos.includes(msg)) this.avisos.push(msg);
+  }
+
   /** Perfil de aluminio. Recibe las piezas a cortar. Precio = precioTira / medidaTira * suma de largos (cm). */
-  perfil(ref: PerfilRef, todas: PiezaPerfil[], nota?: string) {
+  perfil(ref: PerfilRef, todas: PiezaPerfil[], nota?: string, colorPropio?: string) {
+    const color = colorPropio ?? this.color;
+    const extra = colorPropio ? { color: colorPropio } : {};
     const piezas = todas.filter((x) => x.cantidad > 0 && x.largo > 0);
     const cm = piezas.reduce((s, x) => s + x.largo * x.cantidad, 0);
     if (cm <= 0) return;
@@ -61,12 +73,12 @@ export class Desglose {
     if (!p) {
       const concepto = typeof ref === 'number' ? `Clave ${ref}` : ref;
       const motivo = typeof ref === 'number' ? 'La clave no está en la lista de precios' : 'Sin clave del proveedor asignada';
-      this.lineas.push({ tipo: 'perfil', concepto, cantidad: round2(cm), unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: motivo, piezas });
+      this.lineas.push({ tipo: 'perfil', concepto, cantidad: round2(cm), unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: motivo, piezas, ...extra });
       return;
     }
-    const precioTira = p.precios[this.color];
+    const precioTira = p.precios[color];
     if (typeof precioTira !== 'number') {
-      this.lineas.push({ tipo: 'perfil', concepto: nombrePerfil(p), cantidad: round2(cm), unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: `Sin precio para color ${this.color}`, medida: p.medida, piezas });
+      this.lineas.push({ tipo: 'perfil', concepto: nombrePerfil(p), cantidad: round2(cm), unidad: 'cm', importe: 0, estado: 'no-encontrado', nota: `Sin precio para color ${color}`, medida: p.medida, piezas, ...extra });
       return;
     }
     this.lineas.push({
@@ -79,6 +91,7 @@ export class Desglose {
       estado: precioTira === PRECIO_PENDIENTE ? 'pendiente' : 'ok',
       nota,
       piezas,
+      ...extra,
     });
   }
 
@@ -139,6 +152,6 @@ export class Desglose {
   resultado(): ResultadoPrecio {
     if (this.errores.length) return { total: 0, lineas: [], errores: this.errores };
     const total = this.lineas.reduce((s, l) => s + l.importe, 0);
-    return { total: round2(total), lineas: this.lineas, errores: [] };
+    return { total: round2(total), lineas: this.lineas, errores: [], ...(this.avisos.length ? { avisos: this.avisos } : {}) };
   }
 }

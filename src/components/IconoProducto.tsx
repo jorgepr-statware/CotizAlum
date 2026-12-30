@@ -36,6 +36,30 @@ export function IconoProducto({ icono, size = 72 }: { icono: Icono; size?: numbe
         </>
       );
       break;
+    case 'bandera':
+      contenido = (
+        <>
+          <rect x={4} y={6} width={56} height={52} {...vidrio} />
+          <rect x={4} y={6} width={56} height={52} {...s} />
+          <line x1={28} y1={6} x2={28} y2={58} {...s} strokeWidth={3} />
+          <line x1={4} y1={30} x2={28} y2={30} {...s} />
+          <circle cx={24} cy={36} r={1.6} fill="currentColor" />
+          <line x1={44} y1={6} x2={44} y2={58} {...s} />
+          {flecha(34, 41, 32)}
+        </>
+      );
+      break;
+    case 'compuesta':
+      contenido = (
+        <>
+          <rect x={8} y={6} width={48} height={52} {...vidrio} />
+          <rect x={8} y={6} width={48} height={52} {...s} />
+          <line x1={8} y1={40} x2={56} y2={40} {...s} strokeWidth={3} />
+          <line x1={32} y1={6} x2={32} y2={40} {...s} />
+          {flecha(14, 26, 23)}
+        </>
+      );
+      break;
     case 'fijo':
       contenido = (
         <>

@@ -24,6 +24,8 @@ export interface ItemCotizacion {
   ubicacion?: string;
   precioUnitario: number;
   /** Cantidad de piezas con precio pendiente (=1) usadas en el cálculo. */
+  /** Avisos del cálculo (ej. fórmula pendiente). */
+  avisos?: string[];
   pendientes: number;
 }
 
@@ -94,7 +96,7 @@ export const construirItem = (
     item: {
       id,
       tipoId,
-      categoria: tipo.categoria,
+      categoria: tipo.categoriaDe?.(d) ?? tipo.categoria,
       nombre: nombreProducto(tipo, d),
       width,
       height,
@@ -103,6 +105,7 @@ export const construirItem = (
       ...(ubicacion ? { ubicacion } : {}),
       precioUnitario: r.total,
       pendientes: r.lineas.filter((l) => l.estado !== 'ok').length,
+      ...(r.avisos ? { avisos: r.avisos } : {}),
     },
   };
 };
